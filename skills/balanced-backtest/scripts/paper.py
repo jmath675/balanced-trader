@@ -220,8 +220,7 @@ def cmd_update(a):
         save_state(sp, st)
         print("nothing held yet: run 'paper.py rebalance' after a month-end close")
         return
-    if st.get("last_mark") == t and not pend:
-        print("already marked %s (no new prices yet)" % t); print_status(st); return
+    redo = st.get("last_mark") == t and not pend         # same day again (e.g. an earlier intraday run): replace that ledger row
     vals, spx = mark(data, idx, st, t)
     st["last_mark"] = t
     st["last_values"] = vals
@@ -236,6 +235,11 @@ def cmd_update(a):
                 w = csv.writer(f); w.writerow(["date"] + ALL + ["spx"])
                 for r in rows[1:]:
                     d = dict(zip(old, r)); w.writerow([d.get(c, "") for c in ["date"] + ALL + ["spx"]])
+    if redo and os.path.exists(lp):
+        rows = list(csv.reader(open(lp)))
+        if len(rows) > 1 and rows[-1][0] == t:
+            with open(lp, "w", newline="") as f:
+                csv.writer(f).writerows(rows[:-1])
     with open(lp, "a", newline="") as f:
         w = csv.writer(f)
         if new:

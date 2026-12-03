@@ -36,6 +36,9 @@ def run(*args):
 
 def main():
     out = "trader"
+    ny = dt.datetime.utcnow() - dt.timedelta(hours=5)
+    if trading(ny.date()) and (ny.hour, ny.minute) < (16, 15) and "--force" not in sys.argv:
+        print("market still open (New York %s): run after 4:15 pm ET, or pass --force" % ny.strftime("%H:%M")); return 0
     rc = run("paper.py", "update")
     run("dips.py", "scan")
     idx = json.load(open(os.path.join(out, "cache", "%5EGSPC.json")))
