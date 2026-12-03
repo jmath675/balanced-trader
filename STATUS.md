@@ -1,0 +1,40 @@
+# balanced-trader STATUS (as of 2026-11-25, v7)
+
+Attach this file (or skills.zip) to a new chat and say "continue from STATUS.md".
+
+## User / setup
+- Windows, runs scripts locally from `C:\Users\jmath\balanced-trader` (folders: `skills\`, `trader\` = data, cache, outputs).
+- On a credit cap: keep replies lean; scripts write reports to files; user sends `report.txt` / `summary.csv`, not screen text.
+- Deliver updates as a skills-only zip (`skills.zip`); user copies it over `skills\` and keeps `trader\`.
+- Goal: single stocks only (no ETFs/index funds), maximize profit; less aggressive than intraday day trading
+  (modeled on github.com/Jakeschincariol/day-trader-skill, MIT). Honest testing: pre-register, compare to controls and S&P 500.
+
+## Skills (5 folders)
+- balanced-trend: regime dial from S&P 500 vs 200-day average (1.0 / 0.5 / 0.25).
+- balanced-scanner: `scan.py universe`, `scan.py scan [--asof --range 5y --refresh]`; 4 daily setups:
+  trend_pullback, momentum_leader (core); momentum_breakout, oversold_bounce (satellite). ETF filter, min ATR 1.5%. `earnings.py` (SEC EDGAR dates -> trader/earnings.json).
+- balanced-exit: exit rules (satellite: half at 2R, trail 10-day low, 7-session time stop; core: trim 1/4 at 3R, exit next open after close < 50-day avg).
+- balanced-risk: `size.py`, `plan.py` (scan CSV -> locked plan; `--odds`). Growth profile: 40/60 core/satellite, risk/trade 0.75%/1.5%,
+  caps 15%/8%, open risk 6%, cash 5%, max positions 6/8. Balanced profile: 70/30, 0.5%/1.0%, 12%/6%, 4%, 10%, 8/5.
+  Daily limits: growth 3% loss / 3 entries; balanced 2% / 2. Override: CLI > env TRADER_DAILY_LOSS_LIMIT_PCT, TRADER_MAX_TRADES_PER_DAY > trader/config.json > default. 0 = off.
+- balanced-backtest: `backtest.py` (portfolio sim of the setups, configs growth/gapfilter/confirm/runner/combo/earnings; limits applied;
+  `--daily-loss-limit-pct 0 --max-trades-per-day 99` = old behaviour), `momentum.py`, `earnings_drift.py`, `odds.py` (per-trade Monte Carlo
+  from last 250 daily candles + history replay + base rate), `metrics_extra.py`, `replay.py`. PREREGISTERED.md holds all rules (Addenda 1-4).
+- Tests (offline): `py -m unittest discover -s skills\balanced-risk\scripts` (11) and `...\balanced-backtest\scripts` (51).
+
+## Results so far (2022-11-30 -> 2026-11-20, $10k, S&P 500 = +74.6%, maxDD -18.9%)
+- Short-term setup family: all 6 configs lost money (-$230 to -$1,865); every expectancy interval spans zero. H5 earnings filter FAILED. Retired as "no demonstrated edge".
+- Momentum (Addendum 3): mom20 +38.8% vs control ew +38.5%; better before the 2026-06-04 split, not after/full; active +0.66%/mo, CI [-2.15, +3.44];
+  maxDD -50.7%, beta 2.13, alpha -11.3%. mom20_regime -21.6%. No demonstrated edge.
+- Judged not useful: 10-year run, social media monitoring (low value), market-cap weighting (copies the index).
+
+## Next (pending user runs)
+1. `py skills\balanced-backtest\scripts\momentum.py --days 0 --end 2026-11-20` -> send trader\momentum\report.txt
+   (adds dvw, mom20_l500 vs ew500; pass rule in Addendum 4).
+2. `py skills\balanced-backtest\scripts\earnings_drift.py` -> send trader\earnings_drift\report.txt
+   (UP group, before split: 100+ events, mean abnormal > 0, CI excludes zero).
+3. Judge results strictly by Addendum 4. A pass = paper-trade forward test only, not real money.
+   If nothing passes: the honest recommendation is that no tested strategy beat simple index exposure.
+
+## Known caveats
+Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing dates are a proxy for earnings dates.

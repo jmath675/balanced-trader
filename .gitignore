@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+_export.tgz
+# big or re-downloadable data (the GitHub job keeps the price cache in an Actions cache instead)
+trader/cache/
+trader/insiders/
+trader/congress/
+trader/intraday/
+trader/longhist/
+trader/signals_cache.json
+trader/scan_*.csv
+trader/scan_*.json
+trader10/

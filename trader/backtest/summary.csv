@@ -1,0 +1,7 @@
+config,end_equity,net_pnl,return_pct,cagr_pct,vol_pct,sharpe,sortino,calmar,max_drawdown_pct,longest_underwater_days,trades,win_rate_pct,expectancy_R,expectancy_ci_lo,expectancy_ci_hi,p_expectancy_positive,before_return_pct,before_expectancy_R,after_return_pct,after_expectancy_R,verdict_before,verdict_after,loss_limit_pauses,gap_stop_exits,est_costs_usd,avg_exposure_pct,alpha_pct,beta
+growth,9223.05,-776.95,-7.77,-2.02,11.08,-0.129,-0.175,-0.082,-24.54,490,506,35.0,-0.071,-0.221,0.091,0.202,0.39,-0.061,-8.13,-0.119,baseline,baseline,0,41,263.06,39.3,-6.36,0.324
+gapfilter,8891.83,-1108.17,-11.08,-2.92,11.18,-0.209,-0.283,-0.12,-24.29,490,565,34.3,-0.086,-0.225,0.065,0.134,-5.06,-0.1,-6.34,0.007,not better,better,1,40,286.19,42.6,-7.69,0.351
+confirm,9751.81,-248.19,-2.48,-0.63,11.14,-0.001,-0.002,-0.03,-21.41,495,574,38.2,-0.013,-0.138,0.132,0.425,14.87,0.022,-15.11,-0.184,better,not better,2,36,286.99,39.9,-5.36,0.351
+runner,8512.58,-1487.42,-14.87,-3.98,12.0,-0.279,-0.372,-0.113,-35.17,490,369,28.5,-0.089,-0.338,0.235,0.28,-0.31,-0.054,-14.61,-0.267,not better,not better,4,33,208.58,40.7,-8.42,0.333
+combo,8438.88,-1561.12,-15.61,-4.2,11.1,-0.331,-0.439,-0.159,-26.35,500,442,37.3,-0.004,-0.203,0.212,0.458,3.23,0.049,-18.25,-0.247,better,not better,2,28,230.97,43.0,-8.94,0.346
+earnings,9440.39,-559.61,-5.6,-1.44,11.79,-0.064,-0.089,-0.068,-21.28,477,654,37.6,-0.05,-0.196,0.119,0.255,-0.57,-0.051,-5.05,-0.048,not better,better,2,41,315.57,44.8,-6.76,0.394

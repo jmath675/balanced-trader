@@ -1,0 +1,33 @@
+name: daily paper run
+on:
+  schedule:
+    - cron: "15 22 * * 1-5"    # 22:15 UTC = 5:15 pm ET (EST) / 6:15 pm ET (EDT), after the close
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: restore the price cache
+        uses: actions/cache@v4
+        with:
+          path: trader/cache
+          key: prices-${{ github.run_id }}
+          restore-keys: prices-
+      - name: refresh prices (5 years)
+        run: python skills/balanced-scanner/scripts/scan.py scan --range 5y --workers 4
+      - name: paper update, dip log, rebalances
+        run: python skills/balanced-backtest/scripts/auto.py
+      - name: save results
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add trader/paper trader/dips
+          git diff --cached --quiet || (git commit -m "paper run $(date -u +%Y-%m-%d)" && git push)

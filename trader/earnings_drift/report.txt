@@ -1,0 +1,21 @@
+EARNINGS DRIFT TEST (pre-registered: PREREGISTERED.md, Addendum 4) | reaction >= 5% either way | hold 20 sessions from the next open | cost 0.05%/side
+loaded 4667 symbols (7s); 8527 events; abnormal = stock minus equal-weight eligible market, same window
+
+group  period        events  mean abnormal   95% interval (month clusters)    P(>0)  win%
+UP     before split    4015       +0.20%   [-0.47%, +0.90%]             71%    47%
+UP     after split      414       -0.10%   [-0.87%, +2.84%]             45%    48%
+UP     full            4429       +0.17%   [-0.45%, +0.85%]             70%    47%
+DOWN   before split    3681       -0.56%   [-1.07%, -0.06%]              2%    45%
+DOWN   after split      417       +0.23%   [-1.31%, +2.96%]             64%    44%
+DOWN   full            4098       -0.48%   [-0.97%, +0.02%]              3%    45%
+
+UP group by year (mean abnormal %, events):
+  2022  +0.51%  (27)
+  2023  +0.67%  (878)
+  2024  +0.34%  (1101)
+  2025  +0.44%  (1226)
+  2026  -0.64%  (1197)
+
+PRE-REGISTERED RESULT (UP group, before the split: 100+ events, mean > 0, interval excludes zero): NOT PASSED
+A pass justifies a paper-traded forward test only. DOWN group is informational (no short selling in this pack).
+NOTES: today's stock list (survivorship bias, mostly cancelled by the market comparison); EDGAR filing dates are a proxy for report dates; daily bars.

@@ -1,0 +1,113 @@
+{
+  "split": "2026-06-04",
+  "periods": {
+    "growth": {
+      "before": {
+        "return_pct": 0.39,
+        "max_drawdown_pct": -22.78,
+        "trades": 421,
+        "win_rate_pct": 34.7,
+        "expectancy_R": -0.061,
+        "pnl": -422.59
+      },
+      "after": {
+        "return_pct": -8.13,
+        "max_drawdown_pct": -8.47,
+        "trades": 85,
+        "win_rate_pct": 36.5,
+        "expectancy_R": -0.119,
+        "pnl": -306.32
+      }
+    },
+    "gapfilter": {
+      "before": {
+        "return_pct": -5.06,
+        "max_drawdown_pct": -24.29,
+        "trades": 492,
+        "win_rate_pct": 34.6,
+        "expectancy_R": -0.1,
+        "pnl": -1041.38
+      },
+      "after": {
+        "return_pct": -6.34,
+        "max_drawdown_pct": -8.4,
+        "trades": 73,
+        "win_rate_pct": 32.9,
+        "expectancy_R": 0.007,
+        "pnl": -101.98
+      }
+    },
+    "confirm": {
+      "before": {
+        "return_pct": 14.87,
+        "max_drawdown_pct": -21.41,
+        "trades": 476,
+        "win_rate_pct": 39.1,
+        "expectancy_R": 0.022,
+        "pnl": 744.33
+      },
+      "after": {
+        "return_pct": -15.11,
+        "max_drawdown_pct": -15.11,
+        "trades": 98,
+        "win_rate_pct": 33.7,
+        "expectancy_R": -0.184,
+        "pnl": -925.17
+      }
+    },
+    "runner": {
+      "before": {
+        "return_pct": -0.31,
+        "max_drawdown_pct": -27.44,
+        "trades": 308,
+        "win_rate_pct": 28.2,
+        "expectancy_R": -0.054,
+        "pnl": -469.94
+      },
+      "after": {
+        "return_pct": -14.61,
+        "max_drawdown_pct": -14.9,
+        "trades": 61,
+        "win_rate_pct": 29.5,
+        "expectancy_R": -0.267,
+        "pnl": -1080.05
+      }
+    },
+    "combo": {
+      "before": {
+        "return_pct": 3.23,
+        "max_drawdown_pct": -18.68,
+        "trades": 362,
+        "win_rate_pct": 39.2,
+        "expectancy_R": 0.049,
+        "pnl": -214.04
+      },
+      "after": {
+        "return_pct": -18.25,
+        "max_drawdown_pct": -20.76,
+        "trades": 80,
+        "win_rate_pct": 28.8,
+        "expectancy_R": -0.247,
+        "pnl": -1342.99
+      }
+    },
+    "earnings": {
+      "before": {
+        "return_pct": -0.57,
+        "max_drawdown_pct": -21.28,
+        "trades": 555,
+        "win_rate_pct": 37.1,
+        "expectancy_R": -0.051,
+        "pnl": -1054.41
+      },
+      "after": {
+        "return_pct": -5.05,
+        "max_drawdown_pct": -6.92,
+        "trades": 99,
+        "win_rate_pct": 40.4,
+        "expectancy_R": -0.048,
+        "pnl": 323.47
+      }
+    }
+  }
+}

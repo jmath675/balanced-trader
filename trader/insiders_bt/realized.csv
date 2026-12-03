@@ -1,0 +1,16 @@
+strategy,year,short_term_gain,long_term_gain
+ins_cluster,2022,-1946.52,0.0
+ins_cluster,2023,1415.24,0.0
+ins_cluster,2024,2960.51,0.0
+ins_cluster,2025,2737.31,0.0
+ins_cluster,2026,-200.41,0.0
+ins_single,2022,-2600.78,0.0
+ins_single,2023,1686.51,0.0
+ins_single,2024,2232.06,0.0
+ins_single,2025,-929.24,0.0
+ins_single,2026,-262.58,0.0
+ins_spx,2022,-2185.34,0.0
+ins_spx,2023,1288.76,119.8
+ins_spx,2024,2883.75,0.0
+ins_spx,2025,2323.03,0.0
+ins_spx,2026,-78.89,0.0

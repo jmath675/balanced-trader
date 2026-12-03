@@ -1,0 +1,90 @@
+symbol,setup,sleeve,tier,entry_date,exit_date,shares,entry,pnl,r_multiple,days_held,exit_reason,parts
+HYLN,momentum_breakout,satellite,B,2026-06-05,2026-06-09,78,7.6638,-87.13,-1.003,2,stop,stop:78@6.55
+BAND,momentum_breakout,satellite,B,2026-06-05,2026-06-09,8,73.2266,-55.12,-1.005,2,stop,stop:8@66.34
+UNFI,momentum_leader,core,A,2026-06-08,2026-06-09,10,55.8979,-139.89,-2.862,1,stop (gap),stop (gap):10@41.91
+KNX,momentum_breakout,satellite,B,2026-06-09,2026-06-10,7,81.0005,-29.74,-1.009,1,stop,stop:7@76.75
+OCC,momentum_breakout,satellite,B,2026-06-11,2026-06-12,21,27.4537,-95.24,-1.003,1,stop,stop:21@22.92
+ZVRA,momentum_breakout,satellite,B,2026-06-10,2026-06-15,42,13.6668,-46.75,-1.006,3,stop,stop:42@12.55
+TNGX,momentum_breakout,satellite,B,2026-06-09,2026-06-17,19,32.2461,0.53,0.006,7,time stop,time stop:19@32.27
+XPO,momentum_leader,core,A,2026-06-09,2026-06-17,2,227.9639,-49.57,-1.004,6,stop,stop:2@203.18
+CECO,momentum_breakout,satellite,B,2026-06-10,2026-06-18,6,95.4977,17.12,0.332,7,time stop,time stop:6@98.35
+SYRE,momentum_breakout,satellite,B,2026-06-23,2026-06-24,5,100.3702,-85.96,-2.204,1,stop (gap),stop (gap):5@83.18
+MRNA,momentum_breakout,satellite,B,2026-06-18,2026-06-29,9,63.992,51.06,0.759,7,time stop,time stop:9@69.67
+DRH,momentum_breakout,satellite,B,2026-06-22,2026-06-30,1,12.3362,-0.16,-0.39,7,time stop,time stop:1@12.17
+NAT,momentum_leader,core,A,2026-06-23,2026-06-30,48,6.2531,-31.96,-1.004,5,stop,stop:48@5.59
+SEI,momentum_leader,core,A,2026-06-18,2026-07-02,2,85.1025,-24.96,-0.721,9,50-day close exit,50-day close exit:2@72.62
+VSAT,momentum_breakout,satellite,B,2026-07-01,2026-07-02,1,89.8549,-10.02,-1.004,1,stop,stop:1@79.83
+CGNX,momentum_breakout,satellite,B,2026-07-01,2026-07-02,1,72.4562,-4.78,-1.007,1,stop,stop:1@67.68
+ADEA,momentum_leader,core,A,2026-06-04,2026-07-06,9,32.4762,-29.62,-0.638,20,50-day close exit,50-day close exit:9@29.19
+CXW,momentum_breakout,satellite,B,2026-06-11,2026-07-08,21,26.4632,57.55,1.873,17,stop,target (partial):11@29.37 | stop:10@29.02
+IDA,momentum_breakout,satellite,B,2026-07-06,2026-07-08,2,154.6273,-8.74,-1.017,2,stop,stop:2@150.25
+MRNA,momentum_breakout,satellite,B,2026-07-06,2026-07-10,7,79.7999,-50.72,-1.005,4,stop,stop:7@72.55
+XENE,momentum_breakout,satellite,B,2026-07-09,2026-07-13,8,70.5052,-32.71,-1.008,2,stop,stop:8@66.42
+EWTX,momentum_breakout,satellite,B,2026-07-09,2026-07-13,1,46.5232,-4.08,-1.005,2,stop,stop:1@42.44
+ANAB,momentum_leader,core,A,2026-07-14,2026-07-15,1,70.9455,-10.82,-1.003,1,stop,stop:1@60.13
+BLZE,momentum_breakout,satellite,B,2026-06-24,2026-07-16,23,11.8859,62.82,1.929,15,stop,target (partial):12@14.71 | stop:11@14.52
+ASTH,momentum_breakout,satellite,B,2026-06-25,2026-07-17,2,42.7013,7.03,1.315,15,stop (gap),target (partial):1@48.02 | stop (gap):1@44.41
+CAKE,momentum_breakout,satellite,B,2026-07-13,2026-07-21,3,83.3717,10.96,0.777,7,time stop,time stop:3@87.03
+CDNA,momentum_breakout,satellite,B,2026-07-17,2026-07-21,3,40.3602,-8.79,-1.006,2,stop,stop:3@37.43
+ALKS,oversold_bounce,satellite,C,2026-07-14,2026-07-22,1,52.026,0.53,0.172,7,time stop,time stop:1@52.55
+NVCR,momentum_breakout,satellite,B,2026-07-24,2026-07-24,7,20.6903,-17.22,-1.004,0,stop,stop:7@18.23
+CSX,momentum_breakout,satellite,B,2026-07-24,2026-07-28,1,52.8364,-1.7,-1.015,2,stop,stop:1@51.13
+OII,momentum_breakout,satellite,B,2026-07-27,2026-07-28,1,52.7564,-3.34,-1.007,1,stop,stop:1@49.42
+RSI,momentum_leader,core,A,2026-06-11,2026-07-30,15,29.2246,-47.96,-1.004,33,stop,stop:15@26.03
+PBI,momentum_leader,core,A,2026-07-17,2026-07-31,1,18.5293,-1.55,-1.006,10,stop,stop:1@16.98
+KNSA,momentum_breakout,satellite,B,2026-07-29,2026-07-31,3,81.4707,-22.1,-1.005,2,stop,stop:3@74.10
+BTSG,momentum_leader,core,A,2026-06-08,2026-08-03,7,58.7594,3.37,0.073,38,50-day close exit,50-day close exit:7@59.24
+DINO,momentum_breakout,satellite,B,2026-07-16,2026-08-05,6,84.5322,29.14,1.069,14,stop,target (partial):3@93.57 | stop:3@85.21
+AMLX,momentum_breakout,satellite,B,2026-07-28,2026-08-06,1,19.7999,3.97,1.994,7,target (partial),target (partial):1@23.77
+LNTH,trend_pullback,core,A,2026-08-05,2026-08-06,1,101.4307,0.04,0.004,1,50-day close exit,50-day close exit:1@101.47
+CDNA,momentum_breakout,satellite,B,2026-08-03,2026-08-11,12,47.2416,-0.42,-0.005,7,time stop,time stop:12@47.21
+FA,momentum_breakout,satellite,B,2026-08-07,2026-08-11,16,24.4622,-53.32,-1.563,2,stop (gap),stop (gap):16@21.13
+RNG,momentum_breakout,satellite,B,2026-07-28,2026-08-13,1,55.2676,12.5,1.995,12,target (partial),target (partial):1@67.77
+AMN,momentum_leader,core,A,2026-08-10,2026-08-13,1,36.8784,-4.24,-0.711,3,50-day close exit,50-day close exit:1@32.63
+IOVA,momentum_breakout,satellite,B,2026-08-07,2026-08-17,90,6.5733,47.08,0.479,7,time stop,time stop:90@7.10
+IOVA,momentum_breakout,satellite,B,2026-08-21,2026-08-24,2,9.0845,-2.02,-1.024,1,stop (gap),stop (gap):2@8.08
+ETON,momentum_breakout,satellite,B,2026-08-18,2026-08-26,9,61.7609,7.45,0.145,7,time stop,time stop:9@62.59
+AMLX,momentum_breakout,satellite,B,2026-08-20,2026-08-28,2,38.6193,-7.09,-1.005,6,stop,stop:2@35.07
+MRVI,momentum_breakout,satellite,B,2026-08-21,2026-08-31,68,8.2941,-50.86,-1.005,6,stop,stop:68@7.55
+OKTA,momentum_breakout,satellite,B,2026-08-28,2026-09-02,2,172.9965,-28.25,-1.006,3,stop,stop:2@158.87
+BOX,momentum_breakout,satellite,B,2026-08-28,2026-09-08,4,34.7674,-1.94,-0.28,7,time stop,time stop:4@34.28
+RELY,momentum_leader,core,A,2026-07-07,2026-09-10,1,24.5823,-0.73,-0.269,46,50-day close exit,50-day close exit:1@23.85
+DNTH,momentum_leader,core,A,2026-07-08,2026-09-11,2,96.9284,19.6,0.643,46,50-day close exit,50-day close exit:2@106.73
+ZETA,momentum_breakout,satellite,B,2026-09-02,2026-09-11,3,31.5758,-4.23,-0.637,7,time stop,time stop:3@30.16
+ELVN,momentum_leader,core,A,2026-06-25,2026-09-14,1,49.965,5.01,0.499,55,50-day close exit,50-day close exit:1@54.97
+SNOW,oversold_bounce,satellite,C,2026-09-03,2026-09-14,1,377.4336,-45.25,-0.495,7,time stop,time stop:1@332.18
+CNH,momentum_breakout,satellite,B,2026-09-03,2026-09-14,1,13.7169,0.03,0.029,7,time stop,time stop:1@13.74
+AAMI,momentum_leader,core,A,2026-08-03,2026-09-16,4,88.3441,-1.11,-0.026,31,50-day close exit,50-day close exit:4@88.07
+PK,trend_pullback,core,A,2026-09-11,2026-09-17,1,15.4077,-0.37,-0.321,4,50-day close exit,50-day close exit:1@15.04
+CXW,momentum_leader,core,A,2026-09-14,2026-09-22,13,35.0875,-32.16,-0.72,6,50-day close exit,50-day close exit:13@32.61
+ECO,momentum_breakout,satellite,B,2026-09-15,2026-09-22,3,79.7599,-12.38,-1.009,5,stop,stop:3@75.63
+LFST,momentum_leader,core,A,2026-09-11,2026-09-23,2,13.2766,-2.93,-1.004,8,stop,stop:2@11.81
+SFL,momentum_breakout,satellite,B,2026-09-14,2026-09-23,2,13.1866,-1.03,-1.013,7,stop,stop:2@12.67
+GNW,trend_pullback,core,A,2026-09-17,2026-09-23,1,10.2051,-0.49,-0.649,4,50-day close exit,50-day close exit:1@9.72
+BFLY,momentum_breakout,satellite,B,2026-09-23,2026-09-24,45,9.935,-44.97,-1.004,1,stop,stop:45@8.94
+TWST,momentum_breakout,satellite,B,2026-09-25,2026-10-06,1,184.122,-16.95,-1.005,7,stop,stop:1@167.18
+CLBK,trend_pullback,core,A,2026-10-05,2026-10-06,1,11.4457,-0.06,-0.091,1,50-day close exit,50-day close exit:1@11.38
+RGEN,momentum_leader,core,A,2026-09-28,2026-10-07,1,191.6058,-18.66,-1.005,7,stop,stop:1@172.94
+ARW,momentum_leader,core,A,2026-10-05,2026-10-13,1,249.5547,-27.54,-1.004,6,stop,stop:1@222.02
+PEB,trend_pullback,core,A,2026-09-28,2026-10-14,4,18.7394,-6.39,-1.005,12,stop,stop:4@17.14
+OKTA,momentum_breakout,satellite,B,2026-09-15,2026-10-15,3,186.5432,75.73,1.727,22,stop (gap),target (partial):2@215.66 | stop (gap):1@204.03
+RAL,momentum_leader,core,A,2026-10-09,2026-10-15,2,72.8264,-12.94,-1.005,4,stop,stop:2@66.36
+CRWD,momentum_leader,core,A,2026-08-31,2026-10-19,1,228.8043,5.26,0.13,34,50-day close exit,50-day close exit:1@234.06
+NAT,momentum_leader,core,A,2026-07-13,2026-10-21,1,6.2231,1.16,1.485,71,50-day close exit,50-day close exit:1@7.39
+CLMT,momentum_leader,core,A,2026-07-16,2026-10-22,12,40.2301,151.6,3.223,69,50-day close exit,target (partial):3@51.96 | 50-day close exit:9@53.16
+AYA,oversold_bounce,satellite,C,2026-09-15,2026-10-22,1,27.0235,-2.76,-1.004,27,stop,stop:1@24.27
+XP,momentum_breakout,satellite,B,2026-10-07,2026-10-26,13,29.7449,-197.69,-7.662,13,stop (gap),stop (gap):13@14.54
+RRC,momentum_breakout,satellite,B,2026-10-28,2026-10-29,9,56.5583,-26.24,-1.009,1,stop,stop:9@53.64
+APPN,momentum_breakout,satellite,B,2026-10-23,2026-11-02,11,51.1756,-26.95,-0.616,7,time stop,time stop:11@48.73
+CNK,momentum_breakout,satellite,B,2026-07-29,2026-11-03,2,35.3677,6.28,1.511,68,stop (gap),target (partial):1@39.50 | stop (gap):1@37.51
+AVTR,momentum_leader,core,A,2026-10-19,2026-11-05,33,16.4582,-40.12,-1.006,13,stop,stop:33@15.24
+GKOS,momentum_breakout,satellite,B,2026-10-30,2026-11-05,2,242.6012,-34.25,-1.007,4,stop,stop:2@225.48
+HALO,momentum_leader,core,A,2026-10-15,2026-11-06,3,119.2696,-34.36,-1.005,16,stop,stop:3@107.82
+SHO,momentum_breakout,satellite,B,2026-10-16,2026-11-06,4,11.9059,2.29,1.481,15,stop,target (partial):2@12.67 | stop:2@12.28
+AMN,momentum_leader,core,A,2026-10-05,2026-11-09,3,36.9184,-1.73,-0.175,25,50-day close exit,50-day close exit:3@36.34
+SIBN,momentum_breakout,satellite,B,2026-11-04,2026-11-12,23,24.012,2.67,0.058,7,time stop,time stop:23@24.13
+CDNA,momentum_breakout,satellite,B,2026-09-25,2026-11-16,3,61.4007,30.7,2.496,36,stop,target (partial):2@69.57 | stop:1@75.77
+BDX,momentum_breakout,satellite,B,2026-11-06,2026-11-16,2,213.6568,5.41,0.389,7,time stop,time stop:2@216.36
+ARHS,momentum_breakout,satellite,B,2026-11-09,2026-11-17,38,14.4222,-49.73,-1.005,6,stop,stop:38@13.11
+REPL,momentum_breakout,satellite,B,2026-11-03,2026-11-18,28,19.5298,48.14,0.94,11,stop,target (partial):14@23.18 | stop:14@19.32
+CNC,momentum_leader,core,A,2026-10-15,2026-11-19,1,70.4452,-2.84,-0.486,25,50-day close exit,50-day close exit:1@67.61

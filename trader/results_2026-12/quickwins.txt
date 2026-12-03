@@ -1,0 +1,18 @@
+QUICK WINS, Addendum 16 | best setting per signal chosen BEFORE 2025-06-04, then the same setting AFTER, next to random buys
+signal      setting               | BEFORE n  hit-TP  avg/trade  vs S&P | AFTER n  hit-TP  avg/trade  vs S&P  days | random AFTER same setting: hit  avg/trade
+ceo         TP+5% SL none 20d     |   180    68%   +2.13%   +0.63% |    47    66%   +1.27%   +0.50%  10.8 |   63%   +0.54%
+officer     TP+5% SL none 20d     |    69    59%   +0.98%   -0.70% |    38    71%   +2.29%   +1.21%   9.5 |   63%   +0.54%
+director    TP+5% SL none 20d     |   514    54%   +0.64%   -0.20% |   190    55%   +0.45%   -0.06%  13.4 |   63%   +0.54%
+house       TP+5% SL none 20d     |  2220    57%   +1.21%   -0.15% |  1764    57%   +0.93%   -0.04%  13.0 |   63%   +0.54%
+dip_leader  TP+5% SL none 20d     |  1982    78%   +1.67%   +0.95% |  2805    81%   +1.22%   +0.73%   6.8 |   63%   +0.54%
+dip_all     TP+5% SL none 20d     |  8494    76%   +1.46%   +0.20% |  8026    75%   +0.69%   +0.17%   8.3 |   63%   +0.54%
+random      TP+5% SL none 20d     | 15000    53%   +0.36%   -0.55% |  8499    63%   +0.54%   -0.28%  11.3 |   63%   +0.54%
+
+'Take +2%, no stop, 10 days' for every signal, ALL years: n, how often +2% was reached, avg/trade (the misses are what cost you)
+  ceo           227  reached +2%:  82%  avg/trade +0.86%  avg of the misses  -4.24%
+  officer       107  reached +2%:  77%  avg/trade +0.60%  avg of the misses  -4.45%
+  director      704  reached +2%:  74%  avg/trade +0.25%  avg of the misses  -4.69%
+  house        3984  reached +2%:  72%  avg/trade +0.36%  avg of the misses  -4.09%
+  dip_leader   4787  reached +2%:  88%  avg/trade +0.48%  avg of the misses -11.64%
+  dip_all     16520  reached +2%:  86%  avg/trade +0.27%  avg of the misses -10.32%
+  random      23499  reached +2%:  72%  avg/trade -0.04%  avg of the misses  -5.42%

@@ -1,0 +1,6 @@
+BUY-THE-DIP BACKTEST, Addendum 11 (shadow) | 2022-11-30 -> 2026-11-20 | 5-day drop <= -10%, hold 20 sessions, 10 slots
+strategy      return  Sharpe    maxDD | events | avg 20-session excess vs S&P [95% interval by month] hit rate
+dip_leader    142.0%    0.75   -42.8% |  1169 | +1.40% [-0.36%, +3.67%] 49%
+dip_any         7.3%    0.24   -43.9% |  4383 | +0.40% [-0.62%, +2.06%] 47%
+S&P 500        69.4%    0.96   -18.9% | 
+dip_leader pass (event interval above zero AND Sharpe above the S&P): NOT PASSED

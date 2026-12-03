@@ -1,0 +1,43 @@
+{
+  "end_equity": 8438.88,
+  "return_pct": -15.61,
+  "max_drawdown_pct": -26.35,
+  "sharpe_daily_annualized": -0.33,
+  "avg_exposure_pct": 43.0,
+  "closed_trades": 442,
+  "open_positions_at_end": 10,
+  "open_positions_pnl": -4.12,
+  "closed_trades_pnl": -1557.03,
+  "win_rate_pct": 37.3,
+  "avg_win_R": 1.26,
+  "avg_loss_R": -0.76,
+  "expectancy_R": -0.004,
+  "profit_factor": 0.82,
+  "avg_days_held": 18.1,
+  "by_setup": {
+    "momentum_breakout": {
+      "n": 196,
+      "win_rate_pct": 42.3,
+      "expectancy_R": -0.051,
+      "pnl": -211.08
+    },
+    "momentum_leader": {
+      "n": 152,
+      "win_rate_pct": 25.0,
+      "expectancy_R": -0.242,
+      "pnl": -1900.44
+    },
+    "trend_pullback": {
+      "n": 19,
+      "win_rate_pct": 42.1,
+      "expectancy_R": 1.587,
+      "pnl": 176.69
+    },
+    "oversold_bounce": {
+      "n": 75,
+      "win_rate_pct": 48.0,
+      "expectancy_R": 0.196,
+      "pnl": 377.8
+    }
+  }
+}

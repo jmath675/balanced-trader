@@ -1,0 +1,20 @@
+INVESTOR BUYS, Addendum 13 (shadow) | trades in the top-500 stocks, buys of $25k+ (insiders) | before = filed < 2025-06-04
+type          scope     | best cell (chosen BEFORE) | BEFORE: n  avg-excess [95%%]  hit | AFTER (same cell): n  avg-excess [95%%]  hit  days | hold-63 no exits: before / after
+ceo           all       | TP none SL none |  180  +1.90% [-3.87, +6.52]  52% |   47  -0.81% [-12.63, +2.40]  42%   63 | +1.90% / -0.81%
+cfo           all       | TP 5%   SL 1%   |   47  +0.08% [-0.52, +0.96]  38% |   12  +1.08% [-0.36, +3.22]  41%    4 | -5.52% / +4.77%
+officer       all       | TP 15%  SL none |   69  +1.18% [-4.57, +4.70]  66% |   38  -0.52% [-12.53, +5.17]  63%   41 | +0.94% / +2.09%
+director      all       | TP 10%  SL 1%   |  514  -0.00% [-0.59, +0.15]  28% |  190  -0.04% [-0.78, +0.33]  22%    5 | -0.14% / -2.64%
+owner10       all       | TP none SL 1%   |   26  +0.98% [-1.29, +10.41]  19% |   13  -1.60% [-2.15, -1.45]   0%    2 | -3.36% / -8.29%
+house         all       | TP 5%   SL 1%   | 2220  -0.06% [-0.39, +0.03]  39% | 1669  -0.35% [-0.54, -0.11]  21%    3 | -1.28% / -0.14%
+house_winner  all       | TP 5%   SL 2%   |  303  +0.37% [-0.85, +0.72]  47% |  470  -0.40% [-0.67, -0.12]  28%    4 | -2.08% / +0.44%
+any_insider   all       | TP 20%  SL 1%   |  836  +0.06% [-0.64, +0.23]  25% |  300  +0.11% [-0.74, +0.38]  19%    7 | -0.01% / -1.70%
+ceo           held      | too few trades (1)
+cfo           held      | too few trades (1)
+officer       held      | too few trades (0)
+director      held      | TP none SL none |   21 +10.93% [-3.25, +16.07]  66% |    3  -2.38% [-19.80, +26.37]  33%   63 | +10.93% / -2.38%
+owner10       held      | too few trades (0)
+house         held      | TP none SL none |   84  +6.87% [+0.95, +10.86]  53% |   59  +5.82% [-3.62, +28.51]  38%   63 | +6.87% / +5.82%
+house_winner  held      | TP none SL 1%   |   18  +0.22% [-3.67, +7.13]  22% |   20  -1.42% [-1.87, -0.56]  10%    4 | -4.85% / +7.47%
+any_insider   held      | TP none SL none |   23  +9.27% [-2.82, +15.19]  60% |    5 -17.38% [-33.33, +14.83]  20%   63 | +9.27% / -17.38%
+held = stock was in res_spx's top 20 at the prior month-end. Excess = trade return minus the S&P over the same days, after 0.05%/side.
+Grid of all cells for any_insider/all (before): TP5%/SL1% -0.09%  TP5%/SL2% -0.20%  TP5%/SL5% -0.38%  TP5%/SLnone -0.36%  TP10%/SL1% -0.01%  TP10%/SL2% -0.24%  TP10%/SL5% -0.43%  TP10%/SLnone -0.26%  TP15%/SL1% -0.05%  TP15%/SL2% -0.21%  TP15%/SL5% -0.50%  TP15%/SLnone -0.41%  TP20%/SL1% +0.06%  TP20%/SL2% -0.15%  TP20%/SL5% -0.42%  TP20%/SLnone -0.45%  TPnone/SL1% -0.15%  TPnone/SL2% -0.34%  TPnone/SL5% -0.64%  TPnone/SLnone -0.01%

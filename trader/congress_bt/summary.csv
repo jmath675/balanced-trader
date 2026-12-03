@@ -1,0 +1,6 @@
+strategy,return_pct,sharpe,max_drawdown_pct,before_return_pct,before_sharpe,after_return_pct,pass
+cong_top,34.95,0.641,-18.97,48.16,0.996,-8.92,yes
+cong_all,20.4,0.453,-19.45,35.15,0.806,-10.92,
+cong_spx,34.95,0.641,-18.97,48.16,0.996,-8.92,no
+res_spx,113.9,1.099,-25.74,183.19,1.735,-24.47,
+S&P 500,42.61,0.886,-18.9,56.52,1.305,-8.89,

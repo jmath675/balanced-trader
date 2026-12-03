@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Daily paper-trading run for the GitHub job (or by hand after the close). No real orders, ever. Python 3.8+.
+
+  py skills\\balanced-backtest\\scripts\\auto.py            # after scan.py has refreshed the price cache
+
+1. paper.py update   (fills pending orders at today's open, marks to today's close)
+2. dips.py scan      (shadow dip log with headlines)
+3. on the last trading day on or before the 15th: paper.py rebalance --mid   (res_spx_h only)
+   on the last trading day of the month:          paper.py rebalance         (all strategies)
+Does nothing in step 3 if the cache does not end today (a holiday, or Yahoo not updated yet).
+"""
+import datetime as dt, json, os, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+# NYSE full-day closures (update yearly)
+HOLIDAYS = {"2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
+            "2026-11-26", "2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+            "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
+
+
+def trading(d):
+    return d.weekday() < 5 and d.isoformat() not in HOLIDAYS
+
+
+def next_trading(d):
+    d += dt.timedelta(days=1)
+    while not trading(d):
+        d += dt.timedelta(days=1)
+    return d
+
+
+def run(*args):
+    print("$ " + " ".join(args), flush=True)
+    return subprocess.call([sys.executable, os.path.join(HERE, args[0])] + list(args[1:]))
+
+
+def main():
+    out = "trader"
+    rc = run("paper.py", "update")
+    run("dips.py", "scan")
+    idx = json.load(open(os.path.join(out, "cache", "%5EGSPC.json")))
+    last = dt.date.fromisoformat(idx["d"][-1])
+    today = (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()       # New York date (close enough after 4 pm ET)
+    if last != today or not trading(today):
+        print("cache ends %s, today %s: no rebalance check" % (last, today)); return rc
+    nxt = next_trading(today)
+    if nxt.month != today.month:
+        return run("paper.py", "rebalance")
+    if today.day <= 15 < nxt.day:
+        return run("paper.py", "rebalance", "--mid")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

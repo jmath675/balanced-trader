@@ -1,0 +1,7 @@
+group,period,events,mean_abnormal_pct,ci_lo_pct,ci_hi_pct,p_positive,win_pct
+UP,before split,4015,0.198,-0.47,0.896,0.715,47.3
+UP,after split,414,-0.099,-0.872,2.838,0.452,48.1
+UP,full,4429,0.171,-0.45,0.85,0.701,47.4
+DOWN,before split,3681,-0.564,-1.071,-0.056,0.015,44.7
+DOWN,after split,417,0.233,-1.315,2.962,0.635,43.6
+DOWN,full,4098,-0.483,-0.974,0.016,0.03,44.6

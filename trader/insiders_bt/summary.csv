@@ -1,0 +1,5 @@
+strategy,return_pct,sharpe,max_drawdown_pct
+ins_cluster,57.08,0.54,-31.62
+ins_single,4.9,0.18,-35.86
+ins_spx,50.63,0.515,-31.61
+S&P 500,59.12,0.748,-21.94

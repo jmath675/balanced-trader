@@ -1,0 +1,170 @@
+loaded 4732 symbols (14s; sectors for 4628); testing 2022-11-30 -> 2026-11-20 (998 trading days)
+MOMENTUM BACKTEST (pre-registered: PREREGISTERED.md, Addenda 3-8)  2022-11-30 -> 2026-11-20 | start $10000 | cost 0.05%/side | top 20
+
+HEADLINE
+strategy          net P&L  end equity   return    CAGR  Sharpe  Sortino  Calmar   maxDD longest DD
+--------------------------------------------------------------------------------------------------
+mom20            +2136.44    12136.44    21.4%    5.0%    0.35     0.50    0.10  -50.7%     212 d
+mom20_regime     -3086.11     6913.89   -30.9%   -8.9%    0.05     0.07   -0.16  -56.3%     278 d
+ew               +3863.13    13863.13    38.6%    8.6%    0.54     0.78    0.35  -24.3%     180 d
+ew_regime          -47.43     9952.57    -0.5%   -0.1%    0.07     0.10   -0.01  -18.2%     468 d
+dvw              +9772.54    19772.54    97.7%   18.8%    0.90     1.29    0.77  -24.3%     131 d
+mom20_l500      +14375.80    24375.80   143.8%   25.2%    0.70     0.99    0.44  -57.9%     154 d
+ew500            +4867.05    14867.05    48.7%   10.5%    0.67     0.96    0.49  -21.4%     144 d
+l500_vol        +10070.85    20070.85   100.7%   19.2%    0.77     1.11    0.76  -25.2%     154 d
+l500_dip         +6806.90    16806.90    68.1%   14.0%    0.57     0.82    0.36  -38.5%     300 d
+l500_vol_sec    +11482.30    21482.30   114.8%   21.3%    0.86     1.26    0.90  -23.6%     150 d
+l500_spx        +12933.65    22933.65   129.3%   23.3%    0.81     1.17    0.75  -31.1%     124 d
+l500_buf         +9707.16    19707.16    97.1%   18.7%    0.75     1.09    0.73  -25.4%     261 d
+l500_v35        +12763.93    22763.93   127.6%   23.1%    0.75     1.08    0.68  -34.0%     154 d
+l500_combo      +13945.86    23945.86   139.5%   24.7%    0.75     1.08    0.65  -38.2%     153 d
+res_l500        +18746.71    28746.71   187.5%   30.6%    1.00     1.42    0.81  -37.9%     107 d
+res_spx         +17442.21    27442.21   174.4%   29.0%    1.11     1.60    1.13  -25.7%     107 d
+S&P 500          +7460.93    17460.93    74.6%   15.1%    1.01     1.46    0.80  -18.9%      88 d
+
+BEFORE / AFTER THE SPLIT (2026-06-04) and the pass rule: strategy must beat its control on return AND Sharpe
+strategy       |   bef ret bef Shp |   aft ret aft Shp |  full ret full Shp | vs control (before / after / full)
+----------------------------------------------------------------------------------------------------------------
+mom20          |    137.7%    0.75 |    -48.9%   -1.82 |     21.4%    0.35 | vs ew: BETTER / not better / not better
+mom20_regime   |     35.4%    0.42 |    -48.9%   -1.82 |    -30.9%    0.05 | vs ew_regime: BETTER / not better / not better
+ew             |     51.5%    0.73 |     -8.5%   -1.07 |     38.6%    0.54 | 
+ew_regime      |      8.8%    0.23 |     -8.5%   -1.07 |     -0.5%    0.07 | 
+dvw            |    146.1%    1.34 |    -19.7%   -1.55 |     97.7%    0.90 | 
+mom20_l500     |    459.2%    1.30 |    -56.4%   -1.82 |    143.8%    0.70 | vs ew500: BETTER / not better / better
+ew500          |     69.7%    0.97 |    -12.4%   -1.56 |     48.7%    0.67 | 
+l500_vol       |    164.5%    1.14 |    -24.1%   -1.98 |    100.7%    0.77 | 
+l500_dip       |    164.1%    1.06 |    -36.4%   -2.43 |     68.1%    0.57 | 
+l500_vol_sec   |    172.1%    1.19 |    -21.1%   -2.22 |    114.8%    0.86 | 
+l500_spx       |    223.4%    1.22 |    -29.1%   -1.89 |    129.3%    0.81 | 
+l500_buf       |    158.6%    1.11 |    -23.8%   -1.94 |     97.1%    0.75 | 
+l500_v35       |    238.1%    1.15 |    -32.7%   -1.94 |    127.6%    0.75 | 
+l500_combo     |    275.9%    1.17 |    -36.3%   -1.88 |    139.5%    0.75 | 
+res_l500       |    344.3%    1.61 |    -35.3%   -1.76 |    187.5%    1.00 | 
+res_spx        |    263.3%    1.57 |    -24.5%   -1.87 |    174.4%    1.11 | 
+
+ADDENDA 5-6 RISK VARIANTS (pass, judged BEFORE the split: higher Sharpe than the comparison AND max drawdown smaller by at least: l500_vol/l500_dip 10 points vs mom20_l500; l500_vol_sec 0 points vs l500_vol)
+  l500_vol  before ret  +164.5% (vs  +459.2%)  Sharpe  1.14 (vs  1.30)  maxDD  -24.1% (vs  -41.1%)  NOT PASSED
+  l500_vol  after  ret   -24.1% (vs   -56.4%)  Sharpe -1.98 (vs -1.82)  maxDD  -24.8% (vs  -57.3%)  not better
+  l500_vol  full   ret  +100.7% (vs  +143.8%)  Sharpe  0.77 (vs  0.70)  maxDD  -25.2% (vs  -57.9%)
+  l500_dip  before ret  +164.1% (vs  +459.2%)  Sharpe  1.06 (vs  1.30)  maxDD  -30.8% (vs  -41.1%)  NOT PASSED
+  l500_dip  after  ret   -36.4% (vs   -56.4%)  Sharpe -2.43 (vs -1.82)  maxDD  -36.5% (vs  -57.3%)  not better
+  l500_dip  full   ret   +68.1% (vs  +143.8%)  Sharpe  0.57 (vs  0.70)  maxDD  -38.5% (vs  -57.9%)
+  l500_vol_sec before ret  +172.1% (vs  +164.5%)  Sharpe  1.19 (vs  1.14)  maxDD  -23.6% (vs  -24.1%)  PASS
+  l500_vol_sec after  ret   -21.1% (vs   -24.1%)  Sharpe -2.22 (vs -1.98)  maxDD  -21.1% (vs  -24.8%)  not better
+  l500_vol_sec full   ret  +114.8% (vs  +100.7%)  Sharpe  0.86 (vs  0.77)  maxDD  -23.6% (vs  -25.2%)
+
+ADDENDUM 7 RETURN BOOSTERS vs l500_vol (pass, BEFORE the split: higher return AND Sharpe no more than 0.05 lower AND maxDD no more than 10 points worse)
+  l500_spx   before ret  +223.4% (vs  +164.5%)  Sharpe  1.22 (vs  1.14)  maxDD  -31.1% (vs  -24.1%)  PASS
+  l500_spx   after  ret   -29.1% (vs   -24.1%)  Sharpe -1.89 (vs -1.98)  maxDD  -29.1% (vs  -24.8%)  not better
+  l500_spx   full   ret  +129.3% (vs  +100.7%)  Sharpe  0.81 (vs  0.77)  maxDD  -31.1% (vs  -25.2%)
+  l500_buf   before ret  +158.6% (vs  +164.5%)  Sharpe  1.11 (vs  1.14)  maxDD  -22.9% (vs  -24.1%)  NOT PASSED
+  l500_buf   after  ret   -23.8% (vs   -24.1%)  Sharpe -1.94 (vs -1.98)  maxDD  -24.8% (vs  -24.8%)  better
+  l500_buf   full   ret   +97.1% (vs  +100.7%)  Sharpe  0.75 (vs  0.77)  maxDD  -25.4% (vs  -25.2%)
+  l500_v35   before ret  +238.1% (vs  +164.5%)  Sharpe  1.15 (vs  1.14)  maxDD  -32.1% (vs  -24.1%)  PASS
+  l500_v35   after  ret   -32.7% (vs   -24.1%)  Sharpe -1.94 (vs -1.98)  maxDD  -33.5% (vs  -24.8%)  not better
+  l500_v35   full   ret  +127.6% (vs  +100.7%)  Sharpe  0.75 (vs  0.77)  maxDD  -34.0% (vs  -25.2%)
+  l500_combo before ret  +275.9% (vs  +164.5%)  Sharpe  1.17 (vs  1.14)  maxDD  -34.9% (vs  -24.1%)  NOT PASSED
+  l500_combo after  ret   -36.3% (vs   -24.1%)  Sharpe -1.88 (vs -1.98)  maxDD  -37.3% (vs  -24.8%)  not better
+  l500_combo full   ret  +139.5% (vs  +100.7%)  Sharpe  0.75 (vs  0.77)  maxDD  -38.2% (vs  -25.2%)
+  realized gains by year (short-term / long-term $) for the after-tax view: trader/momentum/realized.csv -> aftertax.py
+
+ADDENDUM 8 RESIDUAL MOMENTUM (pass, BEFORE the split: higher Sharpe AND smaller max drawdown than the comparison)
+  res_l500  vs mom20_l500 before ret  +344.3% (vs  +459.2%)  Sharpe  1.61 (vs  1.30)  maxDD  -23.3% (vs  -41.1%)  PASS
+  res_l500  vs mom20_l500 after  ret   -35.3% (vs   -56.4%)  Sharpe -1.76 (vs -1.82)  maxDD  -37.9% (vs  -57.3%)  better
+  res_l500  vs mom20_l500 full   ret  +187.5% (vs  +143.8%)  Sharpe  1.00 (vs  0.70)  maxDD  -37.9% (vs  -57.9%)
+  res_spx   vs l500_spx   before ret  +263.3% (vs  +223.4%)  Sharpe  1.57 (vs  1.22)  maxDD  -23.3% (vs  -31.1%)  PASS
+  res_spx   vs l500_spx   after  ret   -24.5% (vs   -29.1%)  Sharpe -1.87 (vs -1.89)  maxDD  -25.7% (vs  -29.1%)  better
+  res_spx   vs l500_spx   full   ret  +174.4% (vs  +129.3%)  Sharpe  1.11 (vs  0.81)  maxDD  -25.7% (vs  -31.1%)
+
+ACTIVE RETURN vs CONTROL (monthly, % points; 95% bootstrap interval over months; spans zero = not distinguishable from zero)
+  mom20         minus ew         mean +0.38%/month [-2.55%, +3.14%]  P(>0) 58%  (about +4.6% per year)  months: 49
+  mom20_regime  minus ew_regime  mean -0.17%/month [-2.86%, +2.40%]  P(>0) 42%  (about -2.0% per year)  months: 49
+  mom20_l500    minus ew500      mean +1.94%/month [-1.31%, +5.12%]  P(>0) 87%  (about +25.9% per year)  months: 49
+
+MARKET LINK AND MONTHS (alpha/beta vs the S&P 500 from daily returns)
+strategy         alpha   beta   corr best month           worst month            % up
+-------------------------------------------------------------------------------------
+mom20           -14.7%   2.13   0.64 2024-02 +30.1%       2026-07 -23.4%          51%
+mom20_regime    -23.0%   1.66   0.52 2024-02 +30.1%       2026-07 -23.4%          45%
+ew               -6.3%   1.07   0.88 2023-01 +10.6%       2026-11 -7.8%           57%
+ew_regime       -10.1%   0.74   0.71 2023-12 +9.5%        2026-11 -7.8%           53%
+dvw              -1.0%   1.35   0.94 2026-04 +13.9%       2026-11 -12.6%          61%
+mom20_l500       +1.8%   2.23   0.66 2026-04 +39.3%       2026-11 -28.5%          55%
+ew500            -4.4%   1.04   0.92 2023-11 +10.1%       2026-11 -8.9%           55%
+l500_vol         +2.9%   1.22   0.66 2024-02 +29.2%       2026-07 -11.2%          55%
+l500_dip         +4.0%   0.92   0.44 2026-04 +30.7%       2025-11 -18.9%          45%
+l500_vol_sec     +5.1%   1.16   0.66 2024-02 +30.4%       2024-04 -10.0%          55%
+l500_spx         +1.4%   1.62   0.76 2024-02 +30.0%       2026-11 -15.4%          59%
+l500_buf         +2.6%   1.21   0.66 2024-02 +33.0%       2024-12 -12.0%          51%
+l500_v35         +3.1%   1.60   0.67 2024-02 +34.4%       2026-07 -15.5%          55%
+l500_combo       +1.6%   1.86   0.71 2024-02 +41.8%       2026-11 -18.2%          53%
+res_l500        +11.6%   1.33   0.63 2026-04 +31.0%       2026-11 -22.9%          65%
+res_spx         +10.3%   1.22   0.71 2026-04 +21.0%       2026-11 -17.0%          65%
+
+EQUITY CHANGE BY CALENDAR YEAR ($)
+strategy            2022      2023      2024      2025      2026
+----------------------------------------------------------------
+mom20               -840     +2737     +2391     -1170      -982
+mom20_regime        -910      +747     +1977     -2501     -2399
+ew                  -394     +1679     +1031     +1353      +193
+ew_regime           -681      -211      +832      +698      -685
+dvw                 -528     +3619     +3687     +3309      -315
+mom20_l500          -802     +2237     +5823    +10789     -3671
+ew500               -347     +1824     +1560     +1966      -135
+l500_vol            -802     +2161     +4834     +3444      +434
+l500_dip            -736      -140     +2525     +4002     +1156
+l500_vol_sec        -864     +2450     +5847     +4273      -222
+l500_spx            -802     +2284     +5763     +5481      +208
+l500_buf            -776      +929     +6778     +2982      -207
+l500_v35            -802     +2237     +5976     +5027      +326
+l500_combo          -777     +1216     +8701     +6280     -1475
+res_l500            -380     +2146     +5489     +7571     +3921
+res_spx             -380     +2146     +5489     +7373     +2815
+S&P 500             -298     +2351     +2809     +2435      +164
+
+IMPLEMENTATION
+strategy        avg names  % days held  turnover/year   costs paid
+------------------------------------------------------------------
+mom20                20.0         100%           991%       277.00
+mom20_regime         17.9          89%          1013%       216.66
+ew                 1372.6         100%           213%        51.72
+ew_regime          1230.7          89%           376%        73.02
+dvw                1372.6         100%           146%        47.23
+mom20_l500           20.0         100%           780%       329.43
+ew500               500.0         100%           233%        59.94
+l500_vol             20.0         100%           482%       152.72
+l500_dip             11.6          98%          2151%       553.22
+l500_vol_sec         20.0         100%           496%       165.11
+l500_spx             20.9         100%           504%       176.58
+l500_buf             19.7         100%           194%        62.42
+l500_v35             20.0         100%           593%       209.62
+l500_combo           20.8         100%           909%       354.09
+res_l500             20.0         100%          1021%       410.34
+res_spx              20.4         100%           869%       331.75
+
+NOTES: fractional shares; today's stock list (survivorship bias shared by the controls); the controls are the honest comparison, the S&P is informational.
+
+strategy          net P&L   return    CAGR  Sharpe   maxDD
+mom20            +2136.44    21.4%    5.0%    0.35  -50.7%
+mom20_regime     -3086.11   -30.9%   -8.9%    0.05  -56.3%
+ew               +3863.13    38.6%    8.6%    0.54  -24.3%
+ew_regime          -47.43    -0.5%   -0.1%    0.07  -18.2%
+dvw              +9772.54    97.7%   18.8%    0.90  -24.3%
+mom20_l500      +14375.80   143.8%   25.2%    0.70  -57.9%
+ew500            +4867.05    48.7%   10.5%    0.67  -21.4%
+l500_vol        +10070.85   100.7%   19.2%    0.77  -25.2%
+l500_dip         +6806.90    68.1%   14.0%    0.57  -38.5%
+l500_vol_sec    +11482.30   114.8%   21.3%    0.86  -23.6%
+l500_spx        +12933.65   129.3%   23.3%    0.81  -31.1%
+l500_buf         +9707.16    97.1%   18.7%    0.75  -25.4%
+l500_v35        +12763.93   127.6%   23.1%    0.75  -34.0%
+l500_combo      +13945.86   139.5%   24.7%    0.75  -38.2%
+res_l500        +18746.71   187.5%   30.6%    1.00  -37.9%
+res_spx         +17442.21   174.4%   29.0%    1.11  -25.7%
+S&P 500          +7460.93    74.6%   15.1%    1.01  -18.9%
+mom20 vs ew: before the split BETTER; full period not better; active return +0.38%/month, interval spans zero
+mom20_regime vs ew_regime: before the split BETTER; full period not better; active return -0.17%/month, interval spans zero
+mom20_l500 vs ew500: before the split BETTER; full period better; active return +1.94%/month, interval spans zero
+
+Full report: trader/momentum/report.txt
+One row per strategy: trader/momentum/summary.csv   <- send me these, not screen text

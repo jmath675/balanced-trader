@@ -1,0 +1,7 @@
+INSIDER PURCHASES BACKTEST, Addendum 10 | 2022-04-01 -> 2026-04-30 | 48980 officer/director purchases in the universe | cost 0.05%/side
+strategy       return  Sharpe    maxDD  avg names (months with none)
+ins_cluster     57.1%    0.54   -31.6%  15.8 (0)
+ins_single       4.9%    0.18   -35.9%  19.8 (0)
+ins_spx         50.6%    0.51   -31.6%  15.8 (0)
+S&P 500         59.1%    0.75   -21.9%  
+ins_spx vs res_spx (higher return AND Sharpe, same window): NOT PASSED

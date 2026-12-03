@@ -1,0 +1,11 @@
+INVESTOR-BUY OVERLAY ON res_spx, Addendum 12 (shadow) | 2022-11-30 -> 2026-11-20 | tranche 3%, take profit +10%, max 63 sessions, max 5 open
+overlay     return  Sharpe   maxDD | tranches | avg tranche excess vs S&P [95% interval by month] | hit | avg days | after-tax return*
+none        173.2%    1.10  -25.7% |
+insider     175.4%    1.11  -25.6% |       17 | +3.07% [-0.66%, +8.41%] | 64% | 22 | sleeve adds +2.2% pre-tax, +1.5% after 33%
+house       177.4%    1.12  -25.3% |       36 | +1.03% [-5.58%, +4.23%] | 55% | 22 | sleeve adds +4.2% pre-tax, +2.8% after 33%
+both        180.0%    1.13  -25.1% |       51 | +1.72% [-1.12%, +5.52%] | 58% | 22 | sleeve adds +6.8% pre-tax, +4.5% after 33%
+control     185.9%    1.16  -25.5% |      165 | +1.25% [+0.06%, +3.92%] | 58% | 24 | sleeve adds +12.7% pre-tax, +8.5% after 33%
+insider pass (interval above zero AND Sharpe >= no overlay AND beats control): NOT PASSED
+house pass (interval above zero AND Sharpe >= no overlay AND beats control): NOT PASSED
+both pass (interval above zero AND Sharpe >= no overlay AND beats control): NOT PASSED
+* sleeve profit after a 33% short-term tax; the base res_spx is shown pre-tax in every row
