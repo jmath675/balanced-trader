@@ -293,3 +293,23 @@ r20_h best in both windows, also since 2026-06-03 (-23% vs -25%) and smaller max
 `orb.py` + `fetch_intraday.py`: the original repo's default opening-range breakout on 60 days of 5-minute bars (run pending).
 ORB result (2026-09-09 -> 2026-12-02, 100 most-traded stocks): 3,263 trades, 38% wins, -0.15%/trade, -12.1% compounded; gappers -14.6%;
 S&P -3.4%. res_spx 2026-09-08 -> 2026-11-20: -19.5% (twice-monthly -18.9%), S&P -9.9%. res_spx_h added to paper.py (2026-12-02).
+
+## Addendum 19 (2026-12-03): momentum-crash guards, exploratory (results recorded same day)
+`crash.py`: guards bear (S&P 24m < 0), gap (winners trailed losers by 10%+ last month), self (own 21-day loss 10%+) cut stocks to 50%;
+fast = 42-day volatility dial. After tax (33/24): 10y none_h +196.4%, fast_h +190.6%, self_h +187.4%, bear_h +185.7%, gap_m +181.6%,
+none_m +178.2%, gap_h +165.2%. 5y none_h +115.9%, bear_h +114.3%, gap_h +108.6%, self_h +107.5%, fast_h +103.8%. No guard adopted:
+gap trims the since-June loss by ~2 points but costs more elsewhere.
+
+## Addendum 20 (2026-12-03): aggressive res_spx_h with per-stock loss caps, exploratory (results recorded same day)
+`aggro.py` on trader10 (2017-11-30 -> 2026-11-20), twice-monthly, after tax 33%/19% (Washington, $10k start): v25_eq_none (=res_spx_h)
+$30,243; full_eq_none $30,608 (max DD -47% vs -36%, since June -33% vs -23%); every loss cap (trailing 15%/25% since rebalance, 50-day
+average) and rank-tilted weights lowered after-tax results ($20.5k-$28.9k). VTI instead of the S&P fund (grid.py --sleeve-symbol VTI):
++2-3 points over 9 years, ~0 over 4. Nothing adopted.
+
+## Addendum 21 (2026-12-03): rebalance frequency x universe size x ETFs in the ranking, exploratory (results recorded same day)
+`grid2.py` on trader10 (2017-11-30 -> 2026-11-20), after tax 33%/19%, $10k: fw_u500_etf $31,743; fw_u1000 $30,909; fh_u500 (= res_spx_h)
+$30,243; fh_u500_etf $29,892; fh_u1000 $29,583; fw_u500 $29,184; fm_u500_etf $29,176; fm_u500 $28,404; fm_u1000 $26,080.
+Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made +179% vs res_spx_h +208%: fails the check. ETFs (40 sector,
+country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
+res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
+res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.

@@ -15,8 +15,12 @@ TOPS, FREQS = [10, 15, 20], ["m", "h"]
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--out-dir", default="trader")
     ap.add_argument("--start", default="2022-11-30"); ap.add_argument("--end", default="2026-11-20")
+    ap.add_argument("--sleeve-symbol", help="park the volatility-dial remainder in this fund instead of the S&P 500 (e.g. VTI; needs <out-dir>/cache/<SYM>.json)")
     a = ap.parse_args(argv)
     data, idx = dips.load(a.out_dir); data[mo.SPX] = idx
+    if a.sleeve_symbol:
+        import json
+        data[mo.SPX] = json.load(open(os.path.join(a.out_dir, "cache", a.sleeve_symbol + ".json")))
     cal = [d for d in idx["d"] if a.start <= d <= a.end]
     E, slip = 10000.0, 0.0005
     cfg = ["r%d_%s" % (n, f) for n in TOPS for f in FREQS]
@@ -48,7 +52,7 @@ def main(argv=None):
             tf = {s: sc / n for s in top}
             if sc < 1: tf[mo.SPX] = 1 - sc
             pend[c] = (cal[k + 1], tf, {s: 1.0 / n for s in top})
-    od = os.path.join(a.out_dir, "grid"); os.makedirs(od, exist_ok=True)
+    od = os.path.join(a.out_dir, "grid" + ("_" + a.sleeve_symbol if a.sleeve_symbol else "")); os.makedirs(od, exist_ok=True)
     i0 = mo.px_close(idx, cal[0])
     with open(os.path.join(od, "equity.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["date"] + cfg + ["spx_scaled"]); w.writerow([cal[0]] + [E] * len(cfg) + [E])
