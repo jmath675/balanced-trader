@@ -10,7 +10,7 @@ Any day after that (at least the day after a rebalance, and at each month end be
   py skills\\balanced-backtest\\scripts\\paper.py status      # one line per strategy vs the S&P 500 (no data needed)
 
 Strategies (same rules as the backtest, PREREGISTERED.md): l500_vol (baseline), l500_spx (idle cash in the S&P, Addendum 7 pass),
-l500_combo (S&P + 35% vol target + top-40 hold buffer; the higher-risk option), l500_combo40 (the same holding 40 names), res_spx (residual momentum + l500_spx rules), res_spx_h (res_spx rebalanced twice a month: also run 'paper.py rebalance --mid' after the close on the last trading day on or before the 15th; Addendum 18 candidate). "^GSPC" rows stand for an S&P 500 index fund. Each starts with $10,000 of paper money;
+l500_combo (S&P + 35% vol target + top-40 hold buffer; the higher-risk option), l500_combo40 (the same holding 40 names), res_spx (residual momentum + l500_spx rules), res_etf_w (res_spx with 40 sector/country/commodity/bond ETFs in the ranking, rebalanced weekly: 'paper.py rebalance --weekly'; Addendum 21 candidate), res_spx_h (res_spx rebalanced twice a month: also run 'paper.py rebalance --mid' after the close on the last trading day on or before the 15th; Addendum 18 candidate). "^GSPC" rows stand for an S&P 500 index fund. Each starts with $10,000 of paper money;
 the S&P 500 benchmark buys the index at the same first open. Fills at the next session's open, 0.05% cost per side, fractional shares.
 State: trader/paper/state.json. History: trader/paper/ledger.csv (one row per update). Not financial advice.
 """
@@ -21,7 +21,10 @@ sys.path.insert(0, HERE)
 import backtest as bt
 import momentum as mo
 
-ALL = ["l500_vol", "l500_spx", "l500_combo", "l500_combo40", "res_spx", "res_spx_h"]      # res_spx: residual momentum (Addendum 8 pass)
+ALL = ["l500_vol", "l500_spx", "l500_combo", "l500_combo40", "res_spx", "res_spx_h", "res_etf_w"]
+# Addendum 21 candidate: these ETFs compete with the 500 stocks in res_etf_w's ranking (cache files <TICKER>.json; auto.py downloads them)
+ETFS = ("XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC SMH IGV XBI KRE ITB XOP GDX QQQ IWM MDY EFA EEM VGK EWJ EWZ EWG EWU EWT EWY "
+        "INDA FXI GLD SLV USO DBC TLT IEF HYG TIP").split()      # res_spx: residual momentum (Addendum 8 pass)
 STRATS = list(ALL)       # active ones; set "paper_strategies": [...] in trader/config.json to turn strategies on or off
 
 
@@ -95,6 +98,14 @@ def load(out_dir):
     if os.path.exists(sp):
         mo.SECTORS.update(json.load(open(sp)).get("sector", {}))
     ref = max(data, key=lambda s: (data[s]["d"][-1], len(data[s]["d"])))   # most recent bar first: a stale file must not cut the calendar
+    for t in ETFS:                                         # held and priced like stocks, but kept out of the stock-only rankings
+        p = os.path.join(cache, t + ".json")
+        if os.path.exists(p):
+            try:
+                b = json.load(open(p))
+                if len(b.get("d", [])) >= 100: data[t] = b
+            except ValueError:
+                pass
     idx = load_index(cache)
     if idx:
         data[mo.SPX] = idx
@@ -104,6 +115,7 @@ def load(out_dir):
 def picks(data, cal, asof, slip, top=20, idx=None):
     """Target weights per strategy at the close of `asof`, exactly as the backtest computes them."""
     e = cal.index(asof)
+    full, data = data, {k: v for k, v in data.items() if k not in ETFS}
     sim = cal[max(0, e - 160):e + 1]                       # a short run of the backtest gives mom20_l500's recent daily curve
     _, curves, _, _, _ = mo.run(data, idx, sim, 10000.0, slip, top)
     curve = [10000.0] + curves["mom20_l500"]
@@ -120,6 +132,8 @@ def picks(data, cal, asof, slip, top=20, idx=None):
            "res_spx_h": None,
            "l500_combo40": {"buffer": ranked[:mo.BUFFER_N + 2 * top], "scale": scale35, "spx": has_spx, "top": 2 * top}}
     out["res_spx_h"] = dict(out["res_spx"])
+    etfs = [t for t in ETFS if t in full and len(full[t]["d"]) > 300 and full[t]["d"][-1] >= asof]
+    out["res_etf_w"] = res_targets(full, idx, asof, [x[0] for x in big] + etfs, top, mo.vol_scale([10000.0] + curves["res_l500"]), has_spx)
     return out, (scale, scale35), dict(snap)
 
 
@@ -148,15 +162,16 @@ def cmd_rebalance(a):
     if st["last_mark"] and st["last_mark"] < asof:
         print("note: last update was %s; run 'paper.py update' first so the ledger is current" % st["last_mark"])
     tg, scale, mom = picks(data, cal, asof, a.slippage_pct / 100.0, idx=idx)
-    if a.mid:                                              # mid-month: only the twice-a-month strategy trades
-        tg = {n: (tg[n] if n == "res_spx_h" else None) for n in tg}
+    if a.mid or a.weekly:                                  # mid-month / week-end: only those strategies trade
+        keep = ({"res_spx_h"} if a.mid else set()) | ({"res_etf_w"} if a.weekly else set())
+        tg = {n: (tg[n] if n in keep else None) for n in tg}
     st["pending"] = {"signal_date": asof, "targets": tg, "scale": list(scale)}
     save_state(sp, st)
-    fp = os.path.join(pd, ("picks_mid_%s.csv" if a.mid else "picks_%s.csv") % asof)
+    fp = os.path.join(pd, "picks_%s%s%s.csv" % ("mid_" if a.mid else "", "week_" if a.weekly else "", asof))
     with open(fp, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["strategy", "symbol", "sector", "weight", "dollars_per_10k", "momentum_12_1", "last_close"])
-        for n in [x for x in ("l500_vol", "l500_spx", "res_spx", "res_spx_h") if x in STRATS and tg.get(x)]:
+        for n in [x for x in ("l500_vol", "l500_spx", "res_spx", "res_spx_h", "res_etf_w") if x in STRATS and tg.get(x)]:
             for s, wt in sorted(tg[n].items(), key=lambda x: -x[1]):
                 w.writerow([n, s, mo.SECTORS.get(s, ""), round(wt, 4), round(10000 * wt, 2), round(mom.get(s, 0.0), 4), mo.px_close(data[s], asof)])
         held = set(st["ports"].get("l500_combo", {}).get("sh", {}))
@@ -164,8 +179,8 @@ def cmd_rebalance(a):
             w.writerow(["l500_combo rank %d%s" % (i + 1, " (held: kept)" if s in held else ""), s, mo.SECTORS.get(s, ""), "", "",
                         round(mom.get(s, 0.0), 4), mo.px_close(data[s], asof)])
     sc, sc35 = scale
-    if a.mid:
-        print("mid-month signal %s for res_spx_h only -> %s (filled at the next open by 'paper.py update')" % (asof, fp)); return
+    if a.mid or a.weekly:
+        print("signal %s for %s only -> %s (filled at the next open by 'paper.py update')" % (asof, ", ".join(sorted(keep)), fp)); return
     print("signal %s | stocks %.0f%% (l500_vol, l500_spx; the rest is cash / the S&P) | l500_combo stocks %.0f%%, rest S&P" % (asof, 100 * sc, 100 * sc35))
     print("picks -> %s  (filled at the next session's open by 'paper.py update'; holdings_<date>.csv shows the result)" % fp)
 
@@ -267,6 +282,7 @@ def main(argv=None):
     ap.add_argument("command", choices=["rebalance", "update", "status"])
     ap.add_argument("--asof", help="rebalance: signal date (default: last date in the cache)")
     ap.add_argument("--mid", action="store_true", help="rebalance: mid-month signal for res_spx_h only (first trading day after the 15th, after the close)")
+    ap.add_argument("--weekly", action="store_true", help="rebalance: week-end signal for res_etf_w only (last trading day of the week, after the close)")
     ap.add_argument("--equity", type=float, default=10000.0)
     ap.add_argument("--slippage-pct", type=float, default=0.05)
     ap.add_argument("--out-dir", default="trader")

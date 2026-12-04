@@ -39,7 +39,7 @@ class Paper(unittest.TestCase):
         st2 = st["ports"]["l500_combo"]
         self.assertIn("basis", st2)
         rows = list(csv.reader(open(os.path.join(root, "paper", "ledger.csv"))))
-        self.assertEqual(rows[0], ["date", "l500_vol", "l500_spx", "l500_combo", "l500_combo40", "res_spx", "res_spx_h", "spx"])
+        self.assertEqual(rows[0], ["date", "l500_vol", "l500_spx", "l500_combo", "l500_combo40", "res_spx", "res_spx_h", "res_etf_w", "spx"])
         self.assertEqual(len(rows), 2)
         self.assertIn("S&P 500", run(root, "status"))
 

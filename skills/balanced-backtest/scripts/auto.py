@@ -6,6 +6,7 @@
 1. paper.py update   (fills pending orders at today's open, marks to today's close)
 2. dips.py scan      (shadow dip log with headlines)
 3. on the last trading day on or before the 15th: paper.py rebalance --mid   (res_spx_h only)
+   on the last trading day of each week:         paper.py rebalance --weekly (res_etf_w only; both flags can combine)
    on the last trading day of the month:          paper.py rebalance         (all strategies)
 Does nothing in step 3 if the cache does not end today (a holiday, or Yahoo not updated yet).
 """
@@ -39,6 +40,13 @@ def main():
     ny = dt.datetime.utcnow() - dt.timedelta(hours=5)
     if trading(ny.date()) and (ny.hour, ny.minute) < (16, 15) and "--force" not in sys.argv:
         print("market still open (New York %s): run after 4:15 pm ET, or pass --force" % ny.strftime("%H:%M")); return 0
+    sys.path.insert(0, HERE)
+    import momentum as mo, paper
+    for t in paper.ETFS:                                    # res_etf_w ranks these too; scan.py only downloads single stocks
+        try:
+            mo.scan.fetch_bars(t, os.path.join(out, "cache"), cache_hours=12, rng="5y")
+        except Exception as ex:
+            print("ETF %s not refreshed: %s" % (t, ex))
     rc = run("paper.py", "update")
     run("dips.py", "scan")
     idx = json.load(open(os.path.join(out, "cache", "%5EGSPC.json")))
@@ -48,10 +56,9 @@ def main():
         print("cache ends %s, today %s: no rebalance check" % (last, today)); return rc
     nxt = next_trading(today)
     if nxt.month != today.month:
-        return run("paper.py", "rebalance")
-    if today.day <= 15 < nxt.day:
-        return run("paper.py", "rebalance", "--mid")
-    return rc
+        return run("paper.py", "rebalance")                 # month-end: every strategy
+    flags = (["--mid"] if today.day <= 15 < nxt.day else []) + (["--weekly"] if nxt.isocalendar()[1] != today.isocalendar()[1] else [])
+    return run("paper.py", "rebalance", *flags) if flags else rc
 
 
 if __name__ == "__main__":
