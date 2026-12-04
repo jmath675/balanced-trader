@@ -42,9 +42,14 @@ def main():
         print("market still open (New York %s): run after 4:15 pm ET, or pass --force" % ny.strftime("%H:%M")); return 0
     sys.path.insert(0, HERE)
     import momentum as mo, paper
+    import backtest as bt
+    try:                                                    # fresh S&P bars (paper.py itself only refetches after 12 hours)
+        mo.scan.fetch_bars(bt.INDEX_SYMBOL, os.path.join(out, "cache"), cache_hours=2, rng="5y")
+    except Exception as ex:
+        print("S&P 500 not refreshed: %s" % ex)
     for t in paper.ETFS:                                    # res_etf_w ranks these too; scan.py only downloads single stocks
         try:
-            mo.scan.fetch_bars(t, os.path.join(out, "cache"), cache_hours=12, rng="5y")
+            mo.scan.fetch_bars(t, os.path.join(out, "cache"), cache_hours=2, rng="5y")
         except Exception as ex:
             print("ETF %s not refreshed: %s" % (t, ex))
     rc = run("paper.py", "update")
