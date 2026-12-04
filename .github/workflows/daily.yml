@@ -5,6 +5,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  issues: write
 concurrency: daily
 jobs:
   run:
@@ -25,9 +26,17 @@ jobs:
         run: python skills/balanced-scanner/scripts/scan.py scan --range 5y --workers 4 --cache-hours 2
       - name: paper update, dip log, rebalances
         run: python skills/balanced-backtest/scripts/auto.py
+      - name: open a GitHub issue with real-money orders (signal days only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f trader/live/ISSUE.md ]; then
+            gh issue create --title "$(head -n 1 trader/live/ISSUE.md)" --body-file <(tail -n +2 trader/live/ISSUE.md)
+            rm trader/live/ISSUE.md
+          fi
       - name: save results
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add trader/paper trader/dips
+          git add trader/paper trader/dips trader/live
           git diff --cached --quiet || (git commit -m "paper run $(date -u +%Y-%m-%d)" && git push)

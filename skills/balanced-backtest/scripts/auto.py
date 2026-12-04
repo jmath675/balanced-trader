@@ -8,6 +8,8 @@
 3. on the last trading day on or before the 15th: paper.py rebalance --mid   (res_spx_h only)
    on the last trading day of each week:         paper.py rebalance --weekly (res_etf_w only; both flags can combine)
    on the last trading day of the month:          paper.py rebalance         (all strategies)
+4. orders.py mark every day, and orders.py plan after a signal for the live strategy (trader/live/config.json): the GitHub job
+   turns trader/live/ISSUE.md into a GitHub issue so you get notified.
 Does nothing in step 3 if the cache does not end today (a holiday, or Yahoo not updated yet).
 """
 import datetime as dt, json, os, subprocess, sys
@@ -47,7 +49,8 @@ def main():
         mo.scan.fetch_bars(bt.INDEX_SYMBOL, os.path.join(out, "cache"), cache_hours=2, rng="5y")
     except Exception as ex:
         print("S&P 500 not refreshed: %s" % ex)
-    for t in paper.ETFS:                                    # res_etf_w ranks these too; scan.py only downloads single stocks
+    fund = json.load(open(os.path.join(out, "live", "config.json"))).get("fund", "VOO") if os.path.exists(os.path.join(out, "live", "config.json")) else "VOO"
+    for t in list(paper.ETFS) + [fund]:                                    # res_etf_w ranks these too; scan.py only downloads single stocks
         try:
             mo.scan.fetch_bars(t, os.path.join(out, "cache"), cache_hours=2, rng="5y")
         except Exception as ex:
@@ -57,13 +60,19 @@ def main():
     idx = json.load(open(os.path.join(out, "cache", "%5EGSPC.json")))
     last = dt.date.fromisoformat(idx["d"][-1])
     today = (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()       # New York date (close enough after 4 pm ET)
+    run("orders.py", "mark")                                 # the real-money book, valued at today's close
     if last != today or not trading(today):
         print("cache ends %s, today %s: no rebalance check" % (last, today)); return rc
     nxt = next_trading(today)
     if nxt.month != today.month:
-        return run("paper.py", "rebalance")                 # month-end: every strategy
-    flags = (["--mid"] if today.day <= 15 < nxt.day else []) + (["--weekly"] if nxt.isocalendar()[1] != today.isocalendar()[1] else [])
-    return run("paper.py", "rebalance", *flags) if flags else rc
+        rc = run("paper.py", "rebalance")                   # month-end: every strategy
+    else:
+        flags = (["--mid"] if today.day <= 15 < nxt.day else []) + (["--weekly"] if nxt.isocalendar()[1] != today.isocalendar()[1] else [])
+        if not flags:
+            return rc
+        rc = run("paper.py", "rebalance", *flags)
+    run("orders.py", "plan")                                 # real-money orders when the live strategy has a new signal
+    return rc
 
 
 if __name__ == "__main__":

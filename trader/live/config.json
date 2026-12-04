@@ -1,0 +1,6 @@
+{
+  "strategy": "res_spx_h",
+  "fund": "VOO",
+  "start_cash": 2000,
+  "min_order": 5
+}
