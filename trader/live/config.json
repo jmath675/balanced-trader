@@ -1,5 +1,5 @@
 {
-  "strategy": "res_spx_h",
+  "strategy": "res_etf_w",
   "fund": "VOO",
   "start_cash": 2000,
   "min_order": 5
