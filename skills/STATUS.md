@@ -3,7 +3,7 @@
 Attach this file (or skills.zip) to a new chat and say "continue from STATUS.md".
 
 ## User / setup
-- Windows, runs scripts locally from `C:\Users\jmath\balanced-trader` (folders: `skills\`, `trader\` = data, cache, outputs).
+- Windows, runs scripts locally from a `balanced-trader` folder (folders: `skills\`, `trader\` = data, cache, outputs).
 - On a credit cap: keep replies lean; scripts write reports to files; user sends `report.txt` / `summary.csv`, not screen text.
 - Deliver updates as a skills-only zip (`skills.zip`); user copies it over `skills\` and keeps `trader\`.
 - Goal: single stocks only (no ETFs/index funds), maximize profit; less aggressive than intraday day trading
