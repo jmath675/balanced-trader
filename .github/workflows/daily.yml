@@ -34,9 +34,11 @@ jobs:
             gh issue create --title "$(head -n 1 trader/live/ISSUE.md)" --body-file <(tail -n +2 trader/live/ISSUE.md)
             rm trader/live/ISSUE.md
           fi
+      - name: rebuild the dashboard page (docs/index.html)
+        run: python skills/balanced-backtest/scripts/dashboard.py
       - name: save results
         run: |
           git config user.name "paper-bot"
           git config user.email "paper-bot@users.noreply.github.com"
-          git add trader/paper trader/dips trader/live
+          git add trader/paper trader/dips trader/live docs
           git diff --cached --quiet || (git commit -m "paper run $(date -u +%Y-%m-%d)" && git push)

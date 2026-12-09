@@ -1,0 +1,627 @@
+<style>
+.bt-wrap { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.bt-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.bt-lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+.bt-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); }
+.bt-tab { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg-muted); cursor: pointer; }
+.bt-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+.bt-section { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.bt-section[hidden] { display: none; }
+.bt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+.bt-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.bt-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.bt-card .bt-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); }
+.bt-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; display: inline-block; }
+.bt-tile-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.bt-tile-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+.bt-chart { position: relative; min-height: 300px; }
+.bt-chart.bt-short { min-height: 220px; }
+.bt-chart svg { display: block; width: 100%; overflow: visible; }
+.bt-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.bt-chart .bt-axis path, .bt-chart .bt-axis line { stroke: var(--cds-chart-axis); }
+.bt-chart .bt-grid line { stroke: var(--cds-chart-grid); }
+.bt-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; font-variant-numeric: tabular-nums; }
+.bt-tip b { display: block; margin-bottom: 2px; }
+.bt-tip .bt-row { display: flex; gap: var(--cds-gap-sm); align-items: center; justify-content: space-between; }
+.bt-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.bt-chips { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin-bottom: var(--cds-gap-sm); }
+.bt-chip { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); border-radius: 999px; padding: 2px 10px; cursor: pointer; display: inline-flex; align-items: center; }
+.bt-chip[aria-pressed="false"] { color: var(--color-fg-muted); opacity: .6; }
+.bt-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.bt-tablewrap { overflow-x: auto; }
+.bt-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.bt-table th, .bt-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.bt-table th:first-child, .bt-table td:first-child { text-align: left; }
+.bt-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.bt-good { color: var(--color-ok); }
+.bt-bad { color: var(--color-bad); }
+.bt-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.bt-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
+.bt-foot summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.bt-foot dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: var(--cds-font-size-caption); }
+.bt-foot dt { font-family: monospace; }
+.bt-foot dd { margin: 0; color: var(--color-fg-muted); }
+@media print { .bt-tabs, .bt-chips { display: none; } .bt-section { break-before: page; } }
+</style>
+
+<div class="bt-wrap">
+  <header>
+    <h1 class="bt-title">Balanced Trader: can momentum beat the S&amp;P 500?</h1>
+    <p class="bt-lede">The best backtest, residual momentum with idle cash in the S&amp;P (res_spx), returned <b data-draw="lede_res" class="dash-skeleton" data-source="momentum_summary" data-field="return_pct" data-where="strategy=res_spx">—</b> from Nov 2022 to Nov 2026 against <b data-draw="lede_spx" class="dash-skeleton" data-source="momentum_summary" data-field="return_pct" data-where="strategy=S%26P 500">—</b> for the S&amp;P 500, but it fell <b data-draw="lede_after" class="dash-skeleton" data-source="momentum_summary" data-field="after_return_pct" data-where="strategy=res_spx">—</b> after the 2026-06-04 split, and <b data-draw="lede_losers" class="dash-skeleton" data-source="after_split_losers">—</b> backtested strategies, controls included, lost money in that stretch. Paper and live forward tests started in December 2026.</p>
+  </header>
+
+  <nav class="bt-tabs" role="tablist" aria-label="Dashboard sections">
+    <button class="bt-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="bt-tab" role="tab" data-tab="backtests" aria-selected="false">Backtests</button>
+    <button class="bt-tab" role="tab" data-tab="paper" aria-selected="false">Paper trading</button>
+    <button class="bt-tab" role="tab" data-tab="live" aria-selected="false">Live account</button>
+    <button class="bt-tab" role="tab" data-tab="experiments" aria-selected="false">Other experiments</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class="bt-section" id="overview">
+    <div class="bt-tiles">
+      <div class="bt-card" id="tile-return">
+        <div class="bt-tile-label">res_spx total return, 4-year backtest</div>
+        <span class="bt-big dash-skeleton" data-draw="t_ret" data-source="momentum_summary" data-field="return_pct" data-where="strategy=res_spx">—</span>
+        <div class="bt-tile-note">S&amp;P 500: <span data-draw="t_ret_spx" class="dash-skeleton" data-source="momentum_summary" data-field="return_pct" data-where="strategy=S%26P 500">—</span></div>
+      </div>
+      <div class="bt-card" id="tile-sharpe">
+        <div class="bt-tile-label">res_spx Sharpe ratio (return per unit of risk)</div>
+        <span class="bt-big dash-skeleton" data-draw="t_sharpe" data-source="momentum_summary" data-field="sharpe" data-where="strategy=res_spx">—</span>
+        <div class="bt-tile-note">S&amp;P 500: <span data-draw="t_sharpe_spx" class="dash-skeleton" data-source="momentum_summary" data-field="sharpe" data-where="strategy=S%26P 500">—</span></div>
+      </div>
+      <div class="bt-card" id="tile-dd">
+        <div class="bt-tile-label">res_spx worst drop from a peak</div>
+        <span class="bt-big dash-skeleton" data-draw="t_dd" data-source="momentum_summary" data-field="max_drawdown_pct" data-where="strategy=res_spx">—</span>
+        <div class="bt-tile-note">S&amp;P 500: <span data-draw="t_dd_spx" class="dash-skeleton" data-source="momentum_summary" data-field="max_drawdown_pct" data-where="strategy=S%26P 500">—</span></div>
+      </div>
+      <div class="bt-card" id="tile-after">
+        <div class="bt-tile-label">res_spx after the 2026-06-04 split (out of sample)</div>
+        <span class="bt-big dash-skeleton" data-draw="t_after" data-source="momentum_summary" data-field="after_return_pct" data-where="strategy=res_spx">—</span>
+        <div class="bt-tile-note">Before the split: <span data-draw="t_before" class="dash-skeleton" data-source="momentum_summary" data-field="before_return_pct" data-where="strategy=res_spx">—</span></div>
+      </div>
+    </div>
+
+    <div class="bt-card" id="equity-card">
+      <h3>Growth of $10,000, momentum backtests vs the S&amp;P 500</h3>
+      <p class="bt-sub">Daily, 2022-11-30 to 2026-11-20, after 0.05% trading costs. Dashed line: the S&amp;P 500. Vertical line: the 2026-06-04 split between the period the rules were tuned on and the period they were judged on.</p>
+      <div class="bt-chips" id="equity-chips">
+        <button class="bt-chip" data-series="spx_scaled" aria-pressed="true"><span class="bt-sw"></span>S&amp;P 500</button>
+        <button class="bt-chip" data-series="res_spx" aria-pressed="true"><span class="bt-sw"></span>res_spx</button>
+        <button class="bt-chip" data-series="res_l500" aria-pressed="false"><span class="bt-sw"></span>res_l500</button>
+        <button class="bt-chip" data-series="l500_spx" aria-pressed="true"><span class="bt-sw"></span>l500_spx</button>
+        <button class="bt-chip" data-series="l500_vol_sec" aria-pressed="false"><span class="bt-sw"></span>l500_vol_sec</button>
+        <button class="bt-chip" data-series="mom20_l500" aria-pressed="true"><span class="bt-sw"></span>mom20_l500</button>
+        <button class="bt-chip" data-series="ew500" aria-pressed="false"><span class="bt-sw"></span>ew500</button>
+        <button class="bt-chip" data-series="dvw" aria-pressed="false"><span class="bt-sw"></span>dvw</button>
+      </div>
+      <div class="bt-chart" data-draw="equity" data-source="momentum_equity"></div>
+    </div>
+
+    <div class="bt-card" id="drawdown-card">
+      <h3>Drawdown: how far each strategy sat below its own previous high</h3>
+      <p class="bt-sub">Same series as the chart above. Momentum's drops are much deeper than the index's.</p>
+      <div class="bt-chart bt-short" data-draw="drawdown" data-source="drawdowns"></div>
+    </div>
+  </section>
+
+  <!-- BACKTESTS -->
+  <section class="bt-section" id="backtests" hidden>
+    <div class="bt-card" id="riskreturn-card">
+      <h3>Risk vs reward for every momentum variant</h3>
+      <p class="bt-sub">Yearly growth rate (up is better) against worst drop from a peak (right is better). Filled dots passed their pre-registered addendum test; the S&amp;P 500 is the ringed dot.</p>
+      <div class="bt-chart" data-draw="scatter" data-source="momentum_summary"></div>
+    </div>
+    <div class="bt-card" id="momentum-table-card">
+      <h3>All momentum backtests</h3>
+      <p class="bt-sub">$10,000 start. "Before" is 2022-11-30 to 2026-06-04, "after" is 2026-06-04 to 2026-11-20. Alpha and beta are measured against the S&amp;P 500.</p>
+      <div class="bt-tablewrap">
+        <table class="bt-table" data-source="momentum_summary" data-row-key="strategy">
+          <thead><tr>
+            <th data-field="strategy">Strategy</th>
+            <th data-field="return_pct">Return</th>
+            <th data-field="cagr_pct">Per year</th>
+            <th data-field="sharpe">Sharpe</th>
+            <th data-field="max_drawdown_pct">Max drop</th>
+            <th data-field="before_return_pct">Before split</th>
+            <th data-field="after_return_pct">After split</th>
+            <th data-field="alpha_pct">Alpha</th>
+            <th data-field="beta">Beta</th>
+            <th data-field="addendum_pass">Passed test</th>
+          </tr></thead>
+          <tbody data-draw="momentum_table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPER -->
+  <section class="bt-section" id="paper" hidden>
+    <div class="bt-card" id="paper-chart-card">
+      <h3>Paper trading: $10,000 of pretend money in each strategy</h3>
+      <p class="bt-sub">Marked at each close since the 2026-11-30 start; dashed line is the S&amp;P 500 bought at the same open. A few weeks of forward results say little about an edge; judge it over many months.</p>
+      <div class="bt-legend" id="paper-legend">
+        <span><span class="bt-sw" data-sw="0"></span>l500_vol</span>
+        <span><span class="bt-sw" data-sw="1"></span>l500_spx</span>
+        <span><span class="bt-sw" data-sw="2"></span>l500_combo</span>
+        <span><span class="bt-sw" data-sw="3"></span>l500_combo40</span>
+        <span><span class="bt-sw" data-sw="4"></span>res_spx</span>
+        <span><span class="bt-sw" data-sw="5"></span>res_spx_h</span>
+        <span><span class="bt-sw" data-sw="6"></span>res_etf_w</span>
+        <span><span class="bt-sw" data-sw="muted"></span>S&amp;P 500</span>
+      </div>
+      <div class="bt-chart" data-draw="paper" data-source="paper_ledger"></div>
+    </div>
+    <div class="bt-card" id="paper-table-card">
+      <h3>Latest paper values</h3>
+      <p class="bt-sub">As of <span data-draw="paper_asof" data-source="paper_latest" data-field="date" data-row="0">—</span>. "vs S&amp;P" is the gap in percentage points to the index over the same days.</p>
+      <div class="bt-tablewrap">
+        <table class="bt-table" data-source="paper_latest" data-row-key="strategy">
+          <thead><tr>
+            <th data-field="strategy">Strategy</th>
+            <th data-field="value">Value</th>
+            <th data-field="return_pct">Return</th>
+            <th data-field="vs_spx_pts">vs S&amp;P</th>
+          </tr></thead>
+          <tbody data-draw="paper_table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE -->
+  <section class="bt-section" id="live" hidden>
+    <div class="bt-tiles">
+      <div class="bt-card" id="tile-live-start">
+        <div class="bt-tile-label">Invested at the start (res_etf_w, weekly)</div>
+        <span class="bt-big dash-skeleton" data-draw="live_total" data-source="live_total">—</span>
+        <div class="bt-tile-note">Planned buys from the latest signal</div>
+      </div>
+      <div class="bt-card" id="tile-live-voo">
+        <div class="bt-tile-label">Share held in VOO (stands in for the S&amp;P)</div>
+        <span class="bt-big dash-skeleton" data-draw="live_voo" data-source="live_voo_share">—</span>
+        <div class="bt-tile-note">The rest is split evenly across <span data-draw="live_n" data-source="live_names">—</span> momentum picks</div>
+      </div>
+    </div>
+    <div class="bt-card" id="live-bars-card">
+      <h3>Planned buys for the $2,000 live account</h3>
+      <p class="bt-sub">Dollar amount per ticker from the latest order list. You place every order yourself; this page never trades.</p>
+      <div class="bt-chart" data-draw="live_bars" data-source="live_orders"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIMENTS -->
+  <section class="bt-section" id="experiments" hidden>
+    <div class="bt-card" id="setups-card">
+      <h3>The original short-term setups all lost money</h3>
+      <p class="bt-sub">Growth of $10,000 for the six swing-trade configurations from the original skill pack (pullbacks, breakouts, bounces), with the S&amp;P 500 dashed. Retired as "no demonstrated edge".</p>
+      <div class="bt-legend" id="setups-legend">
+        <span><span class="bt-sw" data-sw="0"></span>growth</span>
+        <span><span class="bt-sw" data-sw="1"></span>gapfilter</span>
+        <span><span class="bt-sw" data-sw="2"></span>confirm</span>
+        <span><span class="bt-sw" data-sw="3"></span>runner</span>
+        <span><span class="bt-sw" data-sw="4"></span>combo</span>
+        <span><span class="bt-sw" data-sw="5"></span>earnings</span>
+        <span><span class="bt-sw" data-sw="muted"></span>S&amp;P 500</span>
+      </div>
+      <div class="bt-chart" data-draw="setups" data-source="setups_equity"></div>
+      <div class="bt-tablewrap">
+        <table class="bt-table" data-source="setups_summary" data-row-key="config">
+          <thead><tr>
+            <th data-field="config">Config</th>
+            <th data-field="return_pct">Return</th>
+            <th data-field="sharpe">Sharpe</th>
+            <th data-field="max_drawdown_pct">Max drop</th>
+            <th data-field="trades">Trades</th>
+            <th data-field="win_rate_pct">Win rate</th>
+            <th data-field="expectancy_R">Avg R/trade</th>
+          </tr></thead>
+          <tbody data-draw="setups_table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bt-grid2">
+      <div class="bt-card" id="drift-card">
+        <h3>Earnings drift: average move vs the market after earnings</h3>
+        <p class="bt-sub">Mean abnormal return with its 95% interval. A bar that crosses zero is not distinguishable from no effect.</p>
+        <div class="bt-chart bt-short" data-draw="drift" data-source="earnings_drift"></div>
+      </div>
+      <div class="bt-card" id="other-card">
+        <h3>Congress and insider trade copying</h3>
+        <p class="bt-sub">Each study has its own window, so compare each strategy with the S&amp;P 500 row in the same study.</p>
+        <div class="bt-tablewrap">
+          <table class="bt-table" data-source="other_studies" data-row-key="study,strategy">
+            <thead><tr>
+              <th data-field="strategy">Strategy</th>
+              <th data-field="study">Study</th>
+              <th data-field="return_pct">Return</th>
+              <th data-field="sharpe">Sharpe</th>
+              <th data-field="max_drawdown_pct">Max drop</th>
+            </tr></thead>
+            <tbody data-draw="other_table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details class="bt-foot" id="glossary">
+    <summary>What the strategy names mean</summary>
+    <dl>
+      <dt>S&amp;P 500</dt><dd>Buy and hold the index. The benchmark everything has to beat.</dd>
+      <dt>mom20</dt><dd>Each month, hold the 20 stocks with the best 12-month return (skipping the latest month), from all eligible stocks.</dd>
+      <dt>ew / ew500</dt><dd>Controls: every eligible stock (or the 500 most traded) in equal weights.</dd>
+      <dt>dvw</dt><dd>Control: every eligible stock weighted by trading volume, a rough size weighting.</dd>
+      <dt>mom20_l500</dt><dd>mom20, but picking only from the 500 most traded stocks.</dd>
+      <dt>l500_vol</dt><dd>mom20_l500 with exposure cut when its recent volatility is above 25% a year; the rest sits in cash.</dd>
+      <dt>l500_vol_sec</dt><dd>l500_vol with a 30% cap per sector.</dd>
+      <dt>l500_spx</dt><dd>l500_vol with the idle cash in the S&amp;P 500 instead.</dd>
+      <dt>l500_buf / l500_v35 / l500_combo</dt><dd>l500_vol with a hold buffer (keep while in the top 40), a 35% volatility target, or both plus S&amp;P cash.</dd>
+      <dt>l500_dip</dt><dd>Momentum picks bought only when they close at or above their trend, sold on breaks.</dd>
+      <dt>res_l500</dt><dd>Residual momentum: rank by each stock's own return after removing what the market explains, top 20 of the 500 most traded.</dd>
+      <dt>res_spx</dt><dd>res_l500 with the l500_spx volatility rule and idle cash in the S&amp;P 500. The leading candidate.</dd>
+      <dt>res_spx_h / res_etf_w</dt><dd>res_spx rebalanced twice a month, or weekly with 40 sector, country, commodity and bond ETFs allowed in the ranking. res_etf_w runs the live account.</dd>
+      <dt>The split</dt><dd>Rules were chosen on data before 2026-06-04 and then judged on the months after it, which is the honest out-of-sample test.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+window.BT = (() => {
+  const num = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+  const pct = (v, d = 1) => { const n = num(v); return isNaN(n) ? '—' : (n > 0 ? '+' : '') + n.toFixed(d) + '%'; };
+  const money = (v) => { const n = num(v); return isNaN(n) ? '—' : '$' + d3.format(',.0f')(n); };
+  const parse = d3.utcParse('%Y-%m-%d');
+  const fmtDate = d3.utcFormat('%b %-d, %Y');
+  const color = (i) => (i === 'muted' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length]);
+  const row = (id, key, val) => { const d = dash.data(id); return d.status === 'ok' ? d.data.find((r) => r[key] === val) : null; };
+  const skel = (el, status) => { if (status !== 'loading') el.classList.remove('dash-skeleton'); };
+  function failed(el, d) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'bt-note'; p.textContent = d.status === 'error' ? 'This chart could not load its data.' : '—'; el.append(p); }
+
+  // generic multi-line chart with crosshair tooltip
+  function lineChart(el, { rows, series, refDate, yFmt, height = 300, yDomain }) {
+    el.replaceChildren();
+    const W = el.clientWidth || 600, H = height;
+    const m = { t: 10, r: 12, b: 26, l: 56 };
+    const pts = rows.map((r) => ({ date: parse(r.date), r }));
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.date)).range([m.l, W - m.r]);
+    const vals = [];
+    series.forEach((s) => pts.forEach((p) => { const v = num(p.r[s.key]); if (!isNaN(v)) vals.push(v); }));
+    const y = d3.scaleLinear().domain(yDomain || d3.extent(vals)).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Line chart of ' + series.map((s) => s.label).join(', '));
+    svg.append('g').attr('class', 'bt-grid').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(0,${H - m.b})`).call((() => { const ax = d3.axisBottom(x).tickSizeOuter(0); const days = (x.domain()[1] - x.domain()[0]) / 864e5; return days < 20 ? ax.ticks(d3.utcDay.every(1)).tickFormat(d3.utcFormat('%b %-d')) : ax.ticks(Math.max(2, Math.floor(W / 110))); })());
+    svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yFmt)).call((g) => g.select('.domain').remove());
+    if (refDate) {
+      const rx = x(parse(refDate));
+      if (rx > m.l && rx < W - m.r) {
+        svg.append('line').attr('x1', rx).attr('x2', rx).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+        svg.append('text').attr('x', rx + 4).attr('y', m.t + 10).text('split');
+      }
+    }
+    series.forEach((s) => {
+      const line = d3.line().defined((p) => !isNaN(num(p.r[s.key]))).x((p) => x(p.date)).y((p) => y(num(p.r[s.key])));
+      svg.append('path').datum(pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2)
+        .attr('stroke-dasharray', s.dashed ? '5 4' : null).attr('d', line);
+      if (pts.length < 12) svg.append('g').selectAll('circle').data(pts.filter((p) => !isNaN(num(p.r[s.key])))).join('circle')
+        .attr('cx', (p) => x(p.date)).attr('cy', (p) => y(num(p.r[s.key]))).attr('r', 4).style('fill', s.color).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    });
+    const cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+    const tip = document.createElement('div'); tip.className = 'bt-tip'; tip.hidden = true; el.append(tip);
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [mx] = d3.pointer(ev);
+        const i = Math.min(pts.length - 1, Math.max(0, d3.bisector((p) => p.date).center(pts, x.invert(mx))));
+        const p = pts[i], cx = x(p.date);
+        cross.attr('x1', cx).attr('x2', cx).style('display', null);
+        tip.replaceChildren();
+        const b = document.createElement('b'); b.textContent = fmtDate(p.date); tip.append(b);
+        series.map((s) => ({ s, v: num(p.r[s.key]) })).filter((o) => !isNaN(o.v)).sort((a, b2) => b2.v - a.v).forEach(({ s, v }) => {
+          const r = document.createElement('div'); r.className = 'bt-row';
+          const l = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'bt-sw'; sw.style.background = s.color;
+          l.append(sw, s.label); const vv = document.createElement('span'); vv.textContent = yFmt(v); r.append(l, vv); tip.append(r);
+        });
+        tip.hidden = false;
+        const tw = tip.offsetWidth; const left = cx + 12 + tw > W ? cx - 12 - tw : cx + 12;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = m.t + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; cross.style('display', 'none'); });
+  }
+  return { num, pct, money, parse, fmtDate, color, row, skel, failed, lineChart };
+})();
+
+// selected series for the equity/drawdown charts; color follows the entity, never the rank
+window.BT_EQ = {
+  order: ['res_spx', 'res_l500', 'l500_spx', 'l500_vol_sec', 'mom20_l500', 'ew500', 'dvw'],
+  label: { spx_scaled: 'S&P 500' },
+  selected: new Set(['spx_scaled', 'res_spx', 'l500_spx', 'mom20_l500']),
+  series() {
+    const out = [];
+    if (this.selected.has('spx_scaled')) out.push({ key: 'spx_scaled', label: 'S&P 500', color: BT.color('muted'), dashed: true });
+    this.order.forEach((k, i) => { if (this.selected.has(k)) out.push({ key: k, label: k, color: BT.color(i) }); });
+    return out;
+  },
+};
+</script>
+
+<script>
+// calcs
+dash.calc('drawdowns', {
+  title: 'Drawdowns of the momentum backtests',
+  description: 'For each day and strategy: value divided by the highest value so far, minus 1, in percent.',
+  inputs: ['momentum_equity'],
+  fn: (equity) => {
+    const keys = ['spx_scaled', 'res_spx', 'res_l500', 'l500_spx', 'l500_vol_sec', 'mom20_l500', 'ew500', 'dvw'];
+    const peak = {};
+    return equity.map((r) => {
+      const o = { date: r.date };
+      keys.forEach((k) => { const v = +r[k]; peak[k] = Math.max(peak[k] || 10000, v); o[k] = Math.round((v / peak[k] - 1) * 10000) / 100; });
+      return o;
+    });
+  },
+});
+dash.calc('after_split_losers', {
+  title: 'Momentum variants that lost money after the split',
+  description: 'Count of strategies (S&P 500 excluded) whose return after 2026-06-04 is below zero.',
+  inputs: ['momentum_summary'],
+  fn: (summary) => summary.filter((r) => r.strategy !== 'S&P 500' && +r.after_return_pct < 0).length + ' of ' + summary.filter((r) => r.strategy !== 'S&P 500').length,
+});
+dash.calc('paper_latest', {
+  title: 'Latest paper-trading values',
+  description: 'Last ledger row per strategy; return from the $10,000 start, and the gap to the S&P 500 in percentage points (left blank for strategies that started after the first ledger day).',
+  inputs: ['paper_ledger'],
+  fn: (ledger) => {
+    if (!ledger.length) return [];
+    const last = ledger[ledger.length - 1];
+    const spx = (+last.spx / 10000 - 1) * 100;
+    const names = ['res_spx', 'res_spx_h', 'res_etf_w', 'l500_vol', 'l500_spx', 'l500_combo', 'l500_combo40'];
+    const rows = names.filter((n) => last[n] !== null && last[n] !== '').map((n) => {
+      const ret = (+last[n] / 10000 - 1) * 100;
+      const late = ledger[0][n] === null || ledger[0][n] === '';
+      return { date: last.date, strategy: n, value: Math.round(+last[n] * 100) / 100, return_pct: Math.round(ret * 100) / 100, vs_spx_pts: late ? null : Math.round((ret - spx) * 100) / 100 };
+    });
+    rows.push({ date: last.date, strategy: 'S&P 500', value: Math.round(+last.spx * 100) / 100, return_pct: Math.round(spx * 100) / 100, vs_spx_pts: null });
+    return rows;
+  },
+});
+dash.calc('live_total', {
+  title: 'Live account planned buys, total',
+  description: 'Sum of the dollar amounts in the latest live order list.',
+  inputs: ['live_orders'],
+  fn: (orders) => Math.round(orders.reduce((s, r) => s + +r.dollars, 0) * 100) / 100,
+});
+dash.calc('live_voo_share', {
+  title: 'Live account share in VOO',
+  description: 'VOO dollars divided by all planned dollars, in percent.',
+  inputs: ['live_orders'],
+  fn: (orders) => { const t = orders.reduce((s, r) => s + +r.dollars, 0); const v = orders.filter((r) => r.symbol === 'VOO').reduce((s, r) => s + +r.dollars, 0); return t ? Math.round(v / t * 1000) / 10 : null; },
+});
+dash.calc('live_names', {
+  title: 'Live account momentum picks',
+  description: 'Number of tickers in the order list other than VOO.',
+  inputs: ['live_orders'],
+  fn: (orders) => orders.filter((r) => r.symbol !== 'VOO').length,
+});
+</script>
+
+<script>
+// tabs
+(() => {
+  const tabs = document.querySelectorAll('.bt-tab');
+  const show = (name) => {
+    let found = false;
+    tabs.forEach((t) => { const on = t.dataset.tab === name; if (on) found = true; t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    if (!found) return;
+    tabs.forEach((t) => { const s = document.getElementById(t.dataset.tab); if (s) s.hidden = t.dataset.tab !== name; });
+    dash.setLink(name);
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab)));
+  const h = (location.hash || '').replace('#', '');
+  if (h) show(h);
+  let before = null;
+  window.addEventListener('beforeprint', () => { if (before) return; before = [...tabs].map((t) => t.dataset.tab).filter((n) => { const s = document.getElementById(n); return s && !s.hidden; }); tabs.forEach((t) => { const s = document.getElementById(t.dataset.tab); if (s) s.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (!before) return; tabs.forEach((t) => { const s = document.getElementById(t.dataset.tab); if (s) s.hidden = !before.includes(t.dataset.tab); }); before = null; });
+  // equity chips
+  document.querySelectorAll('#equity-chips .bt-chip').forEach((c) => {
+    const k = c.dataset.series;
+    const i = BT_EQ.order.indexOf(k);
+    const sw = c.querySelector('.bt-sw'); if (sw) sw.style.background = k === 'spx_scaled' ? BT.color('muted') : BT.color(i);
+    c.addEventListener('click', () => {
+      if (BT_EQ.selected.has(k)) { if (BT_EQ.selected.size > 1) BT_EQ.selected.delete(k); } else BT_EQ.selected.add(k);
+      c.setAttribute('aria-pressed', BT_EQ.selected.has(k) ? 'true' : 'false');
+      dash.draw('equity'); dash.draw('drawdown');
+    });
+  });
+  document.querySelectorAll('.bt-sw[data-sw]').forEach((s) => { s.style.background = BT.color(s.dataset.sw === 'muted' ? 'muted' : +s.dataset.sw); });
+})();
+</script>
+
+<script>
+// text drawings
+const cell = (draw, src, key, val, field, fmt) => dash.draw(draw, (el) => {
+  const d = dash.data(src); BT.skel(el, d.status);
+  const r = BT.row(src, key, val);
+  el.textContent = r ? fmt(r[field]) : '—';
+});
+cell('lede_res', 'momentum_summary', 'strategy', 'res_spx', 'return_pct', (v) => BT.pct(v));
+cell('lede_spx', 'momentum_summary', 'strategy', 'S&P 500', 'return_pct', (v) => BT.pct(v));
+cell('lede_after', 'momentum_summary', 'strategy', 'res_spx', 'after_return_pct', (v) => BT.pct(v));
+cell('t_ret', 'momentum_summary', 'strategy', 'res_spx', 'return_pct', (v) => BT.pct(v));
+cell('t_ret_spx', 'momentum_summary', 'strategy', 'S&P 500', 'return_pct', (v) => BT.pct(v));
+cell('t_sharpe', 'momentum_summary', 'strategy', 'res_spx', 'sharpe', (v) => (+v).toFixed(2));
+cell('t_sharpe_spx', 'momentum_summary', 'strategy', 'S&P 500', 'sharpe', (v) => (+v).toFixed(2));
+cell('t_dd', 'momentum_summary', 'strategy', 'res_spx', 'max_drawdown_pct', (v) => BT.pct(v));
+cell('t_dd_spx', 'momentum_summary', 'strategy', 'S&P 500', 'max_drawdown_pct', (v) => BT.pct(v));
+cell('t_after', 'momentum_summary', 'strategy', 'res_spx', 'after_return_pct', (v) => BT.pct(v));
+cell('t_before', 'momentum_summary', 'strategy', 'res_spx', 'before_return_pct', (v) => BT.pct(v));
+const single = (draw, src, fmt) => dash.draw(draw, (el) => { const d = dash.data(src); BT.skel(el, d.status); el.textContent = d.status === 'ok' && d.data !== null ? fmt(d.data) : '—'; });
+single('lede_losers', 'after_split_losers', (v) => String(v));
+single('live_total', 'live_total', (v) => BT.money(v));
+single('live_voo', 'live_voo_share', (v) => v + '%');
+single('live_n', 'live_names', (v) => String(v));
+dash.draw('paper_asof', (el) => { const d = dash.data('paper_latest'); el.textContent = d.status === 'ok' && d.data.length ? BT.fmtDate(BT.parse(d.data[0].date)) : '—'; });
+</script>
+
+<script>
+// charts
+dash.draw('equity', (el) => {
+  const d = dash.data('momentum_equity');
+  if (d.status !== 'ok') return BT.failed(el, d);
+  BT.lineChart(el, { rows: d.data, series: BT_EQ.series(), refDate: '2026-06-04', yFmt: (v) => '$' + d3.format(',.0f')(v) });
+});
+dash.draw('drawdown', (el) => {
+  const d = dash.data('drawdowns');
+  if (d.status !== 'ok' || !d.data) return BT.failed(el, d);
+  BT.lineChart(el, { rows: d.data, series: BT_EQ.series(), refDate: '2026-06-04', yFmt: (v) => d3.format('.0f')(v) + '%', height: 220 });
+});
+dash.draw('paper', (el) => {
+  const d = dash.data('paper_ledger');
+  if (d.status !== 'ok') return BT.failed(el, d);
+  const names = ['l500_vol', 'l500_spx', 'l500_combo', 'l500_combo40', 'res_spx', 'res_spx_h', 'res_etf_w'];
+  const series = names.map((k, i) => ({ key: k, label: k, color: BT.color(i) }));
+  series.push({ key: 'spx', label: 'S&P 500', color: BT.color('muted'), dashed: true });
+  BT.lineChart(el, { rows: d.data, series, yFmt: (v) => '$' + d3.format(',.0f')(v) });
+});
+dash.draw('setups', (el) => {
+  const d = dash.data('setups_equity');
+  if (d.status !== 'ok') return BT.failed(el, d);
+  const names = ['growth', 'gapfilter', 'confirm', 'runner', 'combo', 'earnings'];
+  const series = names.map((k, i) => ({ key: k, label: k, color: BT.color(i) }));
+  series.push({ key: 'spx', label: 'S&P 500', color: BT.color('muted'), dashed: true });
+  BT.lineChart(el, { rows: d.data, series, refDate: '2026-06-04', yFmt: (v) => '$' + d3.format(',.0f')(v) });
+});
+
+// risk/return scatter
+dash.draw('scatter', (el) => {
+  const d = dash.data('momentum_summary');
+  if (d.status !== 'ok') return BT.failed(el, d);
+  el.replaceChildren();
+  const W = el.clientWidth || 600, H = 320, m = { t: 14, r: 16, b: 40, l: 48 };
+  const rows = d.data.map((r) => ({ r, x: +r.max_drawdown_pct, y: +r.cagr_pct, spx: r.strategy === 'S&P 500', pass: /A\d/.test(r.addendum_pass || '') }));
+  const x = d3.scaleLinear().domain([d3.min(rows, (p) => p.x) - 3, 0]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain(d3.extent(rows, (p) => p.y)).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Scatter of yearly growth against maximum drawdown for each momentum strategy and the S&P 500');
+  svg.append('g').attr('class', 'bt-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat((v) => v + '%'));
+  svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
+  svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').text('Worst drop from a peak →  smaller');
+  svg.append('text').attr('x', m.l).attr('y', m.t - 2).text('Growth per year');
+  const tip = document.createElement('div'); tip.className = 'bt-tip'; tip.hidden = true;
+  const g = svg.append('g');
+  g.selectAll('circle').data(rows).join('circle')
+    .attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', (p) => (p.spx ? 7 : 5))
+    .style('fill', (p) => (p.spx ? 'var(--color-panel)' : p.pass ? dash.colors[0] : 'var(--cds-chart-muted)'))
+    .style('stroke', (p) => (p.spx ? dash.colors[1] : 'var(--color-panel)')).attr('stroke-width', (p) => (p.spx ? 3 : 2));
+  const labelled = new Set(['S&P 500', 'res_spx', 'res_l500', 'mom20_l500', 'mom20']);
+  g.selectAll('text').data(rows.filter((p) => labelled.has(p.r.strategy))).join('text')
+    .attr('x', (p) => x(p.x) + (x(p.x) > W - 90 ? -9 : 9)).attr('text-anchor', (p) => (x(p.x) > W - 90 ? 'end' : 'start'))
+    .attr('y', (p) => y(p.y) + 4).style('fill', 'var(--color-fg)').text((p) => p.r.strategy);
+  g.selectAll('rect').data(rows).join('rect').attr('x', (p) => x(p.x) - 12).attr('y', (p) => y(p.y) - 12).attr('width', 24).attr('height', 24).attr('fill', 'transparent')
+    .on('pointerenter', (ev, p) => {
+      tip.replaceChildren();
+      const b = document.createElement('b'); b.textContent = p.r.strategy; tip.append(b);
+      [['Per year', BT.pct(p.r.cagr_pct)], ['Total', BT.pct(p.r.return_pct)], ['Max drop', BT.pct(p.r.max_drawdown_pct)], ['Sharpe', (+p.r.sharpe).toFixed(2)], ['After split', BT.pct(p.r.after_return_pct)]].forEach(([k, v]) => {
+        if (v === '—' || v === 'NaN') return; const r = document.createElement('div'); r.className = 'bt-row'; const a = document.createElement('span'); a.textContent = k; const c = document.createElement('span'); c.textContent = v; r.append(a, c); tip.append(r);
+      });
+      tip.hidden = false; const cx = x(p.x), tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, cx + 14 + tw > W ? cx - 14 - tw : cx + 14) + 'px'; tip.style.top = Math.max(0, y(p.y) - 20) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  el.append(tip);
+});
+
+// earnings drift intervals
+dash.draw('drift', (el) => {
+  const d = dash.data('earnings_drift');
+  if (d.status !== 'ok') return BT.failed(el, d);
+  el.replaceChildren();
+  const rows = d.data.map((r) => ({ r, label: r.group + ' · ' + r.period }));
+  const W = el.clientWidth || 400, rowH = 30, m = { t: 8, r: 16, b: 28, l: 130 }, H = m.t + m.b + rows.length * rowH;
+  const lo = d3.min(rows, (p) => +p.r.ci_lo_pct), hi = d3.max(rows, (p) => +p.r.ci_hi_pct);
+  const x = d3.scaleLinear().domain([Math.min(lo, 0), Math.max(hi, 0)]).nice().range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((p) => p.label)).range([m.t, H - m.b]).padding(0.4);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Mean abnormal return after earnings with 95% intervals by group and period');
+  svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 90))).tickFormat((v) => v + '%'));
+  svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
+  const tip = document.createElement('div'); tip.className = 'bt-tip'; tip.hidden = true;
+  const g = svg.selectAll('g.bt-ci').data(rows).join('g').attr('class', 'bt-ci');
+  g.append('line').attr('x1', (p) => x(+p.r.ci_lo_pct)).attr('x2', (p) => x(+p.r.ci_hi_pct)).attr('y1', (p) => y(p.label) + y.bandwidth() / 2).attr('y2', (p) => y(p.label) + y.bandwidth() / 2)
+    .style('stroke', (p) => (p.r.group === 'UP' ? dash.colors[0] : dash.colors[1])).attr('stroke-width', 2).attr('stroke-linecap', 'round');
+  g.append('circle').attr('cx', (p) => x(+p.r.mean_abnormal_pct)).attr('cy', (p) => y(p.label) + y.bandwidth() / 2).attr('r', 5)
+    .style('fill', (p) => (p.r.group === 'UP' ? dash.colors[0] : dash.colors[1])).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+  g.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', (p) => y(p.label) - 6).attr('height', y.bandwidth() + 12).attr('fill', 'transparent')
+    .on('pointerenter', (ev, p) => {
+      tip.replaceChildren(); const b = document.createElement('b'); b.textContent = p.label; tip.append(b);
+      [['Events', d3.format(',')(+p.r.events)], ['Mean vs market', BT.pct(p.r.mean_abnormal_pct, 2)], ['95% interval', BT.pct(p.r.ci_lo_pct, 2) + ' to ' + BT.pct(p.r.ci_hi_pct, 2)], ['Win rate', (+p.r.win_pct).toFixed(1) + '%']].forEach(([k, v]) => { const r = document.createElement('div'); r.className = 'bt-row'; const a = document.createElement('span'); a.textContent = k; const c = document.createElement('span'); c.textContent = v; r.append(a, c); tip.append(r); });
+      tip.hidden = false; tip.style.left = m.l + 'px'; tip.style.top = (y(p.label) + y.bandwidth() + 6) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+  el.append(tip);
+});
+
+// live order bars
+dash.draw('live_bars', (el) => {
+  const d = dash.data('live_orders');
+  if (d.status !== 'ok') return BT.failed(el, d);
+  el.replaceChildren();
+  const rows = d.data.slice().sort((a, b) => +b.dollars - +a.dollars);
+  const W = el.clientWidth || 500, rowH = 22, m = { t: 4, r: 110, b: 4, l: 52 }, H = m.t + m.b + rows.length * rowH;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.dollars)]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.symbol)).range([m.t, H - m.b]).padding(0.25);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Planned dollar buys per ticker for the live account');
+  svg.append('g').attr('class', 'bt-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).call((g) => g.select('.domain').remove());
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', m.l).attr('y', (r) => y(r.symbol)).attr('height', y.bandwidth())
+    .attr('width', (r) => Math.max(1, x(+r.dollars) - m.l)).attr('rx', 3).style('fill', (r) => (r.symbol === 'VOO' ? 'var(--cds-chart-muted)' : dash.colors[0]));
+  svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(+r.dollars) + 6).attr('y', (r) => y(r.symbol) + y.bandwidth() / 2 + 4)
+    .text((r) => '$' + (+r.dollars).toFixed(2) + (r.kind !== 'Stock' ? ' · ' + r.kind : ''));
+});
+</script>
+
+<script>
+// tables
+const td = (tr, text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.append(c); };
+const sgn = (v) => (+v > 0 ? 'bt-good' : +v < 0 ? 'bt-bad' : '');
+dash.draw('momentum_table', (tb) => {
+  const d = dash.data('momentum_summary'); tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr');
+    td(tr, r.strategy); td(tr, BT.pct(r.return_pct), sgn(r.return_pct)); td(tr, BT.pct(r.cagr_pct)); td(tr, (+r.sharpe).toFixed(2)); td(tr, BT.pct(r.max_drawdown_pct));
+    td(tr, BT.pct(r.before_return_pct), r.before_return_pct ? sgn(r.before_return_pct) : ''); td(tr, BT.pct(r.after_return_pct), r.after_return_pct ? sgn(r.after_return_pct) : '');
+    td(tr, BT.pct(r.alpha_pct)); td(tr, (+r.beta).toFixed(2)); td(tr, r.addendum_pass || '—');
+    tb.append(tr);
+  });
+});
+dash.draw('paper_table', (tb) => {
+  const d = dash.data('paper_latest'); tb.replaceChildren();
+  if (d.status !== 'ok' || !d.data) return;
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr');
+    td(tr, r.strategy); td(tr, '$' + d3.format(',.2f')(r.value)); td(tr, BT.pct(r.return_pct, 2), sgn(r.return_pct)); td(tr, r.vs_spx_pts === null ? (r.strategy === 'S&P 500' ? '—' : 'started later') : (r.vs_spx_pts > 0 ? '+' : '') + r.vs_spx_pts.toFixed(2) + ' pts', r.vs_spx_pts === null ? '' : sgn(r.vs_spx_pts));
+    tb.append(tr);
+  });
+});
+dash.draw('setups_table', (tb) => {
+  const d = dash.data('setups_summary'); tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr');
+    td(tr, r.config); td(tr, BT.pct(r.return_pct), sgn(r.return_pct)); td(tr, (+r.sharpe).toFixed(2)); td(tr, BT.pct(r.max_drawdown_pct)); td(tr, r.trades); td(tr, (+r.win_rate_pct).toFixed(1) + '%'); td(tr, (+r.expectancy_R).toFixed(3));
+    tb.append(tr);
+  });
+});
+dash.draw('other_table', (tb) => {
+  const d = dash.data('other_studies'); tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.study) + ',' + encodeURIComponent(r.strategy);
+    td(tr, r.strategy); td(tr, r.study); td(tr, BT.pct(r.return_pct)); td(tr, (+r.sharpe).toFixed(2)); td(tr, BT.pct(r.max_drawdown_pct));
+    tb.append(tr);
+  });
+});
+</script>
