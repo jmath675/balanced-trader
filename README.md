@@ -45,6 +45,14 @@ Plan builder: `py skills\balanced-risk\scripts\plan.py trader\scan_<date>.csv --
 
 Sizing example: `python3 skills/balanced-risk/scripts/size.py --ticker NVDA --equity 10000 --entry 100 --stop 94 --sleeve satellite`
 
+## Dashboard
+`py skills\balanced-backtest\scripts\dashboard.py` builds `docs\index.html`, one page with charts of every result in `trader\`
+(backtests vs the S&P 500, drawdowns, paper trading, the live account's latest orders, retired experiments). Open it in a browser;
+it needs internet only for the chart library. The daily GitHub job rebuilds it after each paper run.
+To view it online, turn on GitHub Pages (Settings > Pages > Deploy from a branch > `main` / `/docs`). On a personal plan the
+Pages site is public to anyone with the link, even when the repo is private, so only do that if you are fine with the results being public.
+The page reads only `trader\` results, never brokerage exports.
+
 ## Folders
 - `skills/`   editable source, one folder per skill
 - `packaged/` ready-to-install .skill files
