@@ -1,0 +1,35 @@
+BUY-THE-DIP SWEEP (Addendum 25) | point-in-time S&P 500 members, entries 2007-01-03 -> 2026-11-20 | 480 configs
+Score = average over entry months of the mean trade return minus the S&P over the same days (0.05%/side included).
+
+Selected on TRAIN: any -25%/3d hold 40 time   TRAIN +8.88% (168 trades)   HOLDOUT +5.31%, 95% interval [-2.31%, +8.23%] (240 trades)
+PASS rule (HOLDOUT interval above zero): NOT PASSED
+
+Top 10 on TRAIN and how they held up:
+  config                                   train       n   holdout       n    hit
+  any -25%/3d hold 40 time                +8.88%     168    +5.31%     240    50%
+  any -25%/5d hold 40 time                +8.53%     305    +3.40%     349    48%
+  any -25%/3d hold 40 recover             +6.92%     168    +6.31%     240    52%
+  any -25%/5d hold 40 recover             +5.70%     305    +4.21%     349    49%
+  any -25%/5d hold 40 stop                +4.29%     305    +1.15%     349    33%
+  any -25%/3d hold 10 recover             +4.28%     235    +0.19%     264    51%
+  any -25%/3d hold 10 time                +4.05%     235    +0.08%     264    51%
+  leader -25%/5d hold 10 time             +4.03%     129    +2.27%      80    54%
+  any -25%/3d hold 5 recover              +3.83%     262    -0.02%     289    49%
+  leader -25%/5d hold 10 recover          +3.80%     129    +2.21%      80    54%
+  best leader on TRAIN: leader -25%/5d hold 10 time    train +4.03%, holdout +2.27%
+  best any    on TRAIN: any -25%/3d hold 40 time       train +8.88%, holdout +5.31%
+  best on HOLDOUT (hindsight): leader -25%/10d hold 40 time holdout +9.94%, its TRAIN -0.78% (rank 463 of 468)
+  rank correlation TRAIN vs HOLDOUT scores across configs: 0.24
+
+Windows (entries in the window; best with hindsight vs the selected config):
+  window best config in the window                score       n |  selected       n
+  2008   any -25%/3d hold 40 time                +8.95%     154 |    +8.95%     154
+  2020   leader -20%/3d hold 20 recover         +20.34%      51 |    +2.18%     140
+  2026   leader -20%/20d hold 40 time           +16.30%      64 |    +6.70%      12
+
+Average HOLDOUT score by setting (all other settings averaged):
+  group     leader +1.50%   any +0.73%
+  drop      5% +0.05%   10% +0.32%   15% +1.11%   20% +1.59%   25% +2.48%
+  lookback  3 +1.71%   5 +1.20%   10 +0.87%   20 +0.68%
+  hold      5 +0.81%   10 +0.68%   20 +1.16%   40 +1.80%
+  exit      time +1.21%   recover +1.36%   stop +0.76%
