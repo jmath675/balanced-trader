@@ -31,6 +31,7 @@ SIGNALS = ["own200", "spx200", "vix25", "breadth50", "own200_vix25"]
 DEFENSIVE = ["tbill", "spx", "lowvol50"]
 SWITCH_COST = 0.001                    # 0.1% per full switch (sell one side, buy the other)
 IDX, VIX, IRX = "%5EGSPC", "%5EVIX", "%5EIRX"
+LAST_MEMBERS = [""]
 URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={p2}&interval=1d&includePrePost=false"
 
 
@@ -100,6 +101,7 @@ def cmd_build(a):
                 ok += 1
             else:
                 bad.append(s)
+    print("membership snapshots %s -> %s" % (members[0][0], members[-1][0]))
     print("members since 2005: %d tickers; downloaded %d, failed %d (delisted/renamed: %s ...)" % (len(syms), ok, len(bad), ",".join(bad[:15])))
 
 
@@ -110,6 +112,7 @@ def load(out_dir):
     for s in (IDX, VIX, IRX):
         side[s] = json.load(open(os.path.join(out_dir, "cache", s + ".json")))
     members = [(d, set(s)) for d, s in json.load(open(os.path.join(out_dir, "members.json")))]
+    LAST_MEMBERS[0] = members[-1][0]
     return data, side, members
 
 
@@ -294,6 +297,10 @@ def report(out_dir, cal, curves, series, cands, chosen, sig, cover):
     table("Since the split", SPLIT[0], SPLIT[1], base + [chosen])
     for name, lo, hi in WINDOWS:
         table(name, lo, hi, ["S&P 500", "res_spx", chosen, "lowvol50"])
+    i0, i1 = bisect.bisect_left(cal, "2022-11-30"), bisect.bisect_right(cal, "2026-11-20") - 1
+    L.append("Cross-check: res_spx here 2022-11-30 -> 2026-11-20 = %+.1f%% (repo's momentum.py, today's members: +174.4%%); membership snapshots end %s"
+             % (100 * (curves["res_spx"][i1] / curves["res_spx"][i0] - 1), LAST_MEMBERS[0]))
+    L.append("")
     L.append("Calendar years (return): year  S&P 500  res_spx  %s" % chosen)
     for y in sorted({d[:4] for d in cal}):
         lo, hi = y + "-01-01", y + "-12-31"

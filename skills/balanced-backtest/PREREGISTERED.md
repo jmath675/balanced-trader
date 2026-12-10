@@ -337,3 +337,6 @@ Script: `scripts/regime.py`. Already seen before writing this (so not clean evid
 - Crash windows (fixed now, S&P closing peak/trough dates): 2008 crash 2007-10-09 -> 2009-03-09, recovery 2009-03-09 -> 2013-03-28;
   2020 crash 2020-02-19 -> 2020-03-23, recovery 2020-03-23 -> 2020-08-18; 2022 bear 2022-01-03 -> 2022-10-12, recovery -> 2024-01-19.
   Return and max drawdown for S&P, res_spx, the selected overlay, and all candidates.
+Data fix (2026-12-10, rules unchanged): the first run read the fja05680 file that stops in 2019, so 2019-2026 used the 2019 member list
+(coverage stuck at 424/504). It is rerun with the "(Updated)" file. First-run result, for the record: selected breadth50>tbill, holdout
++83.5% vs res_spx +222.8%, NOT PASSED.

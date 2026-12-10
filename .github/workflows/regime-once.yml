@@ -7,6 +7,7 @@ permissions:
   contents: write
 jobs:
   run:
+    # rerun 2: fixed membership file choice
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -24,8 +25,10 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/fja05680/sp500 /tmp/sp500
           ls /tmp/sp500
-          f=$(ls /tmp/sp500/S\&P\ 500\ Historical\ Components*.csv | sort | tail -n 1)
-          echo "membership file: $f"; head -c 300 "$f"; echo
+          # the "(Updated)" file includes the changes since 2019; the plain one stops in 2019
+          f="/tmp/sp500/S&P 500 Historical Components & Changes (Updated).csv"
+          [ -f "$f" ] || f="/tmp/sp500/S&P 500 Historical Components & Changes.csv"
+          echo "membership file: $f"; head -c 300 "$f"; echo; tail -n 1 "$f" | head -c 80; echo
           cp "$f" /tmp/members.csv
       - name: download prices, VIX, T-bill yield
         run: python skills/balanced-backtest/scripts/regime.py build --members /tmp/members.csv --out-dir trader20 --workers 4
