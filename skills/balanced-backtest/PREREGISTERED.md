@@ -313,3 +313,27 @@ Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made 
 country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
+
+## Addendum 22 (2026-12-10): regime overlay for res_spx + 2008 / 2020 crash test (written BEFORE regime.py was built or run)
+Script: `scripts/regime.py`. Already seen before writing this (so not clean evidence): the 4-year res_spx curve (+174%, -24.8% since
+2026-06-03 vs S&P -8.5%), and over 2025-11-28 -> 2026-11-20 res_spx +8.7%, + S&P 200-day filter +3.4%, + its own 200-day filter +27.7%
+(`volatile.py`). Nothing older than 2017-11 has been looked at for res_spx with point-in-time membership.
+- Data: ~20 years of daily bars (Yahoo, from 2005-01-01) for every ticker that was ever in the S&P 500 since 2005, using a public
+  point-in-time membership file (github.com/fja05680/sp500). At each date only that date's members are eligible. Survivorship is reduced,
+  NOT removed: delisted and renamed tickers have no Yahoo history and silently drop out (coverage by year is reported).
+- res_spx (same rules as Addendum 8): month-end, top 500 eligible members by 50-day dollar volume, top 20 by residual momentum,
+  volatility dial min(1, 25% / realized vol of the unscaled top-20 portfolio's last 126 days), rest in the S&P; trade next open; 0.05%/side.
+- Overlay signals (closes through t; the switch earns from day t+2; 0.1% per full switch):
+  own200 = res_spx curve above its 200-day average; spx200 = S&P above its 200-day average; vix25 = VIX close below 25;
+  breadth50 = at least 50% of members above their own 200-day average; own200_vix25 = own200 AND vix25.
+  Signal on = hold res_spx; off = 100% in the defensive asset.
+- Defensive assets: tbill (^IRX 13-week yield, daily accrual), spx (the S&P price index), lowvol50 (50 least volatile members with
+  positive 12-1 momentum among the same top 500, equal weight, monthly). 5 signals x 3 assets = 15 candidates.
+- Split: TRAIN 2007-01-03 -> 2016-12-30 (includes 2008); HOLDOUT 2017-01-03 -> 2026-11-20 (includes 2020, 2022, 2026).
+- Selection: the candidate with the highest TRAIN Sharpe (daily, no risk-free rate) is the one tested. Only it can pass.
+- PASS: in the HOLDOUT it beats plain res_spx on Sharpe AND total return. Everything else (all 15, max drawdown, 2026-06-04 -> 2026-11-20)
+  is reported but cannot pass. A pass means a forward paper test, not a live change.
+- "Long-term winner" check: res_spx vs the S&P (return, Sharpe, maxDD) in TRAIN and HOLDOUT, and calendar years.
+- Crash windows (fixed now, S&P closing peak/trough dates): 2008 crash 2007-10-09 -> 2009-03-09, recovery 2009-03-09 -> 2013-03-28;
+  2020 crash 2020-02-19 -> 2020-03-23, recovery 2020-03-23 -> 2020-08-18; 2022 bear 2022-01-03 -> 2022-10-12, recovery -> 2024-01-19.
+  Return and max drawdown for S&P, res_spx, the selected overlay, and all candidates.
