@@ -322,3 +322,8 @@ Overlay test: res_spx top 20 at each month-end, split by rating flow over the pr
 Adoption bar, fixed now: a "drop net-downgraded leaders" filter is worth a backtest only if net_down minus the rest is below -0.5% per
 21 sessions with the 95% interval below zero AND the sign is the same before and after 2026-06-04. Otherwise nothing is adopted.
 Limits: today's stock list, Yahoo's history is incomplete (missing firms, gaps), no point-in-time consensus, no Fidelity/StarMine data.
+Result (2026-12-10, GitHub job, 867 stocks, 52,117 events 2023-01 -> 2026-11, 168 firms): the information is in the same-day jump
+(up +1.89%, down -2.15%, init_bull +0.72%), which can't be captured from the next open. After entry, 21-session excess is ~0 for every
+type (up -0.21%, down +0.07%, pt_raise -0.45%, pt_cut -0.05%; all intervals span zero); 63 sessions after upgrades and target raises
+is slightly negative (-1.30%, -1.21%). Overlay: net_down leaders +2.79% vs rest; net_down minus rest +1.56% [-3.39, +7.83]: FAILS the
+bar (wrong sign). 68% of leader-months are net_up: ratings mostly follow momentum. Nothing adopted. Report: trader/ratings/report.txt.
