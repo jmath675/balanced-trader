@@ -313,3 +313,12 @@ Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made 
 country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
+
+## Addendum AR (2026-12-10): analyst rating changes, exploratory (shadow, written before the data was downloaded)
+`ratings.py` (fetch: Yahoo upgradeDowngradeHistory for every stock ever in the monthly top 500; study: event study + overlay test).
+Events: up, down, init_bull, init_bear, pt_raise, pt_cut, one per stock/type/day. Entry = open of the first session after the rating
+date; excess vs the S&P after 0.05%/side over 5/21/63 sessions; 95% bootstrap by entry month; before/after 2026-06-04 and by year.
+Overlay test: res_spx top 20 at each month-end, split by rating flow over the prior 21 sessions (net_down / none / net_up).
+Adoption bar, fixed now: a "drop net-downgraded leaders" filter is worth a backtest only if net_down minus the rest is below -0.5% per
+21 sessions with the 95% interval below zero AND the sign is the same before and after 2026-06-04. Otherwise nothing is adopted.
+Limits: today's stock list, Yahoo's history is incomplete (missing firms, gaps), no point-in-time consensus, no Fidelity/StarMine data.

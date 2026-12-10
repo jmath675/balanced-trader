@@ -1,0 +1,35 @@
+name: analyst ratings study (one-off, branch only)
+on:
+  push:
+    branches: [claude/project-thread-s3j8sz]
+    paths: [skills/balanced-backtest/scripts/ratings.py, .github/workflows/ratings.yml]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: restore the price cache (read only, saved by the daily job on main)
+        uses: actions/cache/restore@v4
+        with:
+          path: trader/cache
+          key: prices-none
+          restore-keys: prices-
+      - name: refresh prices (5 years; quick when the cache is fresh)
+        run: python skills/balanced-scanner/scripts/scan.py scan --range 5y --workers 4 --cache-hours 72
+      - name: download rating histories from Yahoo
+        run: |
+          pip install -q yfinance
+          python skills/balanced-backtest/scripts/ratings.py fetch
+      - name: event study and res_spx overlay test
+        run: python skills/balanced-backtest/scripts/ratings.py study
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ratings
+          path: trader/ratings
