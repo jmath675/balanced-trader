@@ -392,3 +392,7 @@ dip_leader 5-day -10% / 20-day hold, +1.40% per trade vs S&P, interval spans zer
 - PASS (selected config only): HOLDOUT 95% month-bootstrap interval of mean trade excess above zero. Reported, cannot pass: top 10 on
   TRAIN and their HOLDOUT scores, and best-with-hindsight per window: 2008 (2007-2013 entries), 2020 (2020-2021), 2026 (2026).
   A pass means a forward paper test (dips.py scan/review), not a live change.
+Result (2026-12-10): selected any -25%/3d hold 40 time (TRAIN +8.88% per trade vs S&P, 168 trades, 154 of them entered 2007-2013).
+HOLDOUT +5.31%, 95% interval [-2.31%, +8.23%], 240 trades: NOT PASSED. Rank correlation TRAIN vs HOLDOUT across configs 0.24. Pattern:
+bigger drops, shorter lookbacks and longer holds scored higher in both halves; stops scored lowest; leaders beat any on HOLDOUT average.
+The deep-drop winners are mostly crash-month trades and the data lacks delisted names, so they are the most flattered. Nothing adopted.
