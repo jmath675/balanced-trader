@@ -1,132 +1,134 @@
 RES_SPX REGIME OVERLAY + CRASH TEST (Addendum 22) | 2006-01-03 -> 2026-11-20 | point-in-time S&P 500 members
 
 Coverage (members with Yahoo history / members, at the first month-end of each year):
-  2006 274/501  2007 283/501  2008 301/502  2009 311/501  2010 319/501  2011 330/501  2012 342/501  2013 354/501  2014 360/502  2015 367/504  2016 383/515  2017 402/516  2018 415/514  2019 424/504  2020 424/504  2021 424/504  2022 424/504  2023 424/504  2024 424/504  2025 424/504  2026 424/504
+  2006 316/497  2007 323/497  2008 334/497  2009 339/498  2010 345/499  2011 353/497  2012 360/497  2013 369/497  2014 373/497  2015 379/499  2016 395/505  2017 406/506  2018 415/506  2019 425/505  2020 437/505  2021 449/505  2022 456/505  2023 469/503  2024 475/503  2025 483/503  2026 491/503
 
 TRAIN (2007-01-03 -> 2016-12-30)
                                 return    maxDD  Sharpe
   S&P 500                        58.0%   -56.8%    0.32
-  res_spx                        53.2%   -57.9%    0.30
-  lowvol50                       40.2%   -52.6%    0.28
+  res_spx                        52.6%   -57.7%    0.30
+  lowvol50                       39.8%   -52.7%    0.28
   T-bills                         6.7%     0.0%    7.73
-  own200>tbill                   34.0%   -20.3%    0.27
-  own200>spx                     62.2%   -55.3%    0.33
-  own200>lowvol50                47.2%   -55.3%    0.29
-  spx200>tbill                   43.0%   -24.4%    0.32
-  spx200>spx                     45.6%   -56.2%    0.28
-  spx200>lowvol50                45.9%   -53.1%    0.29
-  vix25>tbill                     2.6%   -38.7%    0.09
-  vix25>spx                      29.1%   -58.3%    0.23
-  vix25>lowvol50                  8.1%   -58.9%    0.14
-  breadth50>tbill                53.1%   -22.8%    0.38   <- selected on TRAIN
-  breadth50>spx                  41.4%   -57.5%    0.27
-  breadth50>lowvol50             44.6%   -54.2%    0.29
-  own200_vix25>tbill             24.3%   -19.2%    0.23
-  own200_vix25>spx               51.5%   -53.3%    0.30
-  own200_vix25>lowvol50          40.3%   -52.9%    0.27
+  own200>tbill                   34.9%   -20.3%    0.28
+  own200>spx                     60.6%   -55.3%    0.32
+  own200>lowvol50                46.4%   -55.3%    0.29
+  spx200>tbill                   41.9%   -24.4%    0.32
+  spx200>spx                     44.5%   -56.2%    0.28
+  spx200>lowvol50                44.9%   -53.1%    0.29
+  vix25>tbill                     1.8%   -39.1%    0.09
+  vix25>spx                      28.1%   -58.3%    0.22
+  vix25>lowvol50                  7.4%   -58.9%    0.14
+  breadth50>tbill                43.7%   -24.1%    0.33   <- selected on TRAIN
+  breadth50>spx                  39.2%   -58.0%    0.26
+  breadth50>lowvol50             40.6%   -54.8%    0.27
+  own200_vix25>tbill             25.1%   -18.6%    0.23
+  own200_vix25>spx               49.9%   -53.3%    0.29
+  own200_vix25>lowvol50          39.4%   -52.9%    0.27
 
 HOLDOUT (2017-01-03 -> 2026-11-20)
                                 return    maxDD  Sharpe
   S&P 500                       206.1%   -33.9%    0.71
-  res_spx                       222.8%   -35.2%    0.66
-  lowvol50                      103.1%   -34.6%    0.55
+  res_spx                       302.7%   -35.5%    0.74
+  lowvol50                       97.1%   -34.5%    0.53
   T-bills                        27.8%    -0.0%   21.51
-  own200>tbill                   75.7%   -28.5%    0.44
-  own200>spx                    183.8%   -32.2%    0.61
-  own200>lowvol50               124.5%   -35.6%    0.52
-  spx200>tbill                  137.1%   -19.8%    0.63
-  spx200>spx                    200.3%   -32.6%    0.63
-  spx200>lowvol50               146.6%   -35.2%    0.56
-  vix25>tbill                   138.0%   -20.5%    0.63
-  vix25>spx                     217.7%   -32.7%    0.66
-  vix25>lowvol50                127.6%   -35.8%    0.52
-  breadth50>tbill                83.5%   -25.8%    0.48   <- selected on TRAIN
-  breadth50>spx                 187.2%   -32.7%    0.62
-  breadth50>lowvol50            117.6%   -35.7%    0.50
-  own200_vix25>tbill             51.8%   -29.7%    0.37
-  own200_vix25>spx              180.3%   -32.7%    0.61
-  own200_vix25>lowvol50         101.0%   -35.8%    0.47
+  own200>tbill                  146.4%   -25.6%    0.60
+  own200>spx                    235.7%   -32.4%    0.67
+  own200>lowvol50               221.5%   -35.7%    0.67
+  spx200>tbill                  153.9%   -22.8%    0.63
+  spx200>spx                    221.4%   -32.8%    0.65
+  spx200>lowvol50               162.3%   -35.3%    0.58
+  vix25>tbill                   158.3%   -23.5%    0.64
+  vix25>spx                     244.8%   -33.0%    0.68
+  vix25>lowvol50                146.3%   -36.0%    0.54
+  breadth50>tbill                97.1%   -25.4%    0.50   <- selected on TRAIN
+  breadth50>spx                 186.6%   -32.6%    0.60
+  breadth50>lowvol50            114.0%   -35.3%    0.48
+  own200_vix25>tbill             96.8%   -20.6%    0.51
+  own200_vix25>spx              214.6%   -33.0%    0.65
+  own200_vix25>lowvol50         163.9%   -36.0%    0.59
 
 PASS rule (selected breadth50>tbill beats res_spx in HOLDOUT on Sharpe AND return): NOT PASSED
 
 Since the split (2026-06-04 -> 2026-11-20)
                                 return    maxDD  Sharpe
   S&P 500                        -8.9%   -11.6%   -1.18
-  res_spx                       -14.9%   -18.1%   -1.24
-  lowvol50                        2.4%   -11.2%    0.44
+  res_spx                       -18.3%   -20.6%   -1.41
+  lowvol50                        1.3%   -11.7%    0.27
   T-bills                         1.8%     0.0%  351.24
-  breadth50>tbill               -15.4%   -18.6%   -1.32   <- selected on TRAIN
+  breadth50>tbill               -18.6%   -20.9%   -1.46   <- selected on TRAIN
 
 2008 crash (2007-10-09 -> 2009-03-09)
                                 return    maxDD  Sharpe
   S&P 500                       -56.8%   -56.8%   -1.37
-  res_spx                       -57.0%   -57.9%   -1.29
-  breadth50>tbill                -2.1%    -4.8%   -0.29   <- selected on TRAIN
-  lowvol50                      -50.9%   -51.3%   -1.43
+  res_spx                       -56.9%   -57.7%   -1.29
+  breadth50>tbill                -4.8%    -6.4%   -0.65   <- selected on TRAIN
+  lowvol50                      -51.1%   -51.3%   -1.44
 
 2008 recovery (2009-03-09 -> 2013-03-28)
                                 return    maxDD  Sharpe
   S&P 500                       131.9%   -19.4%    1.17
-  res_spx                       128.5%   -19.8%    1.04
-  breadth50>tbill                30.7%   -22.8%    0.48   <- selected on TRAIN
+  res_spx                       127.0%   -19.8%    1.03
+  breadth50>tbill                27.7%   -24.1%    0.45   <- selected on TRAIN
   lowvol50                       98.9%   -11.3%    1.29
 
 2008 peak to recovery (2007-10-09 -> 2013-03-28)
                                 return    maxDD  Sharpe
   S&P 500                         0.3%   -56.8%    0.13
-  res_spx                        -1.7%   -57.9%    0.13
-  breadth50>tbill                27.9%   -22.8%    0.39   <- selected on TRAIN
-  lowvol50                       -2.3%   -51.3%    0.08
+  res_spx                        -2.1%   -57.7%    0.13
+  breadth50>tbill                21.6%   -24.1%    0.32   <- selected on TRAIN
+  lowvol50                       -2.7%   -51.3%    0.08
 
 2020 crash (2020-02-19 -> 2020-03-23)
                                 return    maxDD  Sharpe
   S&P 500                       -33.9%   -33.9%   -5.25
-  res_spx                       -35.1%   -35.1%   -5.41
-  breadth50>tbill                -6.2%    -6.2%   -6.54   <- selected on TRAIN
-  lowvol50                      -34.1%   -34.2%   -5.32
+  res_spx                       -35.5%   -35.5%   -5.53
+  breadth50>tbill               -10.3%   -10.3%   -7.00   <- selected on TRAIN
+  lowvol50                      -34.0%   -34.1%   -5.29
 
 2020 recovery (2020-03-23 -> 2020-08-18)
                                 return    maxDD  Sharpe
   S&P 500                        51.5%    -7.1%    3.35
-  res_spx                        56.6%    -9.3%    3.38
-  breadth50>tbill                -2.1%    -7.3%   -0.44   <- selected on TRAIN
-  lowvol50                       47.2%    -7.3%    3.59
+  res_spx                        59.6%    -9.0%    3.49
+  breadth50>tbill                -2.6%    -7.9%   -0.53   <- selected on TRAIN
+  lowvol50                       48.1%    -7.4%    3.61
 
 2022 bear (2022-01-03 -> 2022-10-12)
                                 return    maxDD  Sharpe
   S&P 500                       -25.4%   -25.4%   -1.45
-  res_spx                        -9.1%   -18.4%   -0.37
-  breadth50>tbill               -15.7%   -16.9%   -2.45   <- selected on TRAIN
-  lowvol50                      -17.7%   -18.1%   -1.40
+  res_spx                        -6.9%   -16.7%   -0.25
+  breadth50>tbill               -16.1%   -17.4%   -2.72   <- selected on TRAIN
+  lowvol50                      -17.7%   -18.2%   -1.40
 
 2022 recovery (2022-10-12 -> 2024-01-19)
                                 return    maxDD  Sharpe
   S&P 500                        35.3%   -10.3%    1.62
-  res_spx                        25.3%   -11.8%    1.14
-  breadth50>tbill                -1.4%   -13.6%   -0.04   <- selected on TRAIN
-  lowvol50                       14.9%    -9.8%    1.01
+  res_spx                        30.4%   -11.7%    1.30
+  breadth50>tbill                 8.1%   -10.0%    0.58   <- selected on TRAIN
+  lowvol50                       12.8%   -11.3%    0.87
+
+Cross-check: res_spx here 2022-11-30 -> 2026-11-20 = +109.2% (repo's momentum.py, today's members: +174.4%); membership snapshots end 2026-08-18
 
 Calendar years (return): year  S&P 500  res_spx  breadth50>tbill
   2006     11.8%      4.2%     -9.7%
-  2007      3.7%      9.8%      4.0%
-  2008    -37.6%    -41.4%     -0.2%
-  2009     19.7%     17.6%     18.0%
-  2010     11.0%     14.9%     -1.4%
+  2007      3.7%      9.8%      1.9%
+  2008    -37.6%    -41.3%     -0.9%
+  2009     19.7%     17.3%     17.7%
+  2010     11.0%     14.5%     -3.1%
   2011     -1.1%      1.0%     -3.8%
-  2012     11.7%      7.5%      1.9%
+  2012     11.7%      7.5%      1.7%
   2013     26.4%     28.5%     28.5%
   2014     12.4%     16.7%      9.0%
-  2015     -0.7%      8.2%     -6.1%
+  2015     -0.7%      8.2%     -7.2%
   2016     11.2%     -3.9%     -6.6%
   2017     18.4%     21.2%     21.2%
   2018     -7.0%     -7.4%     -6.4%
-  2019     28.7%     24.7%     13.0%
-  2020     15.3%     16.9%      2.0%
-  2021     28.8%     15.7%     15.7%
-  2022    -20.0%     -1.3%    -17.2%
-  2023     24.7%     14.4%     -0.4%
-  2024     24.0%     24.9%     24.9%
-  2025     16.6%      6.2%      3.0%
-  2026      0.8%     20.1%     19.0%
+  2019     28.7%     25.5%     15.4%
+  2020     15.3%     21.6%      3.3%
+  2021     28.8%     10.6%     10.6%
+  2022    -20.0%      2.1%    -16.8%
+  2023     24.7%     15.4%      5.9%
+  2024     24.0%     28.7%     28.7%
+  2025     16.6%     16.0%      6.2%
+  2026      0.8%     26.8%     13.4%
 
-Share of days each signal was ON (hold res_spx): own200 75%  spx200 78%  vix25 83%  breadth50 75%  own200_vix25 70%
+Share of days each signal was ON (hold res_spx): own200 77%  spx200 78%  vix25 83%  breadth50 75%  own200_vix25 71%
