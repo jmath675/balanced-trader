@@ -348,3 +348,8 @@ the top 500. Second variant "consensus" = plain average rating. Same scoring and
 mean monthly IC21 > 0 with its 95% interval above zero AND top-minus-bottom > 0 at 21 and 63 sessions; a res_spx overlay ("drop picks
 scored <= 3.0") needs, in addition, low-score picks trailing the rest by > 0.5% per 21 sessions with the same sign before and after
 2026-06-04. A pass = paper variant only. Not Fidelity's actual score: Yahoo carries mostly brokers, not the independent firms ESS uses.
+Result (2026-12-10, 867 stocks, 242k rating rows, 46 month-ends 2023-01 -> 2026-10): FAILS. proxy mean IC21 +0.015 [-0.014, +0.043],
+top-minus-bottom 21 sessions +0.01%; consensus IC21 +0.013 [-0.020, +0.045], +0.18%. Weak 63-session tilt (proxy IC63 +0.027
+[+0.002, +0.051], top-minus-bottom +0.97%; windows overlap, so that interval is too narrow). Overlay: res_spx picks scored <= 3.0 minus rest
+-1.56% [-4.64, +1.94] per 21 sessions (2-5 picks a month; -1.21% before / -4.21% after the split): the right sign, but not significant,
+and the signal bar fails first. Nothing adopted; the live Fidelity record (Addendum ESS) continues. Report: trader/ess_proxy/report.txt.
