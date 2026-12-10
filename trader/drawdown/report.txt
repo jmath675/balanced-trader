@@ -1,0 +1,177 @@
+RES_SPX DRAWDOWN SWITCH INTO T-BILLS (Addendum 23) | 2006-01-03 -> 2026-11-20 | trigger: res_spx 20% below its peak
+After tax: 33% on each year's net gain (losses carried forward); S&P buy and hold, 24% long-term once at the end.
+
+PASS rule (selected dd20_100%_m6 beats res_spx in HOLDOUT on after-tax return AND Sharpe): NOT PASSED
+
+TRAIN (2007-01-03 -> 2016-12-30)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                    44.1%     58.0%   -56.8%    0.32
+  res_spx                    31.0%     52.6%   -57.7%    0.30
+  T-bills                     4.4%      6.7%     0.0%    7.73
+  dd20_25%_half              35.6%     60.2%   -49.8%    0.33
+  dd20_25%_newhigh           29.0%     49.4%   -49.8%    0.30
+  dd20_25%_m3                35.7%     60.5%   -52.6%    0.33
+  dd20_25%_m6                45.3%     76.7%   -49.8%    0.37
+  dd20_50%_half              38.9%     65.7%   -41.0%    0.36
+  dd20_50%_newhigh           25.1%     42.9%   -41.0%    0.30
+  dd20_50%_m3                39.7%     67.0%   -47.3%    0.35
+  dd20_50%_m6                59.3%    102.4%   -41.0%    0.45
+  dd20_100%_half             41.4%     69.8%   -27.6%    0.39
+  dd20_100%_newhigh          12.4%     22.3%   -26.1%    0.22
+  dd20_100%_m3               44.7%     75.6%   -43.2%    0.39
+  dd20_100%_m6               88.1%    157.6%   -22.3%    0.59   <- selected on TRAIN
+
+HOLDOUT (2017-01-03 -> 2026-11-20)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                   156.6%    206.1%   -33.9%    0.71
+  res_spx                   161.7%    302.7%   -35.5%    0.74
+  T-bills                    18.0%     27.8%    -0.0%   21.51
+  dd20_25%_half             153.3%    284.2%   -31.4%    0.74
+  dd20_25%_newhigh          134.6%    244.2%   -31.4%    0.70
+  dd20_25%_m3               146.6%    269.7%   -31.4%    0.73
+  dd20_25%_m6               137.5%    250.4%   -31.4%    0.71
+  dd20_50%_half             144.5%    264.9%   -27.2%    0.73
+  dd20_50%_newhigh          109.6%    192.0%   -29.0%    0.64
+  dd20_50%_m3               131.4%    237.3%   -27.2%    0.70
+  dd20_50%_m6               114.7%    202.5%   -27.6%    0.66
+  dd20_100%_half            125.6%    224.4%   -25.8%    0.68
+  dd20_100%_newhigh          64.6%    105.5%   -34.7%    0.47
+  dd20_100%_m3              101.5%    175.5%   -29.2%    0.61
+  dd20_100%_m6               72.7%    120.3%   -31.3%    0.51   <- selected on TRAIN
+
+Since the split (2026-06-04 -> 2026-11-20)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -     -8.9%   -11.6%   -1.18
+  res_spx                        -    -18.3%   -20.6%   -1.41
+  T-bills                        -      1.8%     0.0%  350.97
+  dd20_25%_half                  -    -18.3%   -20.6%   -1.41
+  dd20_25%_newhigh               -    -18.3%   -20.6%   -1.41
+  dd20_25%_m3                    -    -18.3%   -20.6%   -1.41
+  dd20_25%_m6                    -    -18.3%   -20.6%   -1.41
+  dd20_50%_half                  -    -18.3%   -20.6%   -1.41
+  dd20_50%_newhigh               -    -18.3%   -20.6%   -1.41
+  dd20_50%_m3                    -    -18.3%   -20.6%   -1.41
+  dd20_50%_m6                    -    -18.3%   -20.6%   -1.41
+  dd20_100%_half                 -    -18.3%   -20.6%   -1.41
+  dd20_100%_newhigh              -    -18.3%   -20.6%   -1.41
+  dd20_100%_m3                   -    -18.3%   -20.6%   -1.41
+  dd20_100%_m6                   -    -18.3%   -20.6%   -1.41   <- selected on TRAIN
+
+2008 crash (2007-10-09 -> 2009-03-09)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -    -56.8%   -56.8%   -1.37
+  res_spx                        -    -56.9%   -57.7%   -1.29
+  T-bills                        -      2.2%     0.0%   21.50
+  dd20_100%_m6                   -    -19.2%   -22.3%   -0.57   <- selected on TRAIN
+
+2008 recovery (2009-03-09 -> 2013-03-28)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -    131.9%   -19.4%    1.17
+  res_spx                        -    127.0%   -19.8%    1.03
+  T-bills                        -      0.4%     0.0%   27.38
+  dd20_100%_m6                   -    104.5%   -19.8%    0.92   <- selected on TRAIN
+
+2008 peak to recovery (2007-10-09 -> 2013-03-28)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -      0.3%   -56.8%    0.13
+  res_spx                        -     -2.1%   -57.7%    0.13
+  T-bills                        -      2.5%     0.0%    8.62
+  dd20_100%_m6                   -     65.3%   -22.3%    0.53   <- selected on TRAIN
+
+2020 crash (2020-02-19 -> 2020-03-23)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -    -33.9%   -33.9%   -5.25
+  res_spx                        -    -35.5%   -35.5%   -5.53
+  T-bills                        -      0.1%    -0.0%   20.06
+  dd20_100%_m6                   -    -18.5%   -23.3%   -3.63   <- selected on TRAIN
+
+2020 recovery (2020-03-23 -> 2020-08-18)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -     51.5%    -7.1%    3.35
+  res_spx                        -     59.6%    -9.0%    3.49
+  T-bills                        -      0.0%    -0.0%   33.31
+  dd20_100%_m6                   -      0.0%    -0.0%   33.31   <- selected on TRAIN
+
+2022 bear (2022-01-03 -> 2022-10-12)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -    -25.4%   -25.4%   -1.45
+  res_spx                        -     -6.9%   -16.7%   -0.25
+  T-bills                        -      1.1%     0.0%   20.71
+  dd20_100%_m6                   -    -13.9%   -16.7%   -0.86   <- selected on TRAIN
+
+2022 recovery (2022-10-12 -> 2024-01-19)
+                         after-tax   pre-tax    maxDD  Sharpe
+  S&P 500                        -     35.3%   -10.3%    1.62
+  res_spx                        -     30.4%   -11.7%    1.30
+  T-bills                        -      6.4%     0.0%  168.18
+  dd20_100%_m6                   -     16.4%   -11.7%    0.88   <- selected on TRAIN
+
+Trigger dates (res_spx 20% below its peak): 2008-09-09, 2018-12-20, 2020-03-12, 2022-07-14, 2026-11-20
+Triggers per rule: 25%_half 5  25%_newhigh 5  25%_m3 6  25%_m6 5  50%_half 5  50%_newhigh 5  50%_m3 6  50%_m6 5  100%_half 5  100%_newhigh 5  100%_m3 6  100%_m6 5
+
+EXPLORATORY SWEEP (not pre-registered; picked with hindsight): 96 settings = drops 5-40% x share 25/50/100% x re-entry half/newhigh/m3/m6
+Windows: 2008 = 2007-01-03 -> 2013-12-31, 2020 = 2020-01-02 -> 2021-12-31, 2026 = 2026-01-02 -> 2026-11-20
+
+  setting                                              2008      2020      2026
+  res_spx, no switch                                  29.1%     32.5%     26.8%
+  best for 2008: drop 20%, 100% to T-bills, re-entry m6   117.9%      7.9%     26.8%
+  best for 2020: drop 20%, 50% to T-bills, re-entry half    40.2%     33.6%     26.8%
+  best for 2026: drop 15%, 100% to T-bills, re-entry half    30.8%     24.6%     33.0%
+  best across all 3: drop 20%, 100% to T-bills, re-entry m6   117.9%      7.9%     26.8%
+
+Best drop per window (best share and re-entry for each drop), pre-tax return:
+  drop       2008      2020      2026
+     5%     26.7%     25.0%     30.5%
+    10%     72.9%     24.6%     23.9%
+    15%     77.5%     31.3%     33.0%
+    20%    117.9%     33.6%     26.8%
+    25%     93.5%     31.9%     26.8%
+    30%     72.7%     25.3%     26.8%
+    35%     55.5%     28.4%     26.8%
+    40%     48.2%     32.5%     26.8%
+
+Leave one window out (pick the best on the other two by compounded return, score it on the held-out one):
+  held   picked on the other two                          held-out   best there    res_spx
+  2008   drop 20%, 50% to T-bills, re-entry half             40.2%       117.9%      29.1%
+  2020   drop 20%, 100% to T-bills, re-entry m6               7.9%        33.6%      32.5%
+  2026   drop 20%, 100% to T-bills, re-entry m6              26.8%        33.0%      26.8%
+
+ADDENDUM 24: MARKET-DIRECTION RE-ENTRY (trigger res_spx -20%; re-enter when the indicator turns up)
+PASS rule (selected dd20_100%_spx200 beats res_spx in HOLDOUT on after-tax return AND Sharpe): NOT PASSED
+
+                           train AT    hold AT  hold DD hold Shp   2008 cr  2008 rec   2020 cr  2020 rec
+  S&P 500                     44.1%     156.6%   -33.9%     0.71    -56.8%    131.9%    -33.9%     51.5%
+  res_spx                     31.0%     161.7%   -35.5%     0.74    -56.9%    127.0%    -35.5%     59.6%
+  dd20_25%_spx50              37.8%     156.4%   -31.4%     0.75    -51.9%    118.7%    -31.4%     50.2%
+  dd20_25%_spx200             41.4%     145.0%   -31.4%     0.72    -48.8%    112.8%    -31.4%     47.6%
+  dd20_25%_breadth50          41.4%     144.8%   -31.4%     0.72    -48.8%    112.8%    -31.4%     45.9%
+  dd20_25%_vix25              35.2%     155.9%   -31.4%     0.75    -52.1%    113.9%    -31.4%     45.9%
+  dd20_25%_own50              37.1%     155.3%   -31.4%     0.75    -52.2%    118.7%    -31.4%     49.4%
+  dd20_25%_m6                 45.3%     137.5%   -31.4%     0.71    -48.8%    121.3%    -31.4%     42.6%
+  dd20_25%_half               35.6%     153.3%   -31.4%     0.74    -48.8%    100.6%    -31.4%     50.9%
+  dd20_50%_spx50              43.9%     150.5%   -27.2%     0.74    -46.9%    110.5%    -27.2%     41.0%
+  dd20_50%_spx200             51.0%     128.5%   -27.2%     0.69    -39.7%     99.1%    -27.2%     36.2%
+  dd20_50%_breadth50          51.0%     128.1%   -27.2%     0.69    -39.7%     99.1%    -27.2%     33.1%
+  dd20_50%_vix25              38.6%     149.5%   -27.2%     0.74    -47.3%    101.1%    -27.2%     33.1%
+  dd20_50%_own50              42.6%     148.3%   -27.2%     0.74    -47.6%    110.5%    -27.2%     39.6%
+  dd20_50%_m6                 59.3%     114.7%   -27.6%     0.66    -39.7%    115.6%    -27.2%     27.1%
+  dd20_50%_half               38.9%     144.5%   -27.2%     0.73    -39.7%     76.5%    -27.2%     42.5%
+  dd20_100%_spx50             53.5%     136.6%   -24.7%     0.72    -36.8%     94.6%    -18.5%     23.7%
+  dd20_100%_spx200            67.9%      95.9%   -25.1%     0.60    -19.2%     73.4%    -18.5%     15.1%   <- selected
+  dd20_100%_breadth50         67.9%      95.5%   -23.9%     0.59    -19.2%     73.4%    -18.5%      9.9%
+  dd20_100%_vix25             42.3%     134.8%   -23.4%     0.71    -37.7%     76.4%    -18.5%      9.9%
+  dd20_100%_own50             50.6%     132.4%   -23.9%     0.71    -38.6%     94.6%    -18.5%     21.0%
+  dd20_100%_m6                88.1%      72.7%   -31.3%     0.51    -19.2%    104.5%    -18.5%      0.0%
+  dd20_100%_half              41.4%     125.6%   -25.8%     0.68    -19.2%     34.8%    -18.5%     26.3%
+
+(AT = after tax; cr/rec = Addendum 22 crash and recovery windows, pre-tax)
+
+Switch dates (decided at that close, traded the next day):
+  dd20_50%_half          out 2008-09-09  back 2010-03-23  out 2018-12-20  back 2019-02-15  out 2020-03-12  back 2020-04-09  out 2022-07-14  back 2022-07-29  out 2026-11-20
+  dd20_100%_spx50        out 2008-09-09  back 2008-12-16  out 2009-02-27  back 2009-03-23  out 2018-12-20  back 2019-01-17  out 2020-03-12  back 2020-04-17  out 2022-07-14  back 2022-07-19  out 2026-11-20
+  dd20_100%_spx200       out 2008-09-09  back 2009-06-01  out 2018-12-20  back 2019-02-12  out 2020-03-12  back 2020-05-27  out 2022-07-14  back 2022-11-30  out 2026-11-20
+  dd20_100%_breadth50    out 2008-09-09  back 2009-06-01  out 2018-12-20  back 2019-02-05  out 2020-03-12  back 2020-06-05  out 2022-07-14  back 2022-11-10  out 2026-11-20
+  dd20_100%_vix25        out 2008-09-09  back 2008-09-10  out 2008-10-07  back 2009-07-17  out 2018-12-20  back 2019-01-02  out 2020-03-12  back 2020-06-05  out 2022-07-14  back 2022-07-15  out 2026-11-20
+  dd20_100%_own50        out 2008-09-09  back 2008-12-31  out 2009-02-27  back 2009-03-23  out 2018-12-20  back 2019-01-18  out 2020-03-12  back 2020-04-27  out 2022-07-14  back 2022-07-25  out 2026-11-20
+  dd20_100%_m6           out 2008-09-09  back 2009-03-11  out 2018-12-20  back 2019-06-24  out 2020-03-12  back 2020-09-10  out 2022-07-14  back 2023-01-12  out 2026-11-20
+  dd20_100%_half         out 2008-09-09  back 2010-03-23  out 2018-12-20  back 2019-02-15  out 2020-03-12  back 2020-04-09  out 2022-07-14  back 2022-07-29  out 2026-11-20

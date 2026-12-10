@@ -313,3 +313,86 @@ Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made 
 country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
+
+## Addendum 22 (2026-12-10): regime overlay for res_spx + 2008 / 2020 crash test (written BEFORE regime.py was built or run)
+Script: `scripts/regime.py`. Already seen before writing this (so not clean evidence): the 4-year res_spx curve (+174%, -24.8% since
+2026-06-03 vs S&P -8.5%), and over 2025-11-28 -> 2026-11-20 res_spx +8.7%, + S&P 200-day filter +3.4%, + its own 200-day filter +27.7%
+(`volatile.py`). Nothing older than 2017-11 has been looked at for res_spx with point-in-time membership.
+- Data: ~20 years of daily bars (Yahoo, from 2005-01-01) for every ticker that was ever in the S&P 500 since 2005, using a public
+  point-in-time membership file (github.com/fja05680/sp500). At each date only that date's members are eligible. Survivorship is reduced,
+  NOT removed: delisted and renamed tickers have no Yahoo history and silently drop out (coverage by year is reported).
+- res_spx (same rules as Addendum 8): month-end, top 500 eligible members by 50-day dollar volume, top 20 by residual momentum,
+  volatility dial min(1, 25% / realized vol of the unscaled top-20 portfolio's last 126 days), rest in the S&P; trade next open; 0.05%/side.
+- Overlay signals (closes through t; the switch earns from day t+2; 0.1% per full switch):
+  own200 = res_spx curve above its 200-day average; spx200 = S&P above its 200-day average; vix25 = VIX close below 25;
+  breadth50 = at least 50% of members above their own 200-day average; own200_vix25 = own200 AND vix25.
+  Signal on = hold res_spx; off = 100% in the defensive asset.
+- Defensive assets: tbill (^IRX 13-week yield, daily accrual), spx (the S&P price index), lowvol50 (50 least volatile members with
+  positive 12-1 momentum among the same top 500, equal weight, monthly). 5 signals x 3 assets = 15 candidates.
+- Split: TRAIN 2007-01-03 -> 2016-12-30 (includes 2008); HOLDOUT 2017-01-03 -> 2026-11-20 (includes 2020, 2022, 2026).
+- Selection: the candidate with the highest TRAIN Sharpe (daily, no risk-free rate) is the one tested. Only it can pass.
+- PASS: in the HOLDOUT it beats plain res_spx on Sharpe AND total return. Everything else (all 15, max drawdown, 2026-06-04 -> 2026-11-20)
+  is reported but cannot pass. A pass means a forward paper test, not a live change.
+- "Long-term winner" check: res_spx vs the S&P (return, Sharpe, maxDD) in TRAIN and HOLDOUT, and calendar years.
+- Crash windows (fixed now, S&P closing peak/trough dates): 2008 crash 2007-10-09 -> 2009-03-09, recovery 2009-03-09 -> 2013-03-28;
+  2020 crash 2020-02-19 -> 2020-03-23, recovery 2020-03-23 -> 2020-08-18; 2022 bear 2022-01-03 -> 2022-10-12, recovery -> 2024-01-19.
+  Return and max drawdown for S&P, res_spx, the selected overlay, and all candidates.
+Data fix (2026-12-10, rules unchanged): the first run read the fja05680 file that stops in 2019, so 2019-2026 used the 2019 member list
+(coverage stuck at 424/504). It is rerun with the "(Updated)" file. First-run result, for the record: selected breadth50>tbill, holdout
++83.5% vs res_spx +222.8%, NOT PASSED.
+Result (2026-12-10, rerun): coverage 316/497 members in 2006 -> 491/503 in 2026. Selected on TRAIN: breadth50>tbill (Sharpe 0.33 vs res_spx
+0.30). HOLDOUT: +97.1% (Sharpe 0.50) vs res_spx +302.7% (0.74), S&P +206.1% (0.71): NOT PASSED. No candidate beat res_spx on holdout
+return; none helped since the split (res_spx -18.3%, overlay -18.6%, S&P -8.9%). res_spx vs S&P: TRAIN +52.6% vs +58.0% (0.30 vs 0.32),
+HOLDOUT +302.7% vs +206.1% (0.74 vs 0.71). Crashes: 2008 res_spx -56.9% (S&P -56.8%), 2020 -35.5% (-33.9%). Nothing adopted.
+
+## Addendum 23 (2026-12-10): drawdown switch into T-bills for res_spx (written BEFORE drawdown.py was built or run)
+Script: `scripts/drawdown.py`, on the Addendum 22 curves (`trader/regime/equity.csv`: point-in-time S&P-member res_spx, ^IRX T-bills).
+Already seen: that res_spx curve's results (2008 -57.7%, 2020 -35.5%, since 2026-06-04 -20.6% max drawdowns), so every big crash triggers.
+- Trigger: res_spx's own curve closes 20%+ below its peak (peak = highest close since the last re-entry). Move f of the portfolio to
+  T-bills (stand-in for SGOV; ^IRX yield, no fund fee). f = 25%, 50%, 100%.
+- Re-entry (all of f back into res_spx): half = curve recovers half of the loss from peak to the lowest close since the trigger;
+  newhigh = curve closes at or above the old peak; m3 = 63 sessions after the trigger; m6 = 126 sessions. 3 x 4 = 12 candidates.
+- Timing and costs as Addendum 22: decided at close t, earns from day t+2; 0.1% per full switch, scaled by f.
+- After tax: the repo's aftertax.py fallback method (each calendar year's net gain taxed at 33% short-term, losses carried forward,
+  tax leaves the account at year end), applied to every strategy, T-bill interest included. res_spx turns over monthly, so the extra
+  selling of the switch barely changes realized gains; the method charges it the same way.
+- Split: TRAIN 2007-01-03 -> 2016-12-30, HOLDOUT 2017-01-03 -> 2026-11-20. Selection: highest TRAIN after-tax return.
+- PASS: in HOLDOUT the selected rule beats plain res_spx on after-tax return AND Sharpe. Reported, cannot pass: all 12, 2008 and 2020
+  crash/recovery windows (Addendum 22 dates), since 2026-06-04. A pass means a forward paper test, not a live change.
+Result (2026-12-10): selected on TRAIN dd20_100%_m6 (after tax +88.1% vs res_spx +31.0%). HOLDOUT after tax +72.7% (Sharpe 0.51) vs
+res_spx +161.7% (0.74): NOT PASSED. Best HOLDOUT rule, dd20_25%_half, +153.3% after tax, still below res_spx. Triggers: 2008-09-09,
+2018-12-20, 2020-03-12, 2022-07-14, 2026-11-20 (the last day of data). Exploratory sweep (drops 5-40%, not pre-registered) in the same
+report: the best setting differs by window and leave-one-window-out scores 40.2% / 7.9% / 26.8% vs res_spx 29.1% / 32.5% / 26.8%.
+Nothing adopted.
+
+## Addendum 24 (2026-12-10): market-direction re-entry for the drawdown switch (written BEFORE the indicator data was exported or run)
+Same as Addendum 23 (trigger: res_spx 20% below its peak; 25/50/100% to T-bills; timing, costs, after-tax method, split, selection by
+TRAIN after-tax return, PASS = HOLDOUT after-tax return AND Sharpe above plain res_spx), but re-entry waits for a market-direction signal
+at a close: spx50 = S&P above its 50-day average; spx200 = S&P above its 200-day average; breadth50 = at least 50% of point-in-time
+members above their 200-day average (Addendum 22 definition); vix25 = VIX close below 25; own50 = res_spx curve above its 50-day average.
+Each signal must be seen at a close AFTER the trigger day. 5 x 3 = 15 candidates. Also reported: Addendum 23's rules side by side and
+each candidate's switch-out / buy-back dates. Already seen: Addendum 23 results and the trigger dates (2008-09-09, 2018-12-20,
+2020-03-12, 2022-07-14, 2026-11-20).
+Result (2026-12-10): selected on TRAIN dd20_100%_spx200 (after tax +67.9%). HOLDOUT +95.9% after tax (Sharpe 0.60) vs res_spx +161.7%
+(0.74): NOT PASSED. No indicator rule beat res_spx after tax in HOLDOUT; closest dd20_25%_spx50 +156.4% (Sharpe 0.75 vs 0.74). Nothing adopted.
+
+## Addendum 25 (2026-12-10): buy-the-dip parameter sweep over 20 years (written BEFORE dipsweep.py was built or run)
+Script: `scripts/dipsweep.py`, on the Addendum 22 data (point-in-time S&P 500 members, 2006-2026; delisted names missing, which flatters
+dip buying in particular: the dips that ended in bankruptcy are not in the data). Already seen: Addendum 11 (2022-2026, today's stocks:
+dip_leader 5-day -10% / 20-day hold, +1.40% per trade vs S&P, interval spans zero) and the last-year rerun (dip_leader -4.9%).
+- Universe each month: top 500 point-in-time members by 50-day dollar volume at the prior month-end. leader = top 100 of those by
+  residual momentum (Addendum 8 score); any = all 500.
+- Event at close t: close fell drop or more over the last L sessions. drop 5/10/15/20/25%, L 3/5/10/20. One event per stock per H sessions.
+- Trade: buy at the next open; hold up to H = 5/10/20/40 sessions; exit rule time (close of day H), recover (first close at or above the
+  pre-dip close c[t-L], else time), stop (first close 10%+ below the entry, else time). 0.05% per side.
+- Score per trade: trade return minus the S&P return over the same open-to-close span. Config score = mean over entry months of that
+  month's mean excess (months weighted equally). 5 x 4 x 4 x 3 x 2 = 480 configs.
+- Split by entry date: TRAIN 2007-01-03 -> 2016-12-30, HOLDOUT 2017-01-03 -> 2026-11-20. Selection: best TRAIN score among configs with
+  100+ TRAIN trades in 24+ months; also the best leader and best any config, reported.
+- PASS (selected config only): HOLDOUT 95% month-bootstrap interval of mean trade excess above zero. Reported, cannot pass: top 10 on
+  TRAIN and their HOLDOUT scores, and best-with-hindsight per window: 2008 (2007-2013 entries), 2020 (2020-2021), 2026 (2026).
+  A pass means a forward paper test (dips.py scan/review), not a live change.
+Result (2026-12-10): selected any -25%/3d hold 40 time (TRAIN +8.88% per trade vs S&P, 168 trades, 154 of them entered 2007-2013).
+HOLDOUT +5.31%, 95% interval [-2.31%, +8.23%], 240 trades: NOT PASSED. Rank correlation TRAIN vs HOLDOUT across configs 0.24. Pattern:
+bigger drops, shorter lookbacks and longer holds scored higher in both halves; stops scored lowest; leaders beat any on HOLDOUT average.
+The deep-drop winners are mostly crash-month trades and the data lacks delisted names, so they are the most flattered. Nothing adopted.

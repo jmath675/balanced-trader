@@ -1,0 +1,17 @@
+group,strategy,return_pct,max_drawdown_pct,sharpe,note
+0,S&P 500 (buy and hold),0.9,-11.62,0.135,"benchmark, price index"
+0,T-bills,3.61,0.0,0.0,3.7%/yr assumed
+2,l500_vol (reference),-3.23,-25.22,0.014,existing curve
+2,l500_vol 70% + T-bills 30%,-0.46,-17.66,0.071,daily-rebalanced blend
+2,S&P 70% + T-bills 30%,1.92,-8.09,0.244,daily-rebalanced blend
+2,S&P 15% vol target,0.78,-11.59,0.127,"63-day vol, rest in T-bills"
+2,lowvol50 (stocks),5.67,-9.66,0.565,"50 least volatile, top 500, mom > 0"
+2,lowvol50 70% + T-bills 30%,5.18,-6.66,0.705,
+3,S&P 200-day trend filter,2.01,-6.8,0.224,"S&P > 200d avg, else T-bills"
+3,res_spx (reference),8.7,-25.74,0.433,existing curve
+3,res_spx + S&P trend filter,3.43,-21.47,0.264,"S&P > 200d avg, else T-bills"
+3,res_spx + own 200d filter,27.74,-17.32,1.023,res_spx > its 200d avg
+4,l500_dip (reference),0.62,-38.52,0.215,existing curve
+4,S&P dip reserve 80/20,1.59,-9.28,0.199,all in at -10% from 52w high
+4,dip_leader (dips.py),-4.93,-29.52,0.115,"stocks, idle money in S&P"
+1,DCA monthly (TWR),1.38,,,"IRR -8.32%, gain on paid -4.31%"
