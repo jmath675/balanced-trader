@@ -344,3 +344,18 @@ Result (2026-12-10, rerun): coverage 316/497 members in 2006 -> 491/503 in 2026.
 0.30). HOLDOUT: +97.1% (Sharpe 0.50) vs res_spx +302.7% (0.74), S&P +206.1% (0.71): NOT PASSED. No candidate beat res_spx on holdout
 return; none helped since the split (res_spx -18.3%, overlay -18.6%, S&P -8.9%). res_spx vs S&P: TRAIN +52.6% vs +58.0% (0.30 vs 0.32),
 HOLDOUT +302.7% vs +206.1% (0.74 vs 0.71). Crashes: 2008 res_spx -56.9% (S&P -56.8%), 2020 -35.5% (-33.9%). Nothing adopted.
+
+## Addendum 23 (2026-12-10): drawdown switch into T-bills for res_spx (written BEFORE drawdown.py was built or run)
+Script: `scripts/drawdown.py`, on the Addendum 22 curves (`trader/regime/equity.csv`: point-in-time S&P-member res_spx, ^IRX T-bills).
+Already seen: that res_spx curve's results (2008 -57.7%, 2020 -35.5%, since 2026-06-04 -20.6% max drawdowns), so every big crash triggers.
+- Trigger: res_spx's own curve closes 20%+ below its peak (peak = highest close since the last re-entry). Move f of the portfolio to
+  T-bills (stand-in for SGOV; ^IRX yield, no fund fee). f = 25%, 50%, 100%.
+- Re-entry (all of f back into res_spx): half = curve recovers half of the loss from peak to the lowest close since the trigger;
+  newhigh = curve closes at or above the old peak; m3 = 63 sessions after the trigger; m6 = 126 sessions. 3 x 4 = 12 candidates.
+- Timing and costs as Addendum 22: decided at close t, earns from day t+2; 0.1% per full switch, scaled by f.
+- After tax: the repo's aftertax.py fallback method (each calendar year's net gain taxed at 33% short-term, losses carried forward,
+  tax leaves the account at year end), applied to every strategy, T-bill interest included. res_spx turns over monthly, so the extra
+  selling of the switch barely changes realized gains; the method charges it the same way.
+- Split: TRAIN 2007-01-03 -> 2016-12-30, HOLDOUT 2017-01-03 -> 2026-11-20. Selection: highest TRAIN after-tax return.
+- PASS: in HOLDOUT the selected rule beats plain res_spx on after-tax return AND Sharpe. Reported, cannot pass: all 12, 2008 and 2020
+  crash/recovery windows (Addendum 22 dates), since 2026-06-04. A pass means a forward paper test, not a live change.
