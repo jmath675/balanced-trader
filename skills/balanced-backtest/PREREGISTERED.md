@@ -327,3 +327,16 @@ Result (2026-12-10, GitHub job, 867 stocks, 52,117 events 2023-01 -> 2026-11, 16
 type (up -0.21%, down +0.07%, pt_raise -0.45%, pt_cut -0.05%; all intervals span zero); 63 sessions after upgrades and target raises
 is slightly negative (-1.30%, -1.21%). Overlay: net_down leaders +2.79% vs rest; net_down minus rest +1.56% [-3.39, +7.83]: FAILS the
 bar (wrong sign). 68% of leader-months are net_up: ratings mostly follow momentum. Nothing adopted. Report: trader/ratings/report.txt.
+
+## Addendum ESS (2026-12-10): Fidelity Equity Summary Score forward test (shadow, rules fixed before any score is recorded)
+`ess.py update` ingests user-downloaded Fidelity exports (trader/ess/inbox/ess_YYYY-MM-DD.csv -> trader/ess/scores.csv) and scores them.
+A score dated D is acted on at the open of the first session after D; excess vs the S&P after 0.05%/side over 21 and 63 sessions;
+only the first snapshot in each calendar month counts; a month needs 30+ scored stocks in our price data.
+Judged once 12 months have 63-session returns (not before; interim numbers are shown but are not a result):
+- Signal passes only if the mean monthly Spearman IC (score vs 21-session excess) is > 0 with its 95% bootstrap interval above zero,
+  AND top-minus-bottom (score >= 7.1 minus <= 3.0) is positive at both 21 and 63 sessions.
+- An overlay on res_spx is worth a paper variant only if, in addition, res_spx picks scored <= 3.0 trail the other picks by more than
+  0.5% per 21 sessions on average with the sign the same in both halves of the record. Otherwise nothing is adopted.
+- A pass means a paper-test variant (e.g. res_spx minus picks scored <= 3.0), never a live change by itself.
+Limits: only ~1 year of data at judgment, the score is a blend of the same analyst ratings that showed no drift in Addendum AR,
+missing months if exports are skipped, and Fidelity can change the methodology without notice.
