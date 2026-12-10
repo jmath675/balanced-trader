@@ -313,3 +313,38 @@ Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made 
 country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
+
+## Addendum AR (2026-12-10): analyst rating changes, exploratory (shadow, written before the data was downloaded)
+`ratings.py` (fetch: Yahoo upgradeDowngradeHistory for every stock ever in the monthly top 500; study: event study + overlay test).
+Events: up, down, init_bull, init_bear, pt_raise, pt_cut, one per stock/type/day. Entry = open of the first session after the rating
+date; excess vs the S&P after 0.05%/side over 5/21/63 sessions; 95% bootstrap by entry month; before/after 2026-06-04 and by year.
+Overlay test: res_spx top 20 at each month-end, split by rating flow over the prior 21 sessions (net_down / none / net_up).
+Adoption bar, fixed now: a "drop net-downgraded leaders" filter is worth a backtest only if net_down minus the rest is below -0.5% per
+21 sessions with the 95% interval below zero AND the sign is the same before and after 2026-06-04. Otherwise nothing is adopted.
+Limits: today's stock list, Yahoo's history is incomplete (missing firms, gaps), no point-in-time consensus, no Fidelity/StarMine data.
+Result (2026-12-10, GitHub job, 867 stocks, 52,117 events 2023-01 -> 2026-11, 168 firms): the information is in the same-day jump
+(up +1.89%, down -2.15%, init_bull +0.72%), which can't be captured from the next open. After entry, 21-session excess is ~0 for every
+type (up -0.21%, down +0.07%, pt_raise -0.45%, pt_cut -0.05%; all intervals span zero); 63 sessions after upgrades and target raises
+is slightly negative (-1.30%, -1.21%). Overlay: net_down leaders +2.79% vs rest; net_down minus rest +1.56% [-3.39, +7.83]: FAILS the
+bar (wrong sign). 68% of leader-months are net_up: ratings mostly follow momentum. Nothing adopted. Report: trader/ratings/report.txt.
+
+## Addendum ESS (2026-12-10): Fidelity Equity Summary Score forward test (shadow, rules fixed before any score is recorded)
+`ess.py update` ingests user-downloaded Fidelity exports (trader/ess/inbox/ess_YYYY-MM-DD.csv -> trader/ess/scores.csv) and scores them.
+A score dated D is acted on at the open of the first session after D; excess vs the S&P after 0.05%/side over 21 and 63 sessions;
+only the first snapshot in each calendar month counts; a month needs 30+ scored stocks in our price data.
+Judged once 12 months have 63-session returns (not before; interim numbers are shown but are not a result):
+- Signal passes only if the mean monthly Spearman IC (score vs 21-session excess) is > 0 with its 95% bootstrap interval above zero,
+  AND top-minus-bottom (score >= 7.1 minus <= 3.0) is positive at both 21 and 63 sessions.
+- An overlay on res_spx is worth a paper variant only if, in addition, res_spx picks scored <= 3.0 trail the other picks by more than
+  0.5% per 21 sessions on average with the sign the same in both halves of the record. Otherwise nothing is adopted.
+- A pass means a paper-test variant (e.g. res_spx minus picks scored <= 3.0), never a live change by itself.
+Limits: only ~1 year of data at judgment, the score is a blend of the same analyst ratings that showed no drift in Addendum AR,
+missing months if exports are skipped, and Fidelity can change the methodology without notice.
+
+## Addendum ESSP (2026-12-10): ESS-style proxy rebuilt from Yahoo rating history, backtest (shadow, written before running on real data)
+`ess_proxy.py`: at each month-end, firms' current ratings (<=365 days old, 4+ firms), normalized by each firm's own average, weighted by
+each firm's trailing 2-year accuracy (calls at least 100 days old, so their 63-session returns are complete), force-ranked to 0.1-10 across
+the top 500. Second variant "consensus" = plain average rating. Same scoring and the same bars as Addendum ESS: the signal passes only if
+mean monthly IC21 > 0 with its 95% interval above zero AND top-minus-bottom > 0 at 21 and 63 sessions; a res_spx overlay ("drop picks
+scored <= 3.0") needs, in addition, low-score picks trailing the rest by > 0.5% per 21 sessions with the same sign before and after
+2026-06-04. A pass = paper variant only. Not Fidelity's actual score: Yahoo carries mostly brokers, not the independent firms ESS uses.
