@@ -340,3 +340,11 @@ Judged once 12 months have 63-session returns (not before; interim numbers are s
 - A pass means a paper-test variant (e.g. res_spx minus picks scored <= 3.0), never a live change by itself.
 Limits: only ~1 year of data at judgment, the score is a blend of the same analyst ratings that showed no drift in Addendum AR,
 missing months if exports are skipped, and Fidelity can change the methodology without notice.
+
+## Addendum ESSP (2026-12-10): ESS-style proxy rebuilt from Yahoo rating history, backtest (shadow, written before running on real data)
+`ess_proxy.py`: at each month-end, firms' current ratings (<=365 days old, 4+ firms), normalized by each firm's own average, weighted by
+each firm's trailing 2-year accuracy (calls at least 100 days old, so their 63-session returns are complete), force-ranked to 0.1-10 across
+the top 500. Second variant "consensus" = plain average rating. Same scoring and the same bars as Addendum ESS: the signal passes only if
+mean monthly IC21 > 0 with its 95% interval above zero AND top-minus-bottom > 0 at 21 and 63 sessions; a res_spx overlay ("drop picks
+scored <= 3.0") needs, in addition, low-score picks trailing the rest by > 0.5% per 21 sessions with the same sign before and after
+2026-06-04. A pass = paper variant only. Not Fidelity's actual score: Yahoo carries mostly brokers, not the independent firms ESS uses.
