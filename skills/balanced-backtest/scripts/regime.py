@@ -272,6 +272,18 @@ def cmd_run(a):
     report(a.out_dir, cal, curves, series, cands, chosen, sig, cover)
 
 
+def cmd_signals(a):
+    """Daily VIX close and breadth (share of point-in-time members above their 200-day average) -> <out-dir>/regime/signals.csv."""
+    data, side, members = load(a.out_dir)
+    cal = [d for d in side[IDX]["d"] if SIM_START <= d <= SIM_END]
+    vix, br = series_on(cal, side[VIX]), breadth(data, members, cal)
+    od = os.path.join(a.out_dir, "regime"); os.makedirs(od, exist_ok=True)
+    with open(os.path.join(od, "signals.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["date", "vix", "breadth"])
+        for d, v, b in zip(cal, vix, br):
+            w.writerow([d, "" if v is None else round(v, 2), "" if b is None else round(b, 4)])
+
+
 def report(out_dir, cal, curves, series, cands, chosen, sig, cover):
     od = os.path.join(out_dir, "regime")
     os.makedirs(od, exist_ok=True)
@@ -332,13 +344,13 @@ def report(out_dir, cal, curves, series, cands, chosen, sig, cover):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["build", "run"])
+    ap.add_argument("cmd", choices=["build", "run", "signals"])
     ap.add_argument("--out-dir", default="trader20")
     ap.add_argument("--members", help="build: fja05680 S&P 500 history CSV")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--refresh", action="store_true")
     a = ap.parse_args(argv)
-    (cmd_build if a.cmd == "build" else cmd_run)(a)
+    {"build": cmd_build, "run": cmd_run, "signals": cmd_signals}[a.cmd](a)
 
 
 if __name__ == "__main__":

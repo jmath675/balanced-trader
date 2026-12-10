@@ -364,3 +364,12 @@ res_spx +161.7% (0.74): NOT PASSED. Best HOLDOUT rule, dd20_25%_half, +153.3% af
 2018-12-20, 2020-03-12, 2022-07-14, 2026-11-20 (the last day of data). Exploratory sweep (drops 5-40%, not pre-registered) in the same
 report: the best setting differs by window and leave-one-window-out scores 40.2% / 7.9% / 26.8% vs res_spx 29.1% / 32.5% / 26.8%.
 Nothing adopted.
+
+## Addendum 24 (2026-12-10): market-direction re-entry for the drawdown switch (written BEFORE the indicator data was exported or run)
+Same as Addendum 23 (trigger: res_spx 20% below its peak; 25/50/100% to T-bills; timing, costs, after-tax method, split, selection by
+TRAIN after-tax return, PASS = HOLDOUT after-tax return AND Sharpe above plain res_spx), but re-entry waits for a market-direction signal
+at a close: spx50 = S&P above its 50-day average; spx200 = S&P above its 200-day average; breadth50 = at least 50% of point-in-time
+members above their 200-day average (Addendum 22 definition); vix25 = VIX close below 25; own50 = res_spx curve above its 50-day average.
+Each signal must be seen at a close AFTER the trigger day. 5 x 3 = 15 candidates. Also reported: Addendum 23's rules side by side and
+each candidate's switch-out / buy-back dates. Already seen: Addendum 23 results and the trigger dates (2008-09-09, 2018-12-20,
+2020-03-12, 2022-07-14, 2026-11-20).
