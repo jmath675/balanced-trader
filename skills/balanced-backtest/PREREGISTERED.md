@@ -340,3 +340,7 @@ Script: `scripts/regime.py`. Already seen before writing this (so not clean evid
 Data fix (2026-12-10, rules unchanged): the first run read the fja05680 file that stops in 2019, so 2019-2026 used the 2019 member list
 (coverage stuck at 424/504). It is rerun with the "(Updated)" file. First-run result, for the record: selected breadth50>tbill, holdout
 +83.5% vs res_spx +222.8%, NOT PASSED.
+Result (2026-12-10, rerun): coverage 316/497 members in 2006 -> 491/503 in 2026. Selected on TRAIN: breadth50>tbill (Sharpe 0.33 vs res_spx
+0.30). HOLDOUT: +97.1% (Sharpe 0.50) vs res_spx +302.7% (0.74), S&P +206.1% (0.71): NOT PASSED. No candidate beat res_spx on holdout
+return; none helped since the split (res_spx -18.3%, overlay -18.6%, S&P -8.9%). res_spx vs S&P: TRAIN +52.6% vs +58.0% (0.30 vs 0.32),
+HOLDOUT +302.7% vs +206.1% (0.74 vs 0.71). Crashes: 2008 res_spx -56.9% (S&P -56.8%), 2020 -35.5% (-33.9%). Nothing adopted.
