@@ -19,6 +19,11 @@ class TestDrawdown(unittest.TestCase):
         self.assertEqual(dd.switch_signal(c, 1.0, "newhigh")[0], [1, 1, 0, 0, 0, 0, 1])
         self.assertEqual(dd.switch_signal(c, 0.25, "newhigh", drop=0.05)[1], [2])
 
+    def test_indicator_reentry(self):
+        c = [100, 110, 88, 80, 85, 90]
+        ind = [True, True, True, False, True, False]        # on at the trigger day itself does not count
+        self.assertEqual(dd.switch_signal(c, 1.0, "spx50", ind=ind)[0], [1, 1, 0, 0, 1, 1])
+
     def test_after_tax_carry(self):
         cal = ["2020-06-01", "2020-12-31", "2021-06-01", "2021-12-31"]
         r = [0.0, -0.10, 0.0, 0.20]                     # lose 10%, then gain 0.18 on 0.9: carry 0.1 offsets

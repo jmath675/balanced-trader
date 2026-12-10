@@ -21,7 +21,7 @@ REENTRY = ["half", "newhigh", "m3", "m6"]
 WAIT = {"m3": 63, "m6": 126}
 
 
-def switch_signal(c, frac, rule, drop=DROP):
+def switch_signal(c, frac, rule, drop=DROP, ind=None):
     """Exposure to res_spx decided at each close (1 = all in), plus the trigger dates' indexes."""
     out, peak, low, trig, expo, trigs = False, c[0], None, None, [], []
     for t, v in enumerate(c):
@@ -33,7 +33,7 @@ def switch_signal(c, frac, rule, drop=DROP):
         else:
             low = min(low, v)
             back = (rule == "half" and v >= low + 0.5 * (peak - low)) or (rule == "newhigh" and v >= peak) or \
-                   (rule in WAIT and t - trig >= WAIT[rule])
+                   (rule in WAIT and t - trig >= WAIT[rule]) or (ind is not None and t > trig and bool(ind[t]))
             if back:
                 out, peak = False, v
         expo.append(1 - frac if out else 1.0)
@@ -137,6 +137,57 @@ def sweep_text(cal, res, tb):
     return "\n".join(L)
 
 
+IND = ["spx50", "spx200", "breadth50", "vix25", "own50"]
+
+
+def indicators(cal, res, spx, vix, br):
+    """Addendum 24 market-direction re-entry signals (closes through t)."""
+    return {"spx50": rg.above_avg(spx, 50), "spx200": rg.above_avg(spx, 200), "own50": rg.above_avg(res, 50),
+            "vix25": [None if v is None else v < 25 for v in vix], "breadth50": [None if b is None else b >= 0.5 for b in br]}
+
+
+def switch_dates(cal, expo):
+    out = []
+    for t in range(1, len(expo)):
+        if expo[t] != expo[t - 1]:
+            out.append(("out" if expo[t] < 1 else "back", cal[t]))
+    return out
+
+
+def indicator_text(cal, res, tb, spx, sigfile, st, lt):
+    rows = {r["date"]: r for r in csv.DictReader(open(sigfile))}
+    vix = [float(rows[d]["vix"]) if d in rows and rows[d]["vix"] else None for d in cal]
+    br = [float(rows[d]["breadth"]) if d in rows and rows[d]["breadth"] else None for d in cal]
+    ind = indicators(cal, res, spx, vix, br)
+    r_res, r_tb, r_spx = rg.rets(res), rg.rets(tb), rg.rets(spx)
+    series, dates, cands = {"S&P 500": r_spx, "res_spx": r_res}, {}, []
+    for f in FRACS:
+        for name in IND + ["m6", "half"]:
+            n = "dd20_%d%%_%s" % (int(100 * f), name)
+            e = switch_signal(res, f, name, DROP, ind[name] if name in ind else None)[0]
+            series[n], dates[n] = apply(r_res, r_tb, e), switch_dates(cal, e)
+            if name in ind:
+                cands.append(n)
+    at = lambda n, lo, hi: after_tax(series[n], cal, lo, hi, st, lt if n == "S&P 500" else None)
+    chosen = max(cands, key=lambda n: at(n, *rg.TRAIN))
+    S = lambda n, lo, hi: rg.seg_stats(series[n], cal, lo, hi)
+    h, hr = S(chosen, *rg.HOLD), S("res_spx", *rg.HOLD)
+    ok = at(chosen, *rg.HOLD) > at("res_spx", *rg.HOLD) and h["sharpe"] > hr["sharpe"]
+    L = ["", "ADDENDUM 24: MARKET-DIRECTION RE-ENTRY (trigger res_spx -20%; re-enter when the indicator turns up)",
+         "PASS rule (selected %s beats res_spx in HOLDOUT on after-tax return AND Sharpe): %s" % (chosen, "PASS" if ok else "NOT PASSED"), "",
+         "  %-22s %10s %10s %8s %8s %9s %9s %9s %9s" % ("", "train AT", "hold AT", "hold DD", "hold Shp", "2008 cr", "2008 rec", "2020 cr", "2020 rec")]
+    w = {x[0]: x for x in rg.WINDOWS}
+    for n in ["S&P 500", "res_spx"] + [c for c in series if c not in ("S&P 500", "res_spx")]:
+        L.append("  %-22s %9.1f%% %9.1f%% %7.1f%% %8.2f %8.1f%% %8.1f%% %8.1f%% %8.1f%%%s" % (
+            n, 100 * at(n, *rg.TRAIN), 100 * at(n, *rg.HOLD), 100 * S(n, *rg.HOLD)["mdd"], S(n, *rg.HOLD)["sharpe"],
+            100 * S(n, *w["2008 crash"][1:])["ret"], 100 * S(n, *w["2008 recovery"][1:])["ret"],
+            100 * S(n, *w["2020 crash"][1:])["ret"], 100 * S(n, *w["2020 recovery"][1:])["ret"], "   <- selected" if n == chosen else ""))
+    L += ["", "(AT = after tax; cr/rec = Addendum 22 crash and recovery windows, pre-tax)", "", "Switch dates (decided at that close, traded the next day):"]
+    for n in [c for c in series if c.startswith("dd20_100%") or c.startswith("dd20_50%_half") or c == chosen]:
+        L.append("  %-22s %s" % (n, "  ".join("%s %s" % x for x in dates[n])))
+    return "\n".join(L)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--file", default=os.path.join("trader", "regime", "equity.csv"))
@@ -172,6 +223,9 @@ def main(argv=None):
     L.append("Trigger dates (res_spx 20% below its peak): " + ", ".join(sorted({d for n in cands if n.endswith("_newhigh") for d in trig[n]})))
     L.append("Triggers per rule: " + "  ".join("%s %d" % (n.replace("dd20_", ""), len(trig[n])) for n in cands))
     text = "\n".join(L) + "\n" + sweep_text(cal, col("res_spx"), col("T-bills"))
+    sig = os.path.join(os.path.dirname(a.file), "signals.csv")
+    if os.path.exists(sig):
+        text += "\n" + indicator_text(cal, col("res_spx"), col("T-bills"), col("S&P 500"), sig, a.st, a.lt)
     print(text)
     os.makedirs(a.out_dir, exist_ok=True)
     open(os.path.join(a.out_dir, "report.txt"), "w", encoding="utf-8").write(text + "\n")

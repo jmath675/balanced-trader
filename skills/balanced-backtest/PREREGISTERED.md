@@ -373,3 +373,5 @@ members above their 200-day average (Addendum 22 definition); vix25 = VIX close 
 Each signal must be seen at a close AFTER the trigger day. 5 x 3 = 15 candidates. Also reported: Addendum 23's rules side by side and
 each candidate's switch-out / buy-back dates. Already seen: Addendum 23 results and the trigger dates (2008-09-09, 2018-12-20,
 2020-03-12, 2022-07-14, 2026-11-20).
+Result (2026-12-10): selected on TRAIN dd20_100%_spx200 (after tax +67.9%). HOLDOUT +95.9% after tax (Sharpe 0.60) vs res_spx +161.7%
+(0.74): NOT PASSED. No indicator rule beat res_spx after tax in HOLDOUT; closest dd20_25%_spx50 +156.4% (Sharpe 0.75 vs 0.74). Nothing adopted.
