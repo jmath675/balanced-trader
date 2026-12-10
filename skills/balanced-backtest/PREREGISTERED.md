@@ -359,3 +359,8 @@ Already seen: that res_spx curve's results (2008 -57.7%, 2020 -35.5%, since 2026
 - Split: TRAIN 2007-01-03 -> 2016-12-30, HOLDOUT 2017-01-03 -> 2026-11-20. Selection: highest TRAIN after-tax return.
 - PASS: in HOLDOUT the selected rule beats plain res_spx on after-tax return AND Sharpe. Reported, cannot pass: all 12, 2008 and 2020
   crash/recovery windows (Addendum 22 dates), since 2026-06-04. A pass means a forward paper test, not a live change.
+Result (2026-12-10): selected on TRAIN dd20_100%_m6 (after tax +88.1% vs res_spx +31.0%). HOLDOUT after tax +72.7% (Sharpe 0.51) vs
+res_spx +161.7% (0.74): NOT PASSED. Best HOLDOUT rule, dd20_25%_half, +153.3% after tax, still below res_spx. Triggers: 2008-09-09,
+2018-12-20, 2020-03-12, 2022-07-14, 2026-11-20 (the last day of data). Exploratory sweep (drops 5-40%, not pre-registered) in the same
+report: the best setting differs by window and leave-one-window-out scores 40.2% / 7.9% / 26.8% vs res_spx 29.1% / 32.5% / 26.8%.
+Nothing adopted.
