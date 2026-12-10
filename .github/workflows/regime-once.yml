@@ -1,0 +1,41 @@
+name: res_spx regime overlay + crash test (one-off, branch only)
+on:
+  push:
+    branches: [claude/project-thread-b6j1hw]
+    paths: [.github/workflows/regime-once.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: cache 20 years of prices
+        uses: actions/cache@v4
+        with:
+          path: trader20/cache
+          key: prices20-v1-${{ github.run_id }}
+          restore-keys: prices20-v1-
+      - name: point-in-time S&P 500 membership (github.com/fja05680/sp500)
+        run: |
+          git clone --depth 1 https://github.com/fja05680/sp500 /tmp/sp500
+          ls /tmp/sp500
+          f=$(ls /tmp/sp500/S\&P\ 500\ Historical\ Components*.csv | sort | tail -n 1)
+          echo "membership file: $f"; head -c 300 "$f"; echo
+          cp "$f" /tmp/members.csv
+      - name: download prices, VIX, T-bill yield
+        run: python skills/balanced-backtest/scripts/regime.py build --members /tmp/members.csv --out-dir trader20 --workers 4
+      - name: run (Addendum 22)
+        run: python skills/balanced-backtest/scripts/regime.py run --out-dir trader20
+      - name: save results to this branch
+        run: |
+          mkdir -p trader/regime
+          cp trader20/regime/* trader/regime/
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add trader/regime
+          git diff --cached --quiet || (git commit -m "regime.py results (Addendum 22)" && git push)
