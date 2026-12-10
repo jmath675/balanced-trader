@@ -375,3 +375,20 @@ each candidate's switch-out / buy-back dates. Already seen: Addendum 23 results 
 2020-03-12, 2022-07-14, 2026-11-20).
 Result (2026-12-10): selected on TRAIN dd20_100%_spx200 (after tax +67.9%). HOLDOUT +95.9% after tax (Sharpe 0.60) vs res_spx +161.7%
 (0.74): NOT PASSED. No indicator rule beat res_spx after tax in HOLDOUT; closest dd20_25%_spx50 +156.4% (Sharpe 0.75 vs 0.74). Nothing adopted.
+
+## Addendum 25 (2026-12-10): buy-the-dip parameter sweep over 20 years (written BEFORE dipsweep.py was built or run)
+Script: `scripts/dipsweep.py`, on the Addendum 22 data (point-in-time S&P 500 members, 2006-2026; delisted names missing, which flatters
+dip buying in particular: the dips that ended in bankruptcy are not in the data). Already seen: Addendum 11 (2022-2026, today's stocks:
+dip_leader 5-day -10% / 20-day hold, +1.40% per trade vs S&P, interval spans zero) and the last-year rerun (dip_leader -4.9%).
+- Universe each month: top 500 point-in-time members by 50-day dollar volume at the prior month-end. leader = top 100 of those by
+  residual momentum (Addendum 8 score); any = all 500.
+- Event at close t: close fell drop or more over the last L sessions. drop 5/10/15/20/25%, L 3/5/10/20. One event per stock per H sessions.
+- Trade: buy at the next open; hold up to H = 5/10/20/40 sessions; exit rule time (close of day H), recover (first close at or above the
+  pre-dip close c[t-L], else time), stop (first close 10%+ below the entry, else time). 0.05% per side.
+- Score per trade: trade return minus the S&P return over the same open-to-close span. Config score = mean over entry months of that
+  month's mean excess (months weighted equally). 5 x 4 x 4 x 3 x 2 = 480 configs.
+- Split by entry date: TRAIN 2007-01-03 -> 2016-12-30, HOLDOUT 2017-01-03 -> 2026-11-20. Selection: best TRAIN score among configs with
+  100+ TRAIN trades in 24+ months; also the best leader and best any config, reported.
+- PASS (selected config only): HOLDOUT 95% month-bootstrap interval of mean trade excess above zero. Reported, cannot pass: top 10 on
+  TRAIN and their HOLDOUT scores, and best-with-hindsight per window: 2008 (2007-2013 entries), 2020 (2020-2021), 2026 (2026).
+  A pass means a forward paper test (dips.py scan/review), not a live change.
