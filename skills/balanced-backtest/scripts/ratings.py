@@ -4,6 +4,8 @@
   py -m pip install yfinance          # only the fetch step needs it
   py ratings.py fetch                 # Yahoo's upgrade/downgrade history for every stock that was ever in the monthly top 500
   py ratings.py study                 # event study + res_spx overlay test -> trader/ratings/report.txt, events.csv
+  py ratings.py track [--scope all]   # daily job: log new rating actions on held stocks -> trader/ratings/log.csv, digest.md
+                                      # (--scope all, weekly: also refresh the top 500 and re-run the study)
 
 Events (from Yahoo's upgradeDowngradeHistory, one per stock, type and day even when several firms act the same day):
   up / down            a firm raised or lowered its rating
@@ -62,18 +64,21 @@ def universe(data, t):
 
 
 # ------------------------------------------------------------------ fetch
-def cmd_fetch(a):
+COLS = ["date", "firm", "action", "from_grade", "to_grade", "pt_action", "pt", "pt_prior"]
+
+
+def hist_dir(a):
+    return a.history_dir or os.path.join(a.out_dir, "cache", "ratings")
+
+
+def fetch_symbols(syms, hd, max_age_days, pause, log=print):
+    """Download Yahoo's upgrade/downgrade history for each symbol into hd/<sym>.csv (skips files younger than max_age_days)."""
     import yfinance as yf
-    data, idx = load_prices(a.out_dir)
-    syms = set()
-    for t in month_ends(idx["d"]):
-        syms.update(universe(data, t))
-    hd = os.path.join(a.out_dir, "ratings", "history"); os.makedirs(hd, exist_ok=True)
-    cols = ["date", "firm", "action", "from_grade", "to_grade", "pt_action", "pt", "pt_prior"]
+    os.makedirs(hd, exist_ok=True)
     ok = empty = fail = 0
     for n, s in enumerate(sorted(syms), 1):
         p = os.path.join(hd, s + ".csv")
-        if os.path.exists(p) and time.time() - os.path.getmtime(p) < a.max_age_days * 86400:
+        if os.path.exists(p) and time.time() - os.path.getmtime(p) < max_age_days * 86400:
             ok += 1; continue
         df = None
         for k in range(4):
@@ -84,11 +89,11 @@ def cmd_fetch(a):
                 if "No upgrade" in str(e) or "404" in str(e):
                     df = False; break
                 time.sleep(2 * 2 ** k)
-        if df is None:                            # failed after retries: leave no file, so the next run tries again
+        if df is None:                            # failed after retries: keep the old file (or none), so the next run tries again
             fail += 1
         else:
             with open(p, "w", newline="") as fh:
-                w = csv.writer(fh); w.writerow(cols)
+                w = csv.writer(fh); w.writerow(COLS)
                 if df is not False and len(df):
                     for ts, r in df.iterrows():
                         w.writerow([ts.strftime("%Y-%m-%d"), r.get("Firm", ""), r.get("Action", ""), r.get("FromGrade", ""),
@@ -98,9 +103,146 @@ def cmd_fetch(a):
                 else:
                     empty += 1
         if n % 50 == 0:
-            print("%d/%d fetched (ok %d, empty %d, failed %d)" % (n, len(syms), ok, empty, fail), flush=True)
-        time.sleep(a.pause)
-    print("done: %d symbols, ok %d, empty %d, failed %d -> %s" % (len(syms), ok, empty, fail, hd))
+            log("%d/%d fetched (ok %d, empty %d, failed %d)" % (n, len(syms), ok, empty, fail))
+        time.sleep(pause)
+    log("ratings fetch: %d symbols, ok %d, empty %d, failed %d -> %s" % (len(syms), ok, empty, fail, hd))
+    return ok, empty, fail
+
+
+def top500_ever(out_dir):
+    data, idx = load_prices(out_dir)
+    syms = set()
+    for t in month_ends(idx["d"]):
+        syms.update(universe(data, t))
+    return syms
+
+
+def cmd_fetch(a):
+    fetch_symbols(top500_ever(a.out_dir), hist_dir(a), a.max_age_days, a.pause)
+
+
+# ------------------------------------------------------------------ track (daily job, research only)
+def held_symbols(out_dir):
+    """Stocks held by any paper strategy or the live account (ETFs and the index are dropped)."""
+    import json
+    held = {}
+    for name, path in (("paper", os.path.join(out_dir, "paper", "state.json")), ("live", os.path.join(out_dir, "live", "state.json"))):
+        if not os.path.exists(path):
+            continue
+        st = json.load(open(path))
+        ports = st.get("ports", {"live": st}) if name == "paper" else {"live": st}
+        for strat, p in ports.items():
+            for s, q in (p.get("sh") or {}).items():
+                if q and not s.startswith("^"):
+                    held.setdefault(s, set()).add(strat)
+    try:
+        import paper
+        etfs = set(paper.ETFS) | {"VOO", "SPY", "VTI", "IVV"}
+    except Exception:
+        etfs = {"VOO", "SPY", "VTI", "IVV"}
+    return {s: v for s, v in held.items() if s not in etfs}
+
+
+def read_hist(hd, s):
+    p = os.path.join(hd, s + ".csv")
+    return list(csv.DictReader(open(p, newline=""))) if os.path.exists(p) else []
+
+
+def update_log(log_path, rows, seen_day):
+    """Append rating rows not logged before; returns the new ones. Key = rating date, symbol, firm, action, to-grade, target."""
+    have = set()
+    if os.path.exists(log_path):
+        have = {(r["rating_date"], r["symbol"], r["firm"], r["action"], r["to_grade"], r["pt"]) for r in csv.DictReader(open(log_path, newline=""))}
+    new = [r for r in rows if (r["rating_date"], r["symbol"], r["firm"], r["action"], r["to_grade"], r["pt"]) not in have]
+    first = not os.path.exists(log_path)
+    with open(log_path, "a", newline="") as fh:
+        w = csv.writer(fh)
+        if first:
+            w.writerow(["seen", "rating_date", "symbol", "firm", "action", "kind", "from_grade", "to_grade", "pt_prior", "pt", "held_by"])
+        for r in new:
+            w.writerow([seen_day, r["rating_date"], r["symbol"], r["firm"], r["action"], r["kind"] or "", r["from_grade"], r["to_grade"],
+                        r["pt_prior"], r["pt"], r["held_by"]])
+    return new
+
+
+def forward_scores(log_path, out_dir, slip, h=21):
+    """Out-of-sample record of the tracker itself: excess vs the S&P from the open after we first SAW each rating."""
+    import backtest as bt
+    if not os.path.exists(log_path):
+        return {}
+    cache = os.path.join(out_dir, "cache")
+    if not any(os.path.exists(os.path.join(cache, n)) for n in ("%5EGSPC.json", "^GSPC.json")):
+        return {}
+    try:
+        idx = mo.scan.fetch_bars(bt.INDEX_SYMBOL, cache, cache_hours=24 * 3650)
+    except Exception:
+        return {}
+    cal, bars, res = idx["d"], {}, {}
+    for r in csv.DictReader(open(log_path, newline="")):
+        if not r["kind"]:
+            continue
+        s = r["symbol"]
+        if s not in bars:
+            p = os.path.join(cache, s + ".json")
+            bars[s] = mo.scan.fetch_bars(s, cache, cache_hours=24 * 3650) if os.path.exists(p) else None
+        if not bars[s]:
+            continue
+        e = bisect.bisect_right(cal, max(r["seen"], r["rating_date"]))
+        x = excess(bars[s], idx, cal, e, h, slip) if e < len(cal) else None
+        if x is not None:
+            res.setdefault(r["kind"], []).append(x)
+    return res
+
+
+def cmd_track(a):
+    hd, od = hist_dir(a), os.path.join(a.out_dir, "ratings")
+    os.makedirs(od, exist_ok=True)
+    held = held_symbols(a.out_dir)
+    syms = set(held) | (top500_ever(a.out_dir) if a.scope == "all" else set())
+    try:
+        fetch_symbols(syms, hd, a.max_age_days if a.scope == "all" else 0.5, a.pause)
+    except ImportError:
+        sys.exit("ratings track needs yfinance: py -m pip install yfinance")
+    today = time.strftime("%Y-%m-%d")
+    since = time.strftime("%Y-%m-%d", time.localtime(time.time() - 45 * 86400))
+    rows = []
+    for s in sorted(syms):
+        for r in read_hist(hd, s):
+            if r["date"] >= since:
+                rows.append({"rating_date": r["date"], "symbol": s, "firm": r["firm"], "action": r["action"],
+                             "kind": classify(r["action"], r["to_grade"], r.get("pt_action")), "from_grade": r["from_grade"],
+                             "to_grade": r["to_grade"], "pt_prior": r.get("pt_prior", ""), "pt": r.get("pt", ""),
+                             "held_by": "+".join(sorted(held.get(s, ())))})
+    new = update_log(os.path.join(od, "log.csv"), rows, today)
+    # digest: what analysts did on the stocks we hold, last 30 days
+    cut30 = time.strftime("%Y-%m-%d", time.localtime(time.time() - 30 * 86400))
+    L = ["# Analyst actions on held stocks (research only)", "",
+         "Updated %s. %d new rating rows logged today (%d stocks checked). Addendum AR found no drift after rating changes:" % (today, len(new), len(syms)),
+         "the move happens the same day. This is for awareness, not a trading signal.", "",
+         "| Stock | Held by | Last 30 days: up / down | Latest actions (date firm: action grade, target) |", "|---|---|---|---|"]
+    for s in sorted(held):
+        recent = sorted((r for r in read_hist(hd, s) if r["date"] >= cut30), key=lambda r: r["date"], reverse=True)
+        k = [classify(r["action"], r["to_grade"], r.get("pt_action")) for r in recent]
+        ups, dns = sum(x in GOOD for x in k), sum(x in BAD for x in k)
+        acts = "; ".join("%s %s: %s %s%s" % (r["date"][5:], r["firm"], r["action"], r["to_grade"],
+                                            (", PT %s" % r["pt"].split(".")[0]) if r.get("pt") not in ("", None, "0", "0.0") else "")
+                         for r in recent[:4]) or "none"
+        flag = " (net down)" if dns > ups else ""
+        L.append("| %s | %s | %d / %d%s | %s |" % (s, ", ".join(sorted(held[s])), ups, dns, flag, acts))
+    fw = forward_scores(os.path.join(od, "log.csv"), a.out_dir, a.slippage_pct / 100)
+    L += ["", "## Tracker's own forward record (21 sessions after we first saw the rating, vs the S&P)", ""]
+    if fw:
+        L += ["| Kind | n | Mean excess | Share > 0 |", "|---|---|---|---|"]
+        for k in KINDS:
+            if fw.get(k):
+                v = fw[k]
+                L.append("| %s | %d | %+.2f%% | %d%% |" % (k, len(v), 100 * S.mean(v), round(100 * sum(x > 0 for x in v) / len(v))))
+    else:
+        L.append("No ratings have 21 sessions of returns yet.")
+    open(os.path.join(od, "digest.md"), "w").write("\n".join(L) + "\n")
+    print("\n".join(L[:3]))
+    if a.scope == "all":
+        cmd_study(a)
 
 
 # ------------------------------------------------------------------ study
@@ -169,7 +311,7 @@ def fmt(s):
 def cmd_study(a):
     data, idx = load_prices(a.out_dir)
     cal, slip = idx["d"], a.slippage_pct / 100
-    hd = os.path.join(a.out_dir, "ratings", "history")
+    hd = hist_dir(a)
     if not os.path.isdir(hd):
         sys.exit("no %s: run `ratings.py fetch` first" % hd)
     ends = month_ends(cal)
@@ -276,13 +418,15 @@ def cmd_study(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["fetch", "study"])
+    ap.add_argument("cmd", choices=["fetch", "study", "track"])
     ap.add_argument("--out-dir", default="trader")
     ap.add_argument("--slippage-pct", type=float, default=0.05)
     ap.add_argument("--pause", type=float, default=0.3, help="seconds between Yahoo requests (fetch)")
     ap.add_argument("--max-age-days", type=float, default=7, help="re-download histories older than this (fetch)")
+    ap.add_argument("--history-dir", default=None, help="where rating histories live (default trader/cache/ratings)")
+    ap.add_argument("--scope", choices=["held", "all"], default="held", help="track: held stocks only, or also the top 500 + study")
     a = ap.parse_args(argv)
-    (cmd_fetch if a.cmd == "fetch" else cmd_study)(a)
+    {"fetch": cmd_fetch, "study": cmd_study, "track": cmd_track}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -41,3 +41,28 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Track(unittest.TestCase):
+    def test_track_logs_once_and_writes_digest(self):
+        import json, time, argparse
+        today = time.strftime("%Y-%m-%d")
+        with tempfile.TemporaryDirectory() as td:
+            os.makedirs(os.path.join(td, "paper")); os.makedirs(os.path.join(td, "cache", "ratings"))
+            json.dump({"ports": {"res_spx_h": {"cash": 0, "sh": {"MPC": 1.0, "^GSPC": 2.0, "XLE": 1.0}}}},
+                      open(os.path.join(td, "paper", "state.json"), "w"))
+            open(os.path.join(td, "cache", "ratings", "MPC.csv"), "w").write(
+                "date,firm,action,from_grade,to_grade,pt_action,pt,pt_prior\n%s,Barclays,down,Overweight,Equal-Weight,Lowers,150.0,170.0\n" % today)
+            orig = R.fetch_symbols
+            R.fetch_symbols = lambda *a, **k: (0, 0, 0)
+            try:
+                a = argparse.Namespace(out_dir=td, history_dir=None, scope="held", max_age_days=7, pause=0, slippage_pct=0.05)
+                R.cmd_track(a); R.cmd_track(a)
+            finally:
+                R.fetch_symbols = orig
+            log = open(os.path.join(td, "ratings", "log.csv")).read().splitlines()
+            self.assertEqual(len(log), 2)                         # header + one row, not duplicated by the second run
+            self.assertIn("down", log[1]); self.assertIn("res_spx_h", log[1])
+            dg = open(os.path.join(td, "ratings", "digest.md")).read()
+            self.assertIn("| MPC | res_spx_h | 0 / 1 (net down)", dg)
+            self.assertNotIn("XLE", dg); self.assertNotIn("GSPC", dg)

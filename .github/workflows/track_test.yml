@@ -1,0 +1,26 @@
+name: analyst tracker check (one-off, branch only)
+on:
+  push:
+    branches: [claude/project-thread-s3j8sz]
+    paths: [.github/workflows/track_test.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache/restore@v4
+        with:
+          path: trader/cache
+          key: prices-none
+          restore-keys: prices-
+      - run: |
+          pip install -q yfinance
+          python skills/balanced-backtest/scripts/ratings.py track --scope held
+          cat trader/ratings/digest.md
+          wc -l trader/ratings/log.csv

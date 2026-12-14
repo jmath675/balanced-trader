@@ -105,11 +105,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", default="trader")
     ap.add_argument("--slippage-pct", type=float, default=0.05)
+    ap.add_argument("--history-dir", default=None, help="rating histories from ratings.py fetch (default trader/cache/ratings)")
     a = ap.parse_args(argv)
     slip = a.slippage_pct / 100
     data, idx = R.load_prices(a.out_dir)
     cal = idx["d"]
-    calls = load_calls(os.path.join(a.out_dir, "ratings", "history"), data, idx, cal, slip)
+    calls = load_calls(a.history_dir or os.path.join(a.out_dir, "cache", "ratings"), data, idx, cal, slip)
     dates = [c[0] for c in calls]
     ends = [t for t in R.month_ends(cal) if t >= shift(cal[0], -400)]       # a year+ of prices before the first score
     snaps = {"proxy": {}, "consensus": {}}
