@@ -369,3 +369,9 @@ which a cash account cannot do, so there is none). Script: `scripts/conc.py`, ru
 2017-11-30 -> 2022-11-30 +93.0% vs core +98.6%: FAIL (half 1). The stop hurt over 10 years: c5 alone +926.5%, c5_stop +675.8% (21 stops).
 5 years (not the test): core90_c5_stop +251.8% vs core +210.0%, every check passes. Caveat that matters more for 5 names than 20: today's
 stock list (survivorship) flatters concentrated momentum. Not adopted.
+
+## Addendum 24 (2026-12-14): concentrated bull sleeve grid, EXPLORATORY (rule written before the run; Addendum 23 results already seen)
+`conc.py --configs ... --weights 0.1,0.2,0.3`: top 3/5/7/10 x weekly (w) / month-end + mid-month (h) x with/without the 10% monthly stop
+(16 sleeves), each at 10/20/30% of the account next to r20_h. A config counts as a CANDIDATE only if, at BOTH 10% and 20%, the combined
+book beats the core in both 10-year halves (split 2022-11-30) AND in both 5-year halves (split 2024-11-29), with Sharpe >= core in both
+windows. 48 cells will produce lucky winners; a candidate goes to paper tracking only, and survivorship bias flatters small top-N.
