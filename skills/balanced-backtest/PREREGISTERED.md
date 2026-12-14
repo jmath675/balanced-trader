@@ -345,3 +345,16 @@ configs ended below the core. bull sleeve +136.7% but trailed bull_always (+168.
 the split. Monthly stops held: worst close past the stop -2.9 points (bull, 10%), -7.9 (bull_always, 5%). Sharpe rose ~0.02 and drawdown
 fell ~1 point, roughly what holding cash in the sleeves would do. Not adopted. The 10-year cache run (2018, 2020, 2022 bear phases) is
 pending on the user's machine; a different result there would still need a forward paper record.
+
+## Addendum 23 (2026-12-14): concentrated stock-level bull sleeve with a monthly stop, SHADOW ONLY (written before any run)
+Addendum 22 used index funds. This is the single-stock version of an aggressive bull sleeve (a bear sleeve would need short sales,
+which a cash account cannot do, so there is none). Script: `scripts/conc.py`, run by the `research` GitHub job.
+- Sleeves (each 10% of the account, never refilled): universe = top 500 by 50-day dollar volume (refreshed at month-end); score =
+  Addendum 8 residual momentum; signal at each week's last session close, equal weights, filled at the next open, always fully in stocks.
+  `c5` = top 5; `c5_stop` = top 5 + monthly stop: a close 10% or more below the month-start value sells everything at the next open and
+  the sleeve stays in cash until the first weekly signal of the next month; `c10_stop` = top 10 with the same stop. 0.05% per side.
+- Core = r20_h (= res_spx_h) from `grid.py` on the same cache. Combined = 90% core + 10% sleeve, no rebalancing between them.
+- Windows: 10 years 2017-11-30 -> 2026-11-20 (trader10 cache), halves split at 2022-11-30; also the 5-year cache 2022-11-30 -> 2026-11-20.
+- PRIMARY: 90% core + 10% c5_stop on 10 years. PASS (all needed): combined beats core in BOTH halves and in full; combined Sharpe >= core;
+  and c5_stop alone, taxed at 33% on each year's net gain (all short-term), still ends above the core alone taxed the same way.
+  c5, c10_stop and the 5-year window are reported but are not the test. Passing does NOT enable it: forward paper record first.
