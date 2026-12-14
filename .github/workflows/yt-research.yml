@@ -18,9 +18,10 @@ jobs:
           python-version: "3.11"
       - run: pip install --quiet "yt-dlp[default]"
       - run: python research/yt/fetch.py
+        env:
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
       - name: commit results to this branch
         run: |
-          rm -rf research/yt/subs
           git config user.name "github-actions[bot]"
           git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
           git add research/yt
