@@ -313,3 +313,21 @@ Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made 
 country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
+
+## Addendum 22 (2026-12-14): TradingAgents paper claims, LLM-free check (written before any run)
+Claim under test (arXiv 2412.20138, Table 1): over 2024-01-01 -> 2024-03-29 the multi-agent LLM trader made cumulative return (CR)
+26.62% / 24.36% / 23.21% with Sharpe (SR) 8.21 / 6.39 / 5.60 on AAPL / GOOGL / AMZN, vs buy-and-hold CR -5.23% / 7.78% / 17.1% and
+reported annualized returns (ARR) 30.5% / 27.58% / 24.90%. One run per ticker, no costs stated. Running their LLM pipeline is NOT part of
+this test (API cost, and models trained after the window may know the outcome). Script: `scripts/ta_check.py`, cached Yahoo daily bars.
+Window = sessions 2024-01-02 .. 2024-03-28 (61 sessions; 2024-03-29 was a market holiday).
+- T1 reproduction: our buy-and-hold CR, close(01-02)->close(03-28) and open(01-02)->close(03-28). REPRODUCES if, for every ticker,
+  either convention is within 1.0 point of the paper's figure. Otherwise the paper's own baselines cannot be rebuilt from standard data.
+- T2 consistency: the reported ARR is CONSISTENT if within 2.0 points of (1+CR)^(252/61)-1 or of CR*252/61, for every ticker.
+- T3 luck: 10,000 random daily position series per ticker (each session long/flat/short with equal odds, decided at the close, held to the
+  next close, no costs, seed 22). Also the perfect-foresight long/short bound. NOT LUCK if the paper's CR is above the 99.9th percentile of
+  random CRs on every ticker. NOT LUCK does not mean skill: it leaves skill vs look-ahead/leakage, which only a forward test can separate.
+- T4 base rate (descriptive, no pass/fail): share of (stock, 61-session window) cells with buy-and-hold CR >= 23.21% or daily-Sharpe >= 5.60,
+  windows starting every 5 sessions from 2022-11-30 to the last full window before 2026-11-20, stocks = top 500 by 50-day dollar volume at
+  each window start (momentum.py filters). Shows how often a hand-picked 3-month, 3-stock window looks this good with no skill at all.
+- Overall: whatever T1-T4 show, the TradingAgents result stays UNVERIFIED for us. The only acceptable evidence would be a preregistered
+  forward paper test on dates after the chosen model's training cutoff, scored with `signal_score.py` against the S&P.
