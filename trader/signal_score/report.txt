@@ -1,0 +1,37 @@
+Signal scores vs the S&P 500 (entry next open; right = alpha > 0 for buy/keep, < 0 for drop)
+
+5 sessions
+  strategy     act   scored  pending    right   mean_a
+  l500_combo_ranked buy       44        0      95%  +11.12%
+  l500_combo_ranked drop       4        0      25%   +9.15%
+  l500_combo_ranked keep      36        0      39%   -0.83%
+  l500_spx     buy       24        0      96%  +11.29%
+  l500_spx     drop       4        0      50%   +6.41%
+  l500_spx     keep      16        0      31%   -3.07%
+  l500_vol     buy       24        0      96%  +11.29%
+  l500_vol     drop       4        0      50%   +6.41%
+  l500_vol     keep      16        0      31%   -3.07%
+  res_etf_w    buy       20        0      10%   -3.33%
+  res_spx      buy       23        0      57%   +1.85%
+  res_spx      drop       3        0      33%   +6.45%
+  res_spx      keep      17        0      59%   +0.89%
+  res_spx_h    buy       20        0      60%   +1.28%
+
+21 sessions
+  strategy     act   scored  pending    right   mean_a
+  l500_combo_ranked buy        0       44        -        -
+  l500_combo_ranked drop       0        4        -        -
+  l500_combo_ranked keep       0       36        -        -
+  l500_spx     buy        0       24        -        -
+  l500_spx     drop       0        4        -        -
+  l500_spx     keep       0       16        -        -
+  l500_vol     buy        0       24        -        -
+  l500_vol     drop       0        4        -        -
+  l500_vol     keep       0       16        -        -
+  res_etf_w    buy        0       20        -        -
+  res_spx      buy        0       23        -        -
+  res_spx      drop       0        3        -        -
+  res_spx      keep       0       17        -        -
+  res_spx_h    buy        0       20        -        -
+
+Small samples: a few signals say little. Compare with a strategy's own past, not with a single month.

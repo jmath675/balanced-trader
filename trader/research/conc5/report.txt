@@ -1,0 +1,18 @@
+Addendum 23: concentrated bull sleeve, 2022-11-30 -> 2026-11-20, halves split 2024-11-29, $10k each line
+line                    ret%    half1%    half2%  sharpe   maxdd%  aftertax33%  stops
+c5                     551.1     151.4     159.0   1.303    -42.7        287.6      0
+c5_stop                628.8     141.8     201.4   1.555    -26.4        325.5      7
+c10_stop               381.7     104.0     136.1   1.406    -23.5        209.3      7
+core                   210.0      95.8      58.3   1.226    -23.5        122.5       
+core90_c5              244.1     101.3      70.9   1.251    -27.5        139.9       
+core90_c5_stop         251.8     100.4      75.6   1.329    -23.9        144.0       
+core90_c10_stop        227.1      96.6      66.4   1.275    -23.0        131.3       
+spx                     69.4      47.8      14.6   0.959    -18.9         43.8       
+
+PASS rule (primary core90_c5_stop):
+  combined > core, full                      yes
+  combined > core, half 1                    yes
+  combined > core, half 2                    yes
+  combined Sharpe >= core                    yes
+  c5_stop after 33% tax > core after 33% tax yes
+  RESULT: PASS (paper-track only)

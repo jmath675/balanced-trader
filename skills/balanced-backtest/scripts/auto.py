@@ -5,6 +5,7 @@
 
 1. paper.py update   (fills pending orders at today's open, marks to today's close)
 2. dips.py scan      (shadow dip log with headlines)
+   ratings.py track   (research only: analyst actions on held stocks -> trader/ratings/digest.md; Fridays also the top 500 + study)
 3. on the last trading day on or before the 15th: paper.py rebalance --mid   (res_spx_h only)
    on the last trading day of each week:         paper.py rebalance --weekly (res_etf_w only; both flags can combine)
    on the last trading day of the month:          paper.py rebalance         (all strategies)
@@ -57,6 +58,8 @@ def main():
             print("ETF %s not refreshed: %s" % (t, ex))
     rc = run("paper.py", "update")
     run("dips.py", "scan")
+    ny_day = (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
+    run("ratings.py", "track", "--scope", "all" if ny_day.weekday() == 4 else "held")   # research only: analyst actions on held stocks
     idx = json.load(open(os.path.join(out, "cache", "%5EGSPC.json")))
     last = dt.date.fromisoformat(idx["d"][-1])
     today = (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()       # New York date (close enough after 4 pm ET)
