@@ -375,3 +375,21 @@ stock list (survivorship) flatters concentrated momentum. Not adopted.
 (16 sleeves), each at 10/20/30% of the account next to r20_h. A config counts as a CANDIDATE only if, at BOTH 10% and 20%, the combined
 book beats the core in both 10-year halves (split 2022-11-30) AND in both 5-year halves (split 2024-11-29), with Sharpe >= core in both
 windows. 48 cells will produce lucky winners; a candidate goes to paper tracking only, and survivorship bias flatters small top-N.
+
+Correction (same day): the first research run's 10-year download missed 39 symbols (4,779 files vs 4,818 on the second run), so the
+Addendum 22/23 10-year numbers above came from a slightly incomplete cache. On the complete cache (`trader/research/grid24_10`, same
+c5 weekly + stop config): core +506.6%, core90_c5_w_stop +550.5%, half 1 +99.8% vs core +106.0%. Addendum 23 still FAILS on half 1.
+
+## Results of Addendum 24 (complete caches)
+10 years (`trader/research/grid24_10/report.txt`) and 5 years (`grid24_5`). CANDIDATES by the rule: `c7_w` and `c10_w` (weekly, no stop).
+10y: core +506.6% (halves 106.0 / 194.5, Sharpe 0.869); core90_c10_w +558.5% (108.8 / 215.4, 0.880); core80_c10_w +610.5% (111.6 / 235.7,
+0.887); core90_c7_w +551.8% (106.2 / 216.0, 0.874). 5y: core +210.0% (95.8 / 58.3, 1.226); core90_c10_w +229.0% (97.3 / 66.7, 1.240);
+core80_c10_w +247.9% (98.9 / 75.0, 1.250). Cost: max drawdown 1-3 points deeper. Every stop variant and every twice-monthly sleeve failed;
+the 10% monthly stop lowered returns in 13 of 16 configs over 10 years. Top 3 was erratic (c3_w half 1 -9.3%).
+
+## Addendum 25 (2026-12-14): candidates vs the live core and a weekly top-20 control, EXPLORATORY (rule written before the run)
+The live account follows res_etf_w (= grid2 `fw_u500_etf`, weekly, ETFs in the ranking), not r20_h. Re-run `c7_w`, `c10_w` and the
+control `c20_w` (weekly top 20, always fully in stocks: the core's own picks without the volatility dial or ETFs) as 10% and 20% sleeves
+next to fw_u500_etf, 10 years and 5 years. A candidate SURVIVES only if, at both weights, it beats fw_u500_etf in both halves of both
+windows with Sharpe >= fw_u500_etf, AND its combined book beats the c20_w combined book at the same weight over both full windows
+(otherwise the gain is just "drop the dial", which Addendum 20 already measured). A survivor goes to paper tracking only.
