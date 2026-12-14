@@ -2,86 +2,9 @@ Signal scores vs the S&P 500 (entry next open; right = alpha > 0 for buy/keep, <
 
 5 sessions
   strategy     act   scored  pending    right   mean_a
-  l500_combo rank 1 buy        1        0     100%   +7.46%
-  l500_combo rank 1 keep       1        0     100%   +8.75%
-  l500_combo rank 10 buy        1        0     100%  +11.27%
-  l500_combo rank 10 keep       1        0     100%   +0.27%
-  l500_combo rank 11 buy        2        0      50%   +8.05%
-  l500_combo rank 11 drop       1        0     100%  -10.51%
-  l500_combo rank 12 buy        2        0      50%   +4.59%
-  l500_combo rank 12 drop       1        0     100%   -5.32%
-  l500_combo rank 13 buy        2        0      50%   +2.11%
-  l500_combo rank 13 drop       1        0     100%   -0.36%
-  l500_combo rank 14 buy        2        0      50%   -2.40%
-  l500_combo rank 14 drop       1        0       0%   +5.22%
-  l500_combo rank 15 buy        2        0      50%   +4.21%
-  l500_combo rank 15 drop       1        0     100%   -8.05%
-  l500_combo rank 16 buy        2        0     100%   +3.81%
-  l500_combo rank 16 drop       1        0     100%   -1.77%
-  l500_combo rank 17 buy        2        0     100%  +11.93%
-  l500_combo rank 17 drop       1        0       0%  +18.99%
-  l500_combo rank 18 buy        2        0     100%   +4.10%
-  l500_combo rank 18 drop       1        0     100%   -0.70%
-  l500_combo rank 19 buy        2        0      50%  +19.06%
-  l500_combo rank 19 drop       1        0     100%   -5.50%
-  l500_combo rank 2 buy        1        0     100%  +17.63%
-  l500_combo rank 2 keep       1        0       0%  -12.91%
-  l500_combo rank 20 buy        2        0      50%   +3.92%
-  l500_combo rank 20 drop       1        0       0%  +13.94%
-  l500_combo rank 21 buy        2        0      50%   +2.23%
-  l500_combo rank 21 drop       1        0       0%   +2.53%
-  l500_combo rank 22 buy        2        0      50%   +1.24%
-  l500_combo rank 22 drop       1        0     100%   -0.23%
-  l500_combo rank 23 buy        2        0     100%   +5.96%
-  l500_combo rank 23 drop       1        0     100%   -2.33%
-  l500_combo rank 24 buy        2        0      50%  +13.51%
-  l500_combo rank 24 drop       1        0       0%  +17.36%
-  l500_combo rank 25 buy        2        0     100%  +20.44%
-  l500_combo rank 25 drop       1        0       0%   +8.64%
-  l500_combo rank 26 buy        2        0     100%   +4.07%
-  l500_combo rank 26 drop       1        0       0%   +0.68%
-  l500_combo rank 27 buy        2        0     100%   +1.11%
-  l500_combo rank 27 drop       1        0       0%   +3.43%
-  l500_combo rank 28 buy        1        0       0%   -4.01%
-  l500_combo rank 28 keep       1        0       0%   -4.81%
-  l500_combo rank 29 buy        2        0     100%  +11.17%
-  l500_combo rank 29 drop       1        0     100%   -3.08%
-  l500_combo rank 3 buy        1        0     100%   +5.04%
-  l500_combo rank 3 keep       1        0       0%   -7.38%
-  l500_combo rank 30 buy        2        0     100%   +9.90%
-  l500_combo rank 30 drop       1        0     100%   -0.65%
-  l500_combo rank 31 buy        2        0     100%  +14.86%
-  l500_combo rank 31 drop       1        0       0%   +4.62%
-  l500_combo rank 32 buy        2        0     100%   +2.58%
-  l500_combo rank 32 drop       1        0       0%   +2.48%
-  l500_combo rank 33 buy        1        0     100%   +6.10%
-  l500_combo rank 33 keep       1        0     100%  +13.83%
-  l500_combo rank 34 buy        2        0      50%   +3.72%
-  l500_combo rank 34 drop       1        0     100%   -8.70%
-  l500_combo rank 35 buy        2        0      50%   +6.11%
-  l500_combo rank 35 drop       1        0     100%   -5.91%
-  l500_combo rank 36 buy        2        0      50%   +8.17%
-  l500_combo rank 36 drop       1        0       0%  +22.47%
-  l500_combo rank 37 buy        1        0     100%   +6.78%
-  l500_combo rank 37 keep       1        0       0%  -15.27%
-  l500_combo rank 38 buy        2        0      50%   +0.90%
-  l500_combo rank 38 drop       1        0     100%   -3.62%
-  l500_combo rank 39 buy        2        0      50%   -0.24%
-  l500_combo rank 39 drop       1        0       0%   +1.06%
-  l500_combo rank 4 buy        2        0     100%  +11.10%
-  l500_combo rank 4 drop       1        0     100%   -2.18%
-  l500_combo rank 40 buy        1        0     100%  +25.62%
-  l500_combo rank 40 keep       1        0       0%   -2.37%
-  l500_combo rank 5 buy        2        0     100%  +10.49%
-  l500_combo rank 5 drop       1        0       0%   +2.09%
-  l500_combo rank 6 buy        2        0      50%   +1.62%
-  l500_combo rank 6 drop       1        0     100%  -16.47%
-  l500_combo rank 7 buy        2        0     100%   +7.94%
-  l500_combo rank 7 drop       1        0       0%   +0.10%
-  l500_combo rank 8 buy        2        0      50%   +0.17%
-  l500_combo rank 8 drop       1        0     100%   -1.16%
-  l500_combo rank 9 buy        2        0      50%   +5.19%
-  l500_combo rank 9 drop       1        0     100%   -0.57%
+  l500_combo_ranked buy       44        0      95%  +11.12%
+  l500_combo_ranked drop       4        0      25%   +9.15%
+  l500_combo_ranked keep      36        0      39%   -0.83%
   l500_spx     buy       24        0      96%  +11.29%
   l500_spx     drop       4        0      50%   +6.41%
   l500_spx     keep      16        0      31%   -3.07%
@@ -96,86 +19,9 @@ Signal scores vs the S&P 500 (entry next open; right = alpha > 0 for buy/keep, <
 
 21 sessions
   strategy     act   scored  pending    right   mean_a
-  l500_combo rank 1 buy        0        1        -        -
-  l500_combo rank 1 keep       0        1        -        -
-  l500_combo rank 10 buy        0        1        -        -
-  l500_combo rank 10 keep       0        1        -        -
-  l500_combo rank 11 buy        0        2        -        -
-  l500_combo rank 11 drop       0        1        -        -
-  l500_combo rank 12 buy        0        2        -        -
-  l500_combo rank 12 drop       0        1        -        -
-  l500_combo rank 13 buy        0        2        -        -
-  l500_combo rank 13 drop       0        1        -        -
-  l500_combo rank 14 buy        0        2        -        -
-  l500_combo rank 14 drop       0        1        -        -
-  l500_combo rank 15 buy        0        2        -        -
-  l500_combo rank 15 drop       0        1        -        -
-  l500_combo rank 16 buy        0        2        -        -
-  l500_combo rank 16 drop       0        1        -        -
-  l500_combo rank 17 buy        0        2        -        -
-  l500_combo rank 17 drop       0        1        -        -
-  l500_combo rank 18 buy        0        2        -        -
-  l500_combo rank 18 drop       0        1        -        -
-  l500_combo rank 19 buy        0        2        -        -
-  l500_combo rank 19 drop       0        1        -        -
-  l500_combo rank 2 buy        0        1        -        -
-  l500_combo rank 2 keep       0        1        -        -
-  l500_combo rank 20 buy        0        2        -        -
-  l500_combo rank 20 drop       0        1        -        -
-  l500_combo rank 21 buy        0        2        -        -
-  l500_combo rank 21 drop       0        1        -        -
-  l500_combo rank 22 buy        0        2        -        -
-  l500_combo rank 22 drop       0        1        -        -
-  l500_combo rank 23 buy        0        2        -        -
-  l500_combo rank 23 drop       0        1        -        -
-  l500_combo rank 24 buy        0        2        -        -
-  l500_combo rank 24 drop       0        1        -        -
-  l500_combo rank 25 buy        0        2        -        -
-  l500_combo rank 25 drop       0        1        -        -
-  l500_combo rank 26 buy        0        2        -        -
-  l500_combo rank 26 drop       0        1        -        -
-  l500_combo rank 27 buy        0        2        -        -
-  l500_combo rank 27 drop       0        1        -        -
-  l500_combo rank 28 buy        0        1        -        -
-  l500_combo rank 28 keep       0        1        -        -
-  l500_combo rank 29 buy        0        2        -        -
-  l500_combo rank 29 drop       0        1        -        -
-  l500_combo rank 3 buy        0        1        -        -
-  l500_combo rank 3 keep       0        1        -        -
-  l500_combo rank 30 buy        0        2        -        -
-  l500_combo rank 30 drop       0        1        -        -
-  l500_combo rank 31 buy        0        2        -        -
-  l500_combo rank 31 drop       0        1        -        -
-  l500_combo rank 32 buy        0        2        -        -
-  l500_combo rank 32 drop       0        1        -        -
-  l500_combo rank 33 buy        0        1        -        -
-  l500_combo rank 33 keep       0        1        -        -
-  l500_combo rank 34 buy        0        2        -        -
-  l500_combo rank 34 drop       0        1        -        -
-  l500_combo rank 35 buy        0        2        -        -
-  l500_combo rank 35 drop       0        1        -        -
-  l500_combo rank 36 buy        0        2        -        -
-  l500_combo rank 36 drop       0        1        -        -
-  l500_combo rank 37 buy        0        1        -        -
-  l500_combo rank 37 keep       0        1        -        -
-  l500_combo rank 38 buy        0        2        -        -
-  l500_combo rank 38 drop       0        1        -        -
-  l500_combo rank 39 buy        0        2        -        -
-  l500_combo rank 39 drop       0        1        -        -
-  l500_combo rank 4 buy        0        2        -        -
-  l500_combo rank 4 drop       0        1        -        -
-  l500_combo rank 40 buy        0        1        -        -
-  l500_combo rank 40 keep       0        1        -        -
-  l500_combo rank 5 buy        0        2        -        -
-  l500_combo rank 5 drop       0        1        -        -
-  l500_combo rank 6 buy        0        2        -        -
-  l500_combo rank 6 drop       0        1        -        -
-  l500_combo rank 7 buy        0        2        -        -
-  l500_combo rank 7 drop       0        1        -        -
-  l500_combo rank 8 buy        0        2        -        -
-  l500_combo rank 8 drop       0        1        -        -
-  l500_combo rank 9 buy        0        2        -        -
-  l500_combo rank 9 drop       0        1        -        -
+  l500_combo_ranked buy        0       44        -        -
+  l500_combo_ranked drop       0        4        -        -
+  l500_combo_ranked keep       0       36        -        -
   l500_spx     buy        0       24        -        -
   l500_spx     drop       0        4        -        -
   l500_spx     keep       0       16        -        -
