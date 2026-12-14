@@ -313,3 +313,27 @@ Pre-2023 winner (return and Sharpe): fm_u500_etf (+105%, 0.66); 2023-26 it made 
 country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61->.66, h .58->.62, w .54->.63). Nothing adopted.
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
+
+## Addendum 22 (2026-12-14): capped bull/bear satellite sleeves next to the core, SHADOW ONLY (written before any run)
+Idea: keep the core (res_spx family) as is and add two small, aggressive sleeves, each in its own bucket of money that the core
+never refills. Script: `scripts/bullbear.py`. Instruments are index-level (a 3x long and a 3x inverse S&P fund, modeled from the
+S&P series), because a $2k cash account cannot short single stocks; this needs an exception to the "single stocks only / no
+leveraged or inverse funds" rule before any real use, and is the user's call.
+- Signal (close of day t, position held over day t+1): trend = S&P close vs its 50-day average AND 20-session return.
+  `bull` holds the 3x long fund when close > 50-day average and 20-session return > 0; otherwise cash.
+  `bear` holds the 3x inverse fund when close < 50-day average and 20-session return < 0; otherwise cash.
+  Controls: `bull_always` (always 3x long) and `bear_always` (always 3x inverse), same caps.
+- Fund model per day: L x (S&P price return + 1.3%/yr dividends) + (1 - L) x cash rate - 1.0%/yr fee; L = +3 or -3; cash rate 4%/yr,
+  idle sleeve cash earns it too. 0.05% per side on every entry/exit. No intraday data: all trades at the close.
+- Loss caps (two levels): (1) monthly stop: once a sleeve closes L_m below its value at the start of the calendar month it goes to cash
+  for the rest of the month (L_m = 5% or 10%); the report shows the worst overshoot past the stop. (2) lifetime cap: the sleeve's
+  bankroll b (5% or 10% of the account at the start) is never topped up, so the most the sleeves can ever cost is 2b.
+- Combined book = (1 - 2b) core + b bull + b bear, no rebalancing between buckets. Core = res_spx from momentum/equity.csv
+  (2022-11-30 -> 2026-11-20); with `--cache`, ^GSPC from a 10-year cache and the core column of a given equity file.
+- PRIMARY config (fixed now): both sleeves, b = 10%, L_m = 10%. Others (b 5/10 x L_m 5/10 x bull-only/bear-only/both) are reported
+  but are not the test.
+- PASS (primary, all needed): combined ending value > core alone over the full window AND before AND after 2026-06-04; combined
+  Sharpe >= core Sharpe; combined max drawdown no more than 2 points worse than core; and each sleeve beats its `_always` control
+  and cash over the full window. Taxes: every sleeve gain is short-term; the report also shows sleeve gains after 33%.
+- Searching 8 configs per side will produce a winner by luck; only the primary config is the test. Passing does NOT enable it:
+  it would be paper-tracked forward first, and the 5-year window has few bear phases, so the 10-year run (2018, 2020, 2022) decides.
