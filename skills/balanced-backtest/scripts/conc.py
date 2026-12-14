@@ -92,7 +92,7 @@ def main(argv=None):
         p, c0 = S["core90_c5_stop"], S["core"]
         checks = [("combined > core, full", p["ret"] > c0["ret"]), ("combined > core, half 1", p["h1"] > c0["h1"]),
                   ("combined > core, half 2", p["h2"] > c0["h2"]), ("combined Sharpe >= core", p["sharpe"] >= c0["sharpe"]),
-                  ("c5_stop after 33%% tax > core after 33%% tax", S["c5_stop"]["at"] > c0["at"])]
+                  ("c5_stop after 33% tax > core after 33% tax", S["c5_stop"]["at"] > c0["at"])]
         lines += ["", "PASS rule (primary core90_c5_stop):"] + ["  %-42s %s" % (n, "yes" if ok else "NO") for n, ok in checks]
         lines.append("  RESULT: %s" % ("PASS (paper-track only)" if all(ok for _, ok in checks) else "FAIL"))
     open(os.path.join(od, "report.txt"), "w").write("\n".join(lines) + "\n")
