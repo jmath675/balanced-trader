@@ -12,7 +12,7 @@ The live book: trader/live/state.json {"cash": dollars, "sh": {ticker: shares}}.
 price, a skipped order, a deposit), edit that file on GitHub so the next list starts from what you really hold.
 Sells are given in shares (exact); buys in dollars (Robinhood dollar orders, fractional shares). Not financial advice.
 """
-import argparse, csv, datetime as dt, json, os, sys
+import argparse, bisect, csv, datetime as dt, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import momentum as mo, paper
 
@@ -34,17 +34,44 @@ def load_live(sp, cfg):
     return json.load(open(sp)) if os.path.exists(sp) else {"cash": float(cfg["start_cash"]), "sh": {}, "last_signal": None}
 
 
-def price(data, cache, s, t):
+MAX_STALE_DAYS = 5                                          # a close older than this many calendar days before t is not used
+
+
+def price(data, cache, s, t, problems=None):
+    """Close on or before t. A missing or stale price is a REVIEW problem, never a silent stand-in (no later close, no guess)."""
     if s not in data:
         p = os.path.join(cache, s + ".json")
-        if not os.path.exists(p):
-            raise SystemExit("no price data for %s: the daily job downloads it (or run scan.fetch_bars)" % s)
-        data[s] = json.load(open(p))
-    return mo.px_close(data[s], t) or data[s]["c"][-1]
+        if os.path.exists(p):
+            data[s] = json.load(open(p))
+    b = data.get(s)
+    i = bisect.bisect_right(b["d"], t) - 1 if b else -1
+    why = None
+    if i < 0:
+        why = "no price on or before %s" % t
+    elif (dt.date.fromisoformat(t) - dt.date.fromisoformat(b["d"][i])).days > MAX_STALE_DAYS:
+        why = "last close %s is more than %d days before %s" % (b["d"][i], MAX_STALE_DAYS, t)
+    if why:
+        if problems is None:
+            raise SystemExit("REVIEW %s: %s" % (s, why))
+        problems.append("%s: %s" % (s, why))
+        return None
+    return b["c"][i]
 
 
-def value(live, data, cache, t):
-    return live["cash"] + sum(q * price(data, cache, s, t) for s, q in live["sh"].items())
+def value(live, data, cache, t, problems=None):
+    px = {s: price(data, cache, s, t, problems) for s in live["sh"]}
+    if any(v is None for v in px.values()):
+        return None
+    return live["cash"] + sum(q * px[s] for s, q in live["sh"].items())
+
+
+def review(d, cfg, sig, problems):
+    """Write a REVIEW notice instead of orders: the book is left untouched so the next run can retry."""
+    body = ("Orders for the %s signal (%s) were NOT written: %d price problem(s). Nothing changed in state.json.\n\n" % (sig, cfg["strategy"], len(problems))
+            + "\n".join("- " + p for p in problems)
+            + "\n\nFix the price data (the daily job re-downloads it) and rerun `orders.py plan`. Do not trade on this signal until then.\n")
+    open(os.path.join(d, "ISSUE.md"), "w").write("REVIEW: %s orders for the %s signal need a look\n" % (cfg["strategy"], sig) + body)
+    print("REVIEW\n" + body)
 
 
 def cmd_plan(a):
@@ -62,6 +89,11 @@ def cmd_plan(a):
     nxt = [x for x in cal if x > t]
     fill = nxt[0] if nxt else "the next market open"
     want = {(cfg["fund"] if s == SPX else s): w for s, w in tg.items()}
+    problems = []
+    for s in sorted(set(live["sh"]) | set(want)):
+        price(data, cache, s, t, problems)
+    if problems:
+        review(d, cfg, sig, problems); return "REVIEW"
     total = value(live, data, cache, t)
     invest = total * 0.995                                  # leave ~0.5% as cash for price moves between close and open
     sells, buys = [], []
@@ -101,7 +133,10 @@ def cmd_plan(a):
 def cmd_mark(a):
     d, cp, sp, lp = paths(a.out_dir); cfg = load_cfg(cp); live = load_live(sp, cfg)
     data, cal, idx = paper.load(a.out_dir); t = cal[-1]
-    v = value(live, data, os.path.join(a.out_dir, "cache"), t)
+    problems = []
+    v = value(live, data, os.path.join(a.out_dir, "cache"), t, problems)
+    if v is None:
+        print("REVIEW: live book not marked for %s (%s)" % (t, "; ".join(problems))); return "REVIEW"
     rows = list(csv.reader(open(lp))) if os.path.exists(lp) else [["date", "live_value", "cash"]]
     rows = [r for r in rows if r[0] != t] + [[t, round(v, 2), round(live["cash"], 2)]]
     with open(lp, "w", newline="") as f: csv.writer(f).writerows(rows)

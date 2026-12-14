@@ -476,3 +476,34 @@ history); EPS is matched to the 8-K by period end, assuming the press release ca
 board appointments; 8.01 mixes buybacks with lawsuits).
 Forward log: `earnings_watch.py` lists, for res_spx_h, res_etf_w and the live account, the last report, an estimated next report
 (median of recent gaps, NOT a calendar), the last SUE, and 30 days of company-move filings -> trader/events/watch.md.
+## Addendum 27 (2026-12-14): TradingAgents paper claims, LLM-free check (written before any run)
+Claim under test (arXiv 2412.20138, Table 1): over 2024-01-01 -> 2024-03-29 the multi-agent LLM trader made cumulative return (CR)
+26.62% / 24.36% / 23.21% with Sharpe (SR) 8.21 / 6.39 / 5.60 on AAPL / GOOGL / AMZN, vs buy-and-hold CR -5.23% / 7.78% / 17.1% and
+reported annualized returns (ARR) 30.5% / 27.58% / 24.90%. One run per ticker, no costs stated. Running their LLM pipeline is NOT part of
+this test (API cost, and models trained after the window may know the outcome). Script: `scripts/ta_check.py`, cached Yahoo daily bars.
+Window = sessions 2024-01-02 .. 2024-03-28 (61 sessions; 2024-03-29 was a market holiday).
+- T1 reproduction: our buy-and-hold CR, close(01-02)->close(03-28) and open(01-02)->close(03-28). REPRODUCES if, for every ticker,
+  either convention is within 1.0 point of the paper's figure. Otherwise the paper's own baselines cannot be rebuilt from standard data.
+- T2 consistency: the reported ARR is CONSISTENT if within 2.0 points of (1+CR)^(252/61)-1 or of CR*252/61, for every ticker.
+- T3 luck: 10,000 random daily position series per ticker (each session long/flat/short with equal odds, decided at the close, held to the
+  next close, no costs, seed 22). Also the perfect-foresight long/short bound. NOT LUCK if the paper's CR is above the 99.9th percentile of
+  random CRs on every ticker. NOT LUCK does not mean skill: it leaves skill vs look-ahead/leakage, which only a forward test can separate.
+- T4 base rate (descriptive, no pass/fail): share of (stock, 61-session window) cells with buy-and-hold CR >= 23.21% or daily-Sharpe >= 5.60,
+  windows starting every 5 sessions from 2022-11-30 to the last full window before 2026-11-20, stocks = top 500 by 50-day dollar volume at
+  each window start (momentum.py filters). Shows how often a hand-picked 3-month, 3-stock window looks this good with no skill at all.
+- Overall: whatever T1-T4 show, the TradingAgents result stays UNVERIFIED for us. The only acceptable evidence would be a preregistered
+  forward paper test on dates after the chosen model's training cutoff, scored with `signal_score.py` against the S&P.
+
+## Results of Addendum 27 (run 2026-12-14 in the `checks` workflow on the saved price cache; trader/ta_check/report.txt)
+- T1 DOES NOT REPRODUCE. Buy-and-hold close->close (open->close): AAPL -7.63% (-8.37%) vs paper -5.23%; GOOGL +9.23% (+8.94%) vs +7.78%;
+  AMZN +20.31% (+19.03%) vs +17.1%. All three are off by 1.2-3.2 points under both conventions.
+- T2 INCONSISTENT. A 26.62% / 24.36% / 23.21% gain in 61 sessions compounds to 165% / 146% / 137% a year (simple: 110% / 101% / 96%).
+  The paper reports 30.5% / 27.58% / 24.90%.
+- T3 NOT SHOWN (within luck by the rule). The paper's CR beats 99.89% / 98.07% / 98.08% of 10,000 random long/flat/short strategies, so it is
+  below the 99.9th percentile on every ticker. Its Sharpe is more extreme: it beats 100% / 99.97% / 99.75% of random Sharpes (AAPL 8.21 vs a
+  random max of 8.02). It captures 34% / 22% / 22% of the perfect-foresight long/short return.
+- T4: of 93,000 (top-500 stock, 61-session window) cells from 2022-11-30 to 2026-11-20, 11.1% had buy-and-hold CR >= 23.21% and 0.5% had
+  Sharpe >= 5.60 (today's stock list, so somewhat high).
+- Verdict: UNVERIFIED, as fixed in advance. The returns are reachable by luck on a single run. The baselines don't match standard data, and the
+  annualized figures don't follow from the cumulative ones. Nothing from TradingAgents' trading logic is adopted. Only the engineering ideas
+  are (REVIEW state, signal_score.py, LOOKAHEAD.md).
