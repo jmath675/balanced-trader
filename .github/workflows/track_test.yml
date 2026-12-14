@@ -22,5 +22,5 @@ jobs:
       - run: |
           pip install -q yfinance
           python skills/balanced-backtest/scripts/ratings.py track --scope held
-          cat trader/ratings/digest.md
+          head -5 trader/ratings/digest.md; cut -d, -f2 trader/ratings/log.csv | sort | uniq -c | tail -15
           wc -l trader/ratings/log.csv

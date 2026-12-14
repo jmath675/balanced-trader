@@ -214,11 +214,14 @@ def cmd_track(a):
                              "to_grade": r["to_grade"], "pt_prior": r.get("pt_prior", ""), "pt": r.get("pt", ""),
                              "held_by": "+".join(sorted(held.get(s, ())))})
     new = update_log(os.path.join(od, "log.csv"), rows, today)
+    newest = max((r["date"] for s in syms for r in read_hist(hd, s)), default="none")
+    stale = newest == "none" or newest < time.strftime("%Y-%m-%d", time.localtime(time.time() - 10 * 86400))
     # digest: what analysts did on the stocks we hold, last 30 days
     cut30 = time.strftime("%Y-%m-%d", time.localtime(time.time() - 30 * 86400))
     L = ["# Analyst actions on held stocks (research only)", "",
          "Updated %s. %d new rating rows logged today (%d stocks checked). Addendum AR found no drift after rating changes:" % (today, len(new), len(syms)),
-         "the move happens the same day. This is for awareness, not a trading signal.", "",
+         "the move happens the same day. This is for awareness, not a trading signal.",
+         "Newest rating in Yahoo's data: %s%s" % (newest, " -- STALE: Yahoo's feed has not updated for 10+ days, so recent actions are missing." if stale else "."), "",
          "| Stock | Held by | Last 30 days: up / down | Latest actions (date firm: action grade, target) |", "|---|---|---|---|"]
     for s in sorted(held):
         recent = sorted((r for r in read_hist(hd, s) if r["date"] >= cut30), key=lambda r: r["date"], reverse=True)
