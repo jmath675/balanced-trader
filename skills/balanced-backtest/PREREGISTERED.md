@@ -337,3 +337,11 @@ leveraged or inverse funds" rule before any real use, and is the user's call.
   and cash over the full window. Taxes: every sleeve gain is short-term; the report also shows sleeve gains after 33%.
 - Searching 8 configs per side will produce a winner by luck; only the primary config is the test. Passing does NOT enable it:
   it would be paper-tracked forward first, and the 5-year window has few bear phases, so the 10-year run (2018, 2020, 2022) decides.
+
+## Results of Addendum 22 (5 years, 2022-11-30 -> 2026-11-20, run 2026-12-14 after the addendum was committed)
+`trader/bullbear/report.txt`. Core res_spx +173.2% (Sharpe 1.10, maxDD -25.7%); primary both_b10_L10 +149.7% (Sharpe 1.12, maxDD -24.6%).
+FAIL: lower return than the core over the full window and before the split; higher only after it (-23.8% vs -24.5%). Every one of the 12
+configs ended below the core. bull sleeve +136.7% but trailed bull_always (+168.7%); bear sleeve -25.4% (cash +17.1%), though +10.0% after
+the split. Monthly stops held: worst close past the stop -2.9 points (bull, 10%), -7.9 (bull_always, 5%). Sharpe rose ~0.02 and drawdown
+fell ~1 point, roughly what holding cash in the sleeves would do. Not adopted. The 10-year cache run (2018, 2020, 2022 bear phases) is
+pending on the user's machine; a different result there would still need a forward paper record.
