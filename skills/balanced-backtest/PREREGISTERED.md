@@ -358,3 +358,14 @@ which a cash account cannot do, so there is none). Script: `scripts/conc.py`, ru
 - PRIMARY: 90% core + 10% c5_stop on 10 years. PASS (all needed): combined beats core in BOTH halves and in full; combined Sharpe >= core;
   and c5_stop alone, taxed at 33% on each year's net gain (all short-term), still ends above the core alone taxed the same way.
   c5, c10_stop and the 5-year window are reported but are not the test. Passing does NOT enable it: forward paper record first.
+
+## Results of Addendum 22 on 10 years (research job, 2017-11-30 -> 2026-11-20, core r20_h)
+`trader/research/bullbear10/report.txt`. FAIL on every check but drawdown. Core +484.3% (Sharpe 0.85, maxDD -36.9%); primary both_b10_L10
++406.2% (0.85, -32.7%). bull +266.7% vs bull_always +878.2% (the trend filter missed the rebounds); bear -78.6% (bear_always -95.0%; cash
++43.0%). The 10% stop was overshot by up to 13 points on gaps. Inverse-fund sleeves lose steadily in a rising market; closed.
+
+## Results of Addendum 23 (research job)
+10 years, primary core90_c5_stop: +503.4% vs core +484.3%, Sharpe 0.867 vs 0.852, after-33%-tax sleeve +336.8% vs core +247.7%, but
+2017-11-30 -> 2022-11-30 +93.0% vs core +98.6%: FAIL (half 1). The stop hurt over 10 years: c5 alone +926.5%, c5_stop +675.8% (21 stops).
+5 years (not the test): core90_c5_stop +251.8% vs core +210.0%, every check passes. Caveat that matters more for 5 names than 20: today's
+stock list (survivorship) flatters concentrated momentum. Not adopted.
