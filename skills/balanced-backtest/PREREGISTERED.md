@@ -331,3 +331,17 @@ Window = sessions 2024-01-02 .. 2024-03-28 (61 sessions; 2024-03-29 was a market
   each window start (momentum.py filters). Shows how often a hand-picked 3-month, 3-stock window looks this good with no skill at all.
 - Overall: whatever T1-T4 show, the TradingAgents result stays UNVERIFIED for us. The only acceptable evidence would be a preregistered
   forward paper test on dates after the chosen model's training cutoff, scored with `signal_score.py` against the S&P.
+
+## Results of Addendum 22 (run 2026-12-14 in the `checks` workflow on the saved price cache; trader/ta_check/report.txt)
+- T1 DOES NOT REPRODUCE. Buy-and-hold close->close (open->close): AAPL -7.63% (-8.37%) vs paper -5.23%; GOOGL +9.23% (+8.94%) vs +7.78%;
+  AMZN +20.31% (+19.03%) vs +17.1%. All three are off by 1.2-3.2 points under both conventions.
+- T2 INCONSISTENT. A 26.62% / 24.36% / 23.21% gain in 61 sessions compounds to 165% / 146% / 137% a year (simple: 110% / 101% / 96%).
+  The paper reports 30.5% / 27.58% / 24.90%.
+- T3 NOT SHOWN (within luck by the rule). The paper's CR beats 99.89% / 98.07% / 98.08% of 10,000 random long/flat/short strategies, so it is
+  below the 99.9th percentile on every ticker. Its Sharpe is more extreme: it beats 100% / 99.97% / 99.75% of random Sharpes (AAPL 8.21 vs a
+  random max of 8.02). It captures 34% / 22% / 22% of the perfect-foresight long/short return.
+- T4: of 93,000 (top-500 stock, 61-session window) cells from 2022-11-30 to 2026-11-20, 11.1% had buy-and-hold CR >= 23.21% and 0.5% had
+  Sharpe >= 5.60 (today's stock list, so somewhat high).
+- Verdict: UNVERIFIED, as fixed in advance. The returns are reachable by luck on a single run. The baselines don't match standard data, and the
+  annualized figures don't follow from the cumulative ones. Nothing from TradingAgents' trading logic is adopted. Only the engineering ideas
+  are (REVIEW state, signal_score.py, LOOKAHEAD.md).

@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 
 INDEX = "^GSPC"
 NAME = re.compile(r"^picks_(?:(?:mid|week)_)?(\d{4}-\d{2}-\d{2})\.csv$")
+RANK = re.compile(r" rank \d+$")                                # l500_combo writes its ranked buffer as "l500_combo rank N"
 
 
 def read_signals(paper_dir):
@@ -27,7 +28,8 @@ def read_signals(paper_dir):
         for r in csv.DictReader(open(p)):
             if r["symbol"].startswith("^"):
                 continue
-            out.setdefault((m.group(1), r["strategy"]), set()).add(r["symbol"])
+            strat = RANK.sub("_ranked", r["strategy"])
+            out.setdefault((m.group(1), strat), set()).add(r["symbol"])
     return sorted((d, s, syms) for (d, s), syms in out.items())
 
 

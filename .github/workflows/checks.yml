@@ -3,7 +3,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [claude/project-thread-bwnyar]
-    paths: [.github/workflows/checks.yml, skills/balanced-backtest/scripts/ta_check.py]
+    paths: [.github/workflows/checks.yml, skills/balanced-backtest/scripts/ta_check.py, skills/balanced-backtest/scripts/signal_score.py]
 permissions:
   contents: write
 concurrency: checks
