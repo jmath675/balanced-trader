@@ -1,0 +1,38 @@
+TradingAgents paper claims, LLM-free check (PREREGISTERED.md Addendum 22)
+
+T1 buy-and-hold rebuild, T2 ARR consistency, T3 luck  (window 2024-01-02 .. 2024-03-28, 61 sessions)
+
+AAPL (61 sessions in our data)
+  T1 buy-and-hold: paper -5.23% | ours close->close -7.63%, open->close -8.37% -> DOES NOT REPRODUCE
+     our buy-and-hold Sharpe -1.57
+  T2 ARR: paper 30.50% | from its CR 26.62%: compounded 165.1%, simple x252/61 110.0% -> INCONSISTENT
+  T3 random long/flat/short (n=10000): median CR -0.44%, 99th +19.75%, 99.9th +27.48%, max +30.62%
+     paper CR +26.62% beats 99.89% of random strategies; paper SR 8.21 beats 100.00% (random max SR 8.02)
+     perfect foresight long/short: CR +78.3%, SR 19.3; paper captures 34.0% of that CR
+     -> WITHIN LUCK
+
+GOOGL (61 sessions in our data)
+  T1 buy-and-hold: paper +7.78% | ours close->close +9.23%, open->close +8.94% -> DOES NOT REPRODUCE
+     our buy-and-hold Sharpe 1.46
+  T2 ARR: paper 27.58% | from its CR 24.36%: compounded 146.1%, simple x252/61 100.6% -> INCONSISTENT
+  T3 random long/flat/short (n=10000): median CR -0.56%, 99th +27.65%, 99.9th +35.81%, max +42.27%
+     paper CR +24.36% beats 98.07% of random strategies; paper SR 6.39 beats 99.97% (random max SR 7.05)
+     perfect foresight long/short: CR +112.5%, SR 16.3; paper captures 21.7% of that CR
+     -> WITHIN LUCK
+
+AMZN (61 sessions in our data)
+  T1 buy-and-hold: paper +17.10% | ours close->close +20.31%, open->close +19.03% -> DOES NOT REPRODUCE
+     our buy-and-hold Sharpe 3.04
+  T2 ARR: paper 24.90% | from its CR 23.21%: compounded 136.8%, simple x252/61 95.9% -> INCONSISTENT
+  T3 random long/flat/short (n=10000): median CR -0.67%, 99th +26.84%, 99.9th +36.49%, max +44.61%
+     paper CR +23.21% beats 98.08% of random strategies; paper SR 5.60 beats 99.75% (random max SR 7.33)
+     perfect foresight long/short: CR +107.7%, SR 16.6; paper captures 21.6% of that CR
+     -> WITHIN LUCK
+
+T1 DOES NOT REPRODUCE | T2 INCONSISTENT | T3 NOT SHOWN
+
+T4 base rate (buy-and-hold, top 500 by dollar volume, 188 windows of 61 sessions, 2022-11-30 .. 2026-11-20)
+  cells 93000 | CR >= 23.21%: 11.1% | Sharpe >= 5.60: 0.5% | both: 0.5%
+  (today's stock list: survivorship bias makes these shares somewhat high)
+
+Overall: UNVERIFIED by rule. Only a preregistered forward paper test after the model's training cutoff could verify it.
