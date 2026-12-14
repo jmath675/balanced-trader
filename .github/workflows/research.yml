@@ -1,0 +1,46 @@
+name: research - company moves and earnings (Addendum 22)
+# Manual only. RESEARCH ONLY: writes trader/events/ and never touches trader/paper, trader/live or orders.
+# Needs a repository secret SEC_USER_AGENT = "Your Name your@email" (SEC requires every automated client to identify itself).
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: daily
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: restore the price cache saved by the daily job
+        uses: actions/cache/restore@v4
+        with:
+          path: trader/cache
+          key: prices-none
+          restore-keys: prices-
+      - name: SEC data (8-K items, EPS, share counts)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python skills/balanced-scanner/scripts/corp_events.py --workers 4
+      - name: event study and watch list
+        run: |
+          python skills/balanced-backtest/scripts/event_study.py
+          python skills/balanced-backtest/scripts/earnings_watch.py
+      - name: keep the SEC data for a week of reruns
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-data
+          path: |
+            trader/events8k.json
+            trader/xbrl_eps.json
+            trader/xbrl_shares.json
+          retention-days: 7
+      - name: save results
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add trader/events/report.txt trader/events/summary.csv trader/events/watch.md
+          git diff --cached --quiet || (git commit -m "research run $(date -u +%Y-%m-%d)" && git pull --rebase && git push)

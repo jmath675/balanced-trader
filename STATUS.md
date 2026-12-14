@@ -38,3 +38,10 @@ Attach this file (or skills.zip) to a new chat and say "continue from STATUS.md"
 
 ## Known caveats
 Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing dates are a proxy for earnings dates.
+
+## Research only: company moves + earnings (Addendum 22, added 2026-12-14)
+- `py skills\balanced-scanner\scripts\corp_events.py` (SEC: every 8-K item, quarterly EPS, share counts; needs the SEC user agent like earnings.py)
+- `py skills\balanced-backtest\scripts\event_study.py` -> trader\events\report.txt (13 event families vs the market, rule in Addendum 22)
+- `py skills\balanced-backtest\scripts\earnings_watch.py` -> trader\events\watch.md (held stocks: last/next-estimated report, last EPS surprise, recent 8-Ks)
+- Or run the manual GitHub job "research - company moves and earnings" (needs repo secret SEC_USER_AGENT).
+- Nothing here changes paper, live or orders. A candidate only earns a new pre-registered overlay test.

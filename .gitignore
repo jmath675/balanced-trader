@@ -12,3 +12,7 @@ trader/scan_*.csv
 trader/scan_*.json
 trader10/
 trader/live/ISSUE.md
+trader/events8k.json
+trader/xbrl_eps.json
+trader/xbrl_shares.json
+trader/events/events.csv
