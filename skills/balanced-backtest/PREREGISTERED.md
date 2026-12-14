@@ -393,3 +393,11 @@ control `c20_w` (weekly top 20, always fully in stocks: the core's own picks wit
 next to fw_u500_etf, 10 years and 5 years. A candidate SURVIVES only if, at both weights, it beats fw_u500_etf in both halves of both
 windows with Sharpe >= fw_u500_etf, AND its combined book beats the c20_w combined book at the same weight over both full windows
 (otherwise the gain is just "drop the dial", which Addendum 20 already measured). A survivor goes to paper tracking only.
+
+## Results of Addendum 25 (`trader/research/add25_10`, `add25_5`)
+Live core fw_u500_etf: 10y +602.9% (halves 120.2 / 219.2, Sharpe 0.945, maxDD -35.9%); 5y +219.7% (93.7 / 65.1, 1.265, -22.7%).
+c10_w at 10%: 10y +645.2% (121.6 / 236.3, Sharpe 0.944, -36.6%); 5y +237.7% (95.5 / 72.8, 1.271). At 20%: 10y +687.5% (Sharpe 0.941,
+-38.9%); 5y +255.7% (1.274, -26.0%). Beats the c20_w control in both windows. FAILS the rule only on 10-year Sharpe (0.944 / 0.941 vs 0.945).
+c7_w fails half 1 of 10 years. NO SURVIVOR. Rolling windows (exploratory): core80_c10_w beat the core in 59 of 72 three-year windows,
+median +1.2% (about +0.4%/yr), worst -4.5%. Reading: the sleeve adds return roughly in proportion to the extra risk, not a better trade-off.
+A profit-first owner could still choose a 10-20% c10_w sleeve knowingly; it would need a forward paper record first. Not adopted.
