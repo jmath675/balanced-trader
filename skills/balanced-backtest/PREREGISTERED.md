@@ -441,3 +441,38 @@ c10_w at 10%: 10y +645.2% (121.6 / 236.3, Sharpe 0.944, -36.6%); 5y +237.7% (95.
 c7_w fails half 1 of 10 years. NO SURVIVOR. Rolling windows (exploratory): core80_c10_w beat the core in 59 of 72 three-year windows,
 median +1.2% (about +0.4%/yr), worst -4.5%. Reading: the sleeve adds return roughly in proportion to the extra risk, not a better trade-off.
 A profit-first owner could still choose a 10-20% c10_w sleeve knowingly; it would need a forward paper record first. Not adopted.
+## Addendum 26 (2026-12-14): company moves + earnings surprise, RESEARCH ONLY (written before any run on real data)
+Scripts: `balanced-scanner/scripts/corp_events.py` (SEC data), `balanced-backtest/scripts/event_study.py` (the test),
+`balanced-backtest/scripts/earnings_watch.py` (forward log for held stocks). None of them feeds paper.py, auto.py, orders.py or the
+live account. The only earlier earnings test (Addendum 4, price-reaction drift) did NOT pass: UP +0.20% [-0.47, +0.90]; DOWN -0.56%
+[-1.07, -0.06] before the split, informational. This round asks different questions: the size of the EPS surprise, and non-earnings news.
+
+Data (SEC EDGAR, free): every 8-K item for the universe (reaction session = acceptance time, after 4:00 PM ET = next business day; 8-K/A
+skipped; same-day filings merged); quarterly diluted EPS and cover-page shares outstanding from the XBRL frames API (calendar quarters
+from 2018). Price window: the 5-year cache, split at 2026-06-04 as before.
+
+Every event: buy the open after the reaction session, sell at the close H sessions after it, 0.05% per side. Abnormal = stock minus the
+equal-weight eligible market over the same window. Eligible = the momentum.py filters ($5, 500k shares, $15M a day, 253+ bars).
+Families (parameters fixed now):
+- Company moves, H = 20 (60 reported): `m_agreement` 1.01, `m_acq_done` 2.01, `m_writedown` 2.05/2.06, `m_equity_sale` 3.02,
+  `m_restatement` 4.02, `m_exec_change` 5.02, `m_regfd` 7.01 (investor days, guidance updates), `m_other` 8.01 (buybacks, dividends,
+  litigation). Only "pure" filings: no 2.02 in the filing and no 2.02 within 2 sessions. One event per stock per family per 20 sessions.
+  Control: `placebo_vote` 5.07 (annual-meeting vote results).
+- Earnings surprise, H = 60 (20 reported): SUE = (EPS - EPS same quarter a year earlier) / stdev of up to 8 earlier such differences
+  (4+ needed), for the newest quarter ending 1-100 days before an 8-K 2.02. `sue_pos` SUE >= +2, `sue_neg` SUE <= -2,
+  `sue_confirm` SUE >= +2 AND reaction-day return minus the market >= +2%. One event per stock per 60 sessions.
+- Buybacks vs dilution, H = 21: at each month-end, among the top 500 by 50-day dollar volume, 12-month change in shares outstanding
+  (latest count at least 15 days old and at most 120 days old, vs the count 330-400 days before it; changes outside -30%..+40% dropped
+  as splits/mergers). `shr_shrink` <= -2%, `shr_dilute` >= +5%.
+
+Rule (fixed now): a family is a research CANDIDATE if BEFORE the split it has 100+ events and a 95% month-bootstrap interval that excludes
+zero, AFTER the split it has 30+ events with a mean of the same sign, and its before-split mean is larger in size than the placebo's.
+Positive = "buy-side" lead, negative = "avoid-side" lead (no short selling). 13 families are tested, so about 0.65 false candidates are
+expected by luck. A candidate earns a NEW pre-registration of a concrete overlay on res_spx_h / res_etf_w (e.g. skip or trim an
+avoid-side name), tested against those books; it never changes them directly.
+Caveats: today's stock list; frames hold the latest filed value (restatements can leak in; split-restated EPS can distort the SUE
+history); EPS is matched to the 8-K by period end, assuming the press release carried the same number; Q4 is often missing because
+10-Ks report full years; multi-class companies have no single share count; 8-K items are coarse (5.02 mixes CEO exits with routine
+board appointments; 8.01 mixes buybacks with lawsuits).
+Forward log: `earnings_watch.py` lists, for res_spx_h, res_etf_w and the live account, the last report, an estimated next report
+(median of recent gaps, NOT a calendar), the last SUE, and 30 days of company-move filings -> trader/events/watch.md.

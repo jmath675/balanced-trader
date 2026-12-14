@@ -59,7 +59,8 @@ The page reads only `trader\` results, never brokerage exports.
 - `tests/`    notes from replay tests
 
 ## Not included yet
-Broker execution (must always require an explicit yes), news/earnings check, alerts, weekly review.
+Broker execution (must always require an explicit yes), alerts, weekly review. Earnings and company-news (8-K) tracking exists as
+research only (Addendum 26: `corp_events.py`, `event_study.py`, `earnings_watch.py`); it does not change any trade.
 
 ## One-day replay test (two steps, on your machine)
 1. `python3 scripts/scan.py scan --asof <last close before the test day>`  -> trader/scan_<date>.csv
