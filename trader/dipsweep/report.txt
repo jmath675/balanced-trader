@@ -1,4 +1,4 @@
-BUY-THE-DIP SWEEP (Addendum 25) | point-in-time S&P 500 members, entries 2007-01-03 -> 2026-11-20 | 480 configs
+BUY-THE-DIP SWEEP (Addendum 32) | point-in-time S&P 500 members, entries 2007-01-03 -> 2026-11-20 | 480 configs
 Score = average over entry months of the mean trade return minus the S&P over the same days (0.05%/side included).
 
 Selected on TRAIN: any -25%/3d hold 40 time   TRAIN +8.88% (168 trades)   HOLDOUT +5.31%, 95% interval [-2.31%, +8.23%] (240 trades)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Buy-the-dip parameter sweep over ~20 years of point-in-time S&P 500 members (pre-registered: PREREGISTERED.md Addendum 25).
+"""Buy-the-dip parameter sweep over ~20 years of point-in-time S&P 500 members (pre-registered: PREREGISTERED.md Addendum 32).
 Python 3.8+, stdlib only.
 
   py dipsweep.py [--out-dir trader20]       # needs regime.py build first (prices + members.json); writes <out-dir>/dipsweep/
@@ -160,7 +160,7 @@ def report(out_dir, res, ci_fn):
     pct = lambda v: "   n/a" if v is None else "%+.2f%%" % (100 * v)
     c = ci_fn(chosen, *HOLD)
     passed = bool(c and c["lo"] > 0)
-    L = ["BUY-THE-DIP SWEEP (Addendum 25) | point-in-time S&P 500 members, entries %s -> %s | %d configs" % (TRAIN[0], HOLD[1], len(res)),
+    L = ["BUY-THE-DIP SWEEP (Addendum 32) | point-in-time S&P 500 members, entries %s -> %s | %d configs" % (TRAIN[0], HOLD[1], len(res)),
          "Score = average over entry months of the mean trade return minus the S&P over the same days (0.05%/side included).", "",
          "Selected on TRAIN: %s   TRAIN %s (%d trades)   HOLDOUT %s, 95%% interval [%s, %s] (%d trades)" % (
              name(chosen), pct(tr[chosen]["score"]), tr[chosen]["n"], pct(ho[chosen]["score"]),

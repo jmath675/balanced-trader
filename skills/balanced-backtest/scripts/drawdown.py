@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Drawdown switch for res_spx: after a 20% fall from its peak, move part of the portfolio into T-bills (SGOV stand-in) until a
-re-entry rule fires. Pre-registered: PREREGISTERED.md Addendum 23. Python 3.8+, stdlib only.
+re-entry rule fires. Pre-registered: PREREGISTERED.md Addendum 30. Python 3.8+, stdlib only.
 
   py drawdown.py [--file trader/regime/equity.csv] [--st 0.33]
 
@@ -141,7 +141,7 @@ IND = ["spx50", "spx200", "breadth50", "vix25", "own50"]
 
 
 def indicators(cal, res, spx, vix, br):
-    """Addendum 24 market-direction re-entry signals (closes through t)."""
+    """Addendum 31 market-direction re-entry signals (closes through t)."""
     return {"spx50": rg.above_avg(spx, 50), "spx200": rg.above_avg(spx, 200), "own50": rg.above_avg(res, 50),
             "vix25": [None if v is None else v < 25 for v in vix], "breadth50": [None if b is None else b >= 0.5 for b in br]}
 
@@ -182,7 +182,7 @@ def indicator_text(cal, res, tb, spx, sigfile, st, lt):
             n, 100 * at(n, *rg.TRAIN), 100 * at(n, *rg.HOLD), 100 * S(n, *rg.HOLD)["mdd"], S(n, *rg.HOLD)["sharpe"],
             100 * S(n, *w["2008 crash"][1:])["ret"], 100 * S(n, *w["2008 recovery"][1:])["ret"],
             100 * S(n, *w["2020 crash"][1:])["ret"], 100 * S(n, *w["2020 recovery"][1:])["ret"], "   <- selected" if n == chosen else ""))
-    L += ["", "(AT = after tax; cr/rec = Addendum 22 crash and recovery windows, pre-tax)", "", "Switch dates (decided at that close, traded the next day):"]
+    L += ["", "(AT = after tax; cr/rec = Addendum 29 crash and recovery windows, pre-tax)", "", "Switch dates (decided at that close, traded the next day):"]
     for n in [c for c in series if c.startswith("dd20_100%") or c.startswith("dd20_50%_half") or c == chosen]:
         L.append("  %-22s %s" % (n, "  ".join("%s %s" % x for x in dates[n])))
     return "\n".join(L)
@@ -201,7 +201,7 @@ def main(argv=None):
     series, cands, chosen, trig, at = run(cal, col("res_spx"), col("T-bills"), col("S&P 500"), a.st, a.lt)
     S = lambda n, lo, hi: rg.seg_stats(series[n], cal, lo, hi)
     base = ["S&P 500", "res_spx", "T-bills"]
-    L = ["RES_SPX DRAWDOWN SWITCH INTO T-BILLS (Addendum 23) | %s -> %s | trigger: res_spx 20%% below its peak" % (cal[0], cal[-1]),
+    L = ["RES_SPX DRAWDOWN SWITCH INTO T-BILLS (Addendum 30) | %s -> %s | trigger: res_spx 20%% below its peak" % (cal[0], cal[-1]),
          "After tax: %.0f%% on each year's net gain (losses carried forward); S&P buy and hold, %.0f%% long-term once at the end." % (100 * a.st, 100 * a.lt), ""]
     rows_out = []
     for title, lo, hi, names, tax in [("TRAIN", rg.TRAIN[0], rg.TRAIN[1], base + cands, True),

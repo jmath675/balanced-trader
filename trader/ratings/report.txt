@@ -1,0 +1,67 @@
+ANALYST RATINGS, Addendum AR (shadow) | top-500 stocks, 2023-01-03 -> 2026-11-13 | 52117 events, 168 firms | before = entry < 2026-06-04
+Excess = stock minus S&P from the open after the rating, after 0.05%/side. [95%] = bootstrap by entry month. hit = share > 0.
+
+1) EVENT STUDY, all top-500 stocks
+kind       | day0 jump (not capturable)         | 5 sessions                         | 21 sessions                        | 63 sessions                       
+up         |  4013  +1.89% [+1.71, +2.12]  74% |  4013  -0.17% [-0.41, +0.07]  48% |  4003  -0.21% [-0.80, +0.37]  47% |  3834  -1.30% [-2.36, -0.28]  42%
+down       |  3506  -2.15% [-2.39, -1.94]  24% |  3506  -0.05% [-0.29, +0.19]  47% |  3491  +0.07% [-0.56, +0.82]  46% |  3360  -0.93% [-2.03, +0.21]  42%
+init_bull  |  2298  +0.72% [+0.59, +0.86]  63% |  2298  -0.31% [-0.64, +0.03]  47% |  2291  -0.19% [-1.24, +0.95]  47% |  2136  -0.64% [-2.63, +1.58]  43%
+init_bear  |   180  -1.11% [-1.60, -0.62]  26% |   180  -0.28% [-1.13, +0.72]  46% |   180  +0.43% [-1.64, +2.48]  51% |   164  +1.97% [-1.91, +6.27]  48%
+pt_raise   | 26150  +0.38% [+0.31, +0.46]  54% | 26150  -0.20% [-0.37, -0.03]  47% | 26029  -0.45% [-0.96, +0.11]  45% | 24731  -1.21% [-2.23, -0.20]  41%
+pt_cut     | 15970  -0.50% [-0.63, -0.39]  45% | 15970  -0.02% [-0.28, +0.23]  49% | 15881  -0.05% [-1.22, +1.07]  47% | 14616  -0.56% [-1.95, +1.11]  44%
+
+2) DECAY: 21-session excess by entry year (n, mean)
+kind       | 2023            | 2024            | 2025            | 2026           
+up         | 1058  -1.05%    | 1016  -0.40%    | 1035  -0.09%    |  894  +0.85%   
+down       | 1039  +0.18%    |  983  -0.88%    |  828  +0.49%    |  641  +0.79%   
+init_bull  |  523  +1.67%    |  570  +0.10%    |  601  +0.55%    |  597  -2.83%   
+init_bear  |   62  +1.82%    |   44  +0.05%    |   39  -3.17%    |   35  +2.46%   
+pt_raise   | 5092  -1.13%    | 7056  -0.22%    | 6979  -0.35%    | 6902  -0.27%   
+pt_cut     | 3825  -0.94%    | 2996  -0.79%    | 4689  +0.69%    | 4371  +0.44%   
+
+3) BEFORE / AFTER 2026-06-04, 21 sessions
+up         | before  3595  -0.32% [-0.91, +0.32]  47% | after   408  +0.77% [-1.04, +2.35]  53%
+down       | before  3189  -0.06% [-0.74, +0.69]  46% | after   302  +1.41% [-0.78, +3.24]  54%
+init_bull  | before  1934  +0.34% [-0.80, +1.46]  48% | after   357  -3.07% [-4.70, -1.21]  43%
+init_bear  | before   153  -0.10% [-1.77, +1.51]  50% | after    27  +3.43% [-8.43, +14.25]  56%
+pt_raise   | before 22411  -0.27% [-0.79, +0.29]  45% | after  3618  -1.55% [-2.73, -0.21]  45%
+pt_cut     | before 13578  -0.55% [-1.63, +0.69]  45% | after  2303  +2.91% [+0.08, +4.59]  60%
+
+4) EVENTS ON res_spx HOLDINGS (stock was in the top 20 at the prior month-end), vs non-held top-500 stocks, 21 sessions
+up         | held   136  -0.67% [-2.61, +1.30]  47% | not held  3867  -0.20% [-0.77, +0.40]  47%
+down       | held   106  +0.28% [-3.05, +3.73]  44% | not held  3385  +0.06% [-0.64, +0.86]  47%
+init_bull  | held   110  +4.54% [+0.29, +9.46]  55% | not held  2181  -0.43% [-1.52, +0.70]  47%
+init_bear  | held   too few                          | not held   178  +0.45% [-1.63, +2.49]  51%
+pt_raise   | held  1497  +1.31% [-0.72, +3.48]  48% | not held 24532  -0.55% [-1.06, -0.00]  45%
+pt_cut     | held   281  +1.46% [-0.47, +3.28]  48% | not held 15600  -0.08% [-1.27, +1.05]  47%
+
+5) OVERLAY TEST: res_spx top 20 at each month-end, split by rating flow over the prior 21 sessions
+net_down   |    61  +2.79% [-1.59, +7.55]  43%
+none       |   238  +0.33% [-2.28, +2.78]  46%
+net_up     |   641  +1.56% [-0.97, +3.96]  50%
+net_down minus the rest: +1.56% [-3.39, +7.83] per 21 sessions (negative = a 'drop net-downgraded leaders' filter would have helped)
+
+6) CURRENT res_spx TOP 20 (2026-11-30) and their rating actions in the last 63 sessions (up+ / down-)
+  MPC    +13 -1  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise
+  PSX    +15 -1  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,up,pt_raise,pt_raise
+  VLO    +14 -3  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,down,pt_raise,pt_raise
+  CVX    +8 -1  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,up,pt_cut
+  TRGP   +12 -1  pt_raise,pt_raise,pt_raise,pt_raise,pt_cut,pt_raise,pt_raise,pt_raise
+  XOM    +7 -2  pt_raise,down,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_cut
+  COP    +5 -3  pt_raise,pt_raise,pt_raise,pt_raise,pt_cut,pt_raise,down,down
+  SU     +0 -0  
+  APA    +10 -0  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise
+  TWST   +6 -1  init_bear,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise
+  EOG    +9 -0  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise
+  CNQ    +0 -0  
+  LNG    +5 -0  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise
+  SNDK   +2 -3  init_bull,pt_raise,pt_cut,pt_cut,down
+  ILMN   +10 -1  pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_cut,pt_raise
+  TGT    +3 -1  up,pt_cut,pt_raise,pt_raise
+  MU     +4 -1  pt_cut,pt_raise,pt_raise,pt_raise,pt_raise
+  OXY    +9 -1  pt_raise,up,pt_raise,pt_raise,pt_raise,pt_raise,pt_raise,pt_cut
+  PBR    +2 -0  pt_raise,pt_raise
+  SN     +6 -0  pt_raise,pt_raise,pt_raise,init_bull,pt_raise,pt_raise
+
+Top firms by number of actions: Morgan Stanley 9783, Barclays 9755, Wells Fargo 8795, JP Morgan 7123, Citigroup 6848, UBS 6461, RBC Capital 4746, Truist Securities 4475, Piper Sandler 4277, B of A Securities 4074, Goldman Sachs 3814, Mizuho 3703
+Limits: today's stock list, Yahoo's history is incomplete, no consensus history, no Fidelity/StarMine data. Not financial advice.

@@ -1,4 +1,4 @@
-RES_SPX DRAWDOWN SWITCH INTO T-BILLS (Addendum 23) | 2006-01-03 -> 2026-11-20 | trigger: res_spx 20% below its peak
+RES_SPX DRAWDOWN SWITCH INTO T-BILLS (Addendum 30) | 2006-01-03 -> 2026-11-20 | trigger: res_spx 20% below its peak
 After tax: 33% on each year's net gain (losses carried forward); S&P buy and hold, 24% long-term once at the end.
 
 PASS rule (selected dd20_100%_m6 beats res_spx in HOLDOUT on after-tax return AND Sharpe): NOT PASSED
@@ -164,7 +164,7 @@ PASS rule (selected dd20_100%_spx200 beats res_spx in HOLDOUT on after-tax retur
   dd20_100%_m6                88.1%      72.7%   -31.3%     0.51    -19.2%    104.5%    -18.5%      0.0%
   dd20_100%_half              41.4%     125.6%   -25.8%     0.68    -19.2%     34.8%    -18.5%     26.3%
 
-(AT = after tax; cr/rec = Addendum 22 crash and recovery windows, pre-tax)
+(AT = after tax; cr/rec = Addendum 29 crash and recovery windows, pre-tax)
 
 Switch dates (decided at that close, traded the next day):
   dd20_50%_half          out 2008-09-09  back 2010-03-23  out 2018-12-20  back 2019-02-15  out 2020-03-12  back 2020-04-09  out 2022-07-14  back 2022-07-29  out 2026-11-20

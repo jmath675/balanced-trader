@@ -5,7 +5,7 @@
   py dips.py scan                  # today: log new dips + their latest headlines -> trader/dips/log.csv (run after scan.py)
   py dips.py review                # forward score of everything logged so far (20-session return vs the S&P)
 
-Crash-dip paper log (Addendum 26, forward test of the dipsweep.py winner): `scan` also logs any top-500 stock whose close fell 25%+
+Crash-dip paper log (Addendum 33, forward test of the dipsweep.py winner): `scan` also logs any top-500 stock whose close fell 25%+
 over the last 3 sessions to trader/dips/crash_log.csv (one per stock per 40 sessions); `review` scores each after 40 sessions vs
 the S&P (time exit, and the sell-on-recovery-to-the-pre-dip-close variant).
 
@@ -16,7 +16,7 @@ Trade: buy at the next open, sell at the close 20 sessions later; 10 slots of 10
 20 sessions; 0.05% per side. Headlines (Yahoo Finance RSS) are logged going forward only: no free news history exists to backtest them.
 Not financial advice.
 """
-import argparse, bisect, csv, datetime as dt, json, os, statistics as S, sys, xml.etree.ElementTree as ET
+import argparse, bisect, csv, json, os, statistics as S, sys, xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -267,7 +267,7 @@ def cmd_review(a):
             ci = mo.mx.boot_mean(xs, 2000, 1, list(months.values()))
             print("  %-16s avg excess vs S&P %+.2f%%, 95%% interval [%+.2f%%, %+.2f%%], beat the S&P %d%%" % (
                 lab, 100 * S.mean(xs), 100 * ci["lo"], 100 * ci["hi"], 100 * sum(x > 0 for x in xs) / len(xs)))
-        print("  Addendum 26 verdict needs 30+ scored dips: %s" % ("ready" if len(sc) >= 30 else "not yet (%d)" % len(sc)))
+        print("  Addendum 33 verdict needs 30+ scored dips: %s" % ("ready" if len(sc) >= 30 else "not yet (%d)" % len(sc)))
 
 
 def main(argv=None):

@@ -1,0 +1,24 @@
+name: unit tests
+# Offline unit tests only (no price downloads), about 10 seconds. Runs on every push and pull request that touches code.
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["skills/**", "run_tests.py", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["skills/**", "run_tests.py", ".github/workflows/tests.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python run_tests.py

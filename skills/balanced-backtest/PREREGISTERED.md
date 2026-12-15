@@ -314,7 +314,263 @@ country, commodity, bond funds) raised pre-2023 Sharpe at every frequency (m .61
 res_etf_w (fw_u500_etf) added to paper.py and the daily job on 2026-12-03 as a forward-test candidate next to res_spx_h. Note: paper.py uses
 res_spx's volatility dial for it (the backtest used the ETF version's own unscaled curve); first weekly signal 2026-12-04.
 
-## Addendum 22 (2026-12-10): regime overlay for res_spx + 2008 / 2020 crash test (written BEFORE regime.py was built or run)
+## Addendum AR (2026-12-10): analyst rating changes, exploratory (shadow, written before the data was downloaded)
+`ratings.py` (fetch: Yahoo upgradeDowngradeHistory for every stock ever in the monthly top 500; study: event study + overlay test).
+Events: up, down, init_bull, init_bear, pt_raise, pt_cut, one per stock/type/day. Entry = open of the first session after the rating
+date; excess vs the S&P after 0.05%/side over 5/21/63 sessions; 95% bootstrap by entry month; before/after 2026-06-04 and by year.
+Overlay test: res_spx top 20 at each month-end, split by rating flow over the prior 21 sessions (net_down / none / net_up).
+Adoption bar, fixed now: a "drop net-downgraded leaders" filter is worth a backtest only if net_down minus the rest is below -0.5% per
+21 sessions with the 95% interval below zero AND the sign is the same before and after 2026-06-04. Otherwise nothing is adopted.
+Limits: today's stock list, Yahoo's history is incomplete (missing firms, gaps), no point-in-time consensus, no Fidelity/StarMine data.
+Result (2026-12-10, GitHub job, 867 stocks, 52,117 events 2023-01 -> 2026-11, 168 firms): the information is in the same-day jump
+(up +1.89%, down -2.15%, init_bull +0.72%), which can't be captured from the next open. After entry, 21-session excess is ~0 for every
+type (up -0.21%, down +0.07%, pt_raise -0.45%, pt_cut -0.05%; all intervals span zero); 63 sessions after upgrades and target raises
+is slightly negative (-1.30%, -1.21%). Overlay: net_down leaders +2.79% vs rest; net_down minus rest +1.56% [-3.39, +7.83]: FAILS the
+bar (wrong sign). 68% of leader-months are net_up: ratings mostly follow momentum. Nothing adopted. Report: trader/ratings/report.txt.
+
+## Addendum ESS (2026-12-10): Fidelity Equity Summary Score forward test (shadow, rules fixed before any score is recorded)
+`ess.py update` ingests user-downloaded Fidelity exports (trader/ess/inbox/ess_YYYY-MM-DD.csv -> trader/ess/scores.csv) and scores them.
+A score dated D is acted on at the open of the first session after D; excess vs the S&P after 0.05%/side over 21 and 63 sessions;
+only the first snapshot in each calendar month counts; a month needs 30+ scored stocks in our price data.
+Judged once 12 months have 63-session returns (not before; interim numbers are shown but are not a result):
+- Signal passes only if the mean monthly Spearman IC (score vs 21-session excess) is > 0 with its 95% bootstrap interval above zero,
+  AND top-minus-bottom (score >= 7.1 minus <= 3.0) is positive at both 21 and 63 sessions.
+- An overlay on res_spx is worth a paper variant only if, in addition, res_spx picks scored <= 3.0 trail the other picks by more than
+  0.5% per 21 sessions on average with the sign the same in both halves of the record. Otherwise nothing is adopted.
+- A pass means a paper-test variant (e.g. res_spx minus picks scored <= 3.0), never a live change by itself.
+Limits: only ~1 year of data at judgment, the score is a blend of the same analyst ratings that showed no drift in Addendum AR,
+missing months if exports are skipped, and Fidelity can change the methodology without notice.
+
+## Addendum ESSP (2026-12-10): ESS-style proxy rebuilt from Yahoo rating history, backtest (shadow, written before running on real data)
+`ess_proxy.py`: at each month-end, firms' current ratings (<=365 days old, 4+ firms), normalized by each firm's own average, weighted by
+each firm's trailing 2-year accuracy (calls at least 100 days old, so their 63-session returns are complete), force-ranked to 0.1-10 across
+the top 500. Second variant "consensus" = plain average rating. Same scoring and the same bars as Addendum ESS: the signal passes only if
+mean monthly IC21 > 0 with its 95% interval above zero AND top-minus-bottom > 0 at 21 and 63 sessions; a res_spx overlay ("drop picks
+scored <= 3.0") needs, in addition, low-score picks trailing the rest by > 0.5% per 21 sessions with the same sign before and after
+2026-06-04. A pass = paper variant only. Not Fidelity's actual score: Yahoo carries mostly brokers, not the independent firms ESS uses.
+Result (2026-12-10, 867 stocks, 242k rating rows, 46 month-ends 2023-01 -> 2026-10): FAILS. proxy mean IC21 +0.015 [-0.014, +0.043],
+top-minus-bottom 21 sessions +0.01%; consensus IC21 +0.013 [-0.020, +0.045], +0.18%. Weak 63-session tilt (proxy IC63 +0.027
+[+0.002, +0.051], top-minus-bottom +0.97%; windows overlap, so that interval is too narrow). Overlay: res_spx picks scored <= 3.0 minus rest
+-1.56% [-4.64, +1.94] per 21 sessions (2-5 picks a month; -1.21% before / -4.21% after the split): the right sign, but not significant,
+and the signal bar fails first. Nothing adopted; the live Fidelity record (Addendum ESS) continues. Report: trader/ess_proxy/report.txt.
+
+## Addendum 22 (2026-12-14): capped bull/bear satellite sleeves next to the core, SHADOW ONLY (written before any run)
+Idea: keep the core (res_spx family) as is and add two small, aggressive sleeves, each in its own bucket of money that the core
+never refills. Script: `scripts/bullbear.py`. Instruments are index-level (a 3x long and a 3x inverse S&P fund, modeled from the
+S&P series), because a $2k cash account cannot short single stocks; this needs an exception to the "single stocks only / no
+leveraged or inverse funds" rule before any real use, and is the user's call.
+- Signal (close of day t, position held over day t+1): trend = S&P close vs its 50-day average AND 20-session return.
+  `bull` holds the 3x long fund when close > 50-day average and 20-session return > 0; otherwise cash.
+  `bear` holds the 3x inverse fund when close < 50-day average and 20-session return < 0; otherwise cash.
+  Controls: `bull_always` (always 3x long) and `bear_always` (always 3x inverse), same caps.
+- Fund model per day: L x (S&P price return + 1.3%/yr dividends) + (1 - L) x cash rate - 1.0%/yr fee; L = +3 or -3; cash rate 4%/yr,
+  idle sleeve cash earns it too. 0.05% per side on every entry/exit. No intraday data: all trades at the close.
+- Loss caps (two levels): (1) monthly stop: once a sleeve closes L_m below its value at the start of the calendar month it goes to cash
+  for the rest of the month (L_m = 5% or 10%); the report shows the worst overshoot past the stop. (2) lifetime cap: the sleeve's
+  bankroll b (5% or 10% of the account at the start) is never topped up, so the most the sleeves can ever cost is 2b.
+- Combined book = (1 - 2b) core + b bull + b bear, no rebalancing between buckets. Core = res_spx from momentum/equity.csv
+  (2022-11-30 -> 2026-11-20); with `--cache`, ^GSPC from a 10-year cache and the core column of a given equity file.
+- PRIMARY config (fixed now): both sleeves, b = 10%, L_m = 10%. Others (b 5/10 x L_m 5/10 x bull-only/bear-only/both) are reported
+  but are not the test.
+- PASS (primary, all needed): combined ending value > core alone over the full window AND before AND after 2026-06-04; combined
+  Sharpe >= core Sharpe; combined max drawdown no more than 2 points worse than core; and each sleeve beats its `_always` control
+  and cash over the full window. Taxes: every sleeve gain is short-term; the report also shows sleeve gains after 33%.
+- Searching 8 configs per side will produce a winner by luck; only the primary config is the test. Passing does NOT enable it:
+  it would be paper-tracked forward first, and the 5-year window has few bear phases, so the 10-year run (2018, 2020, 2022) decides.
+
+## Results of Addendum 22 (5 years, 2022-11-30 -> 2026-11-20, run 2026-12-14 after the addendum was committed)
+`trader/bullbear/report.txt`. Core res_spx +173.2% (Sharpe 1.10, maxDD -25.7%); primary both_b10_L10 +149.7% (Sharpe 1.12, maxDD -24.6%).
+FAIL: lower return than the core over the full window and before the split; higher only after it (-23.8% vs -24.5%). Every one of the 12
+configs ended below the core. bull sleeve +136.7% but trailed bull_always (+168.7%); bear sleeve -25.4% (cash +17.1%), though +10.0% after
+the split. Monthly stops held: worst close past the stop -2.9 points (bull, 10%), -7.9 (bull_always, 5%). Sharpe rose ~0.02 and drawdown
+fell ~1 point, roughly what holding cash in the sleeves would do. Not adopted. The 10-year cache run (2018, 2020, 2022 bear phases) is
+pending on the user's machine; a different result there would still need a forward paper record.
+
+## Addendum 23 (2026-12-14): concentrated stock-level bull sleeve with a monthly stop, SHADOW ONLY (written before any run)
+Addendum 22 used index funds. This is the single-stock version of an aggressive bull sleeve (a bear sleeve would need short sales,
+which a cash account cannot do, so there is none). Script: `scripts/conc.py`, run by the `research` GitHub job.
+- Sleeves (each 10% of the account, never refilled): universe = top 500 by 50-day dollar volume (refreshed at month-end); score =
+  Addendum 8 residual momentum; signal at each week's last session close, equal weights, filled at the next open, always fully in stocks.
+  `c5` = top 5; `c5_stop` = top 5 + monthly stop: a close 10% or more below the month-start value sells everything at the next open and
+  the sleeve stays in cash until the first weekly signal of the next month; `c10_stop` = top 10 with the same stop. 0.05% per side.
+- Core = r20_h (= res_spx_h) from `grid.py` on the same cache. Combined = 90% core + 10% sleeve, no rebalancing between them.
+- Windows: 10 years 2017-11-30 -> 2026-11-20 (trader10 cache), halves split at 2022-11-30; also the 5-year cache 2022-11-30 -> 2026-11-20.
+- PRIMARY: 90% core + 10% c5_stop on 10 years. PASS (all needed): combined beats core in BOTH halves and in full; combined Sharpe >= core;
+  and c5_stop alone, taxed at 33% on each year's net gain (all short-term), still ends above the core alone taxed the same way.
+  c5, c10_stop and the 5-year window are reported but are not the test. Passing does NOT enable it: forward paper record first.
+
+## Results of Addendum 22 on 10 years (research job, 2017-11-30 -> 2026-11-20, core r20_h)
+`trader/research/bullbear10/report.txt`. FAIL on every check but drawdown. Core +484.3% (Sharpe 0.85, maxDD -36.9%); primary both_b10_L10
++406.2% (0.85, -32.7%). bull +266.7% vs bull_always +878.2% (the trend filter missed the rebounds); bear -78.6% (bear_always -95.0%; cash
++43.0%). The 10% stop was overshot by up to 13 points on gaps. Inverse-fund sleeves lose steadily in a rising market; closed.
+
+## Results of Addendum 23 (research job)
+10 years, primary core90_c5_stop: +503.4% vs core +484.3%, Sharpe 0.867 vs 0.852, after-33%-tax sleeve +336.8% vs core +247.7%, but
+2017-11-30 -> 2022-11-30 +93.0% vs core +98.6%: FAIL (half 1). The stop hurt over 10 years: c5 alone +926.5%, c5_stop +675.8% (21 stops).
+5 years (not the test): core90_c5_stop +251.8% vs core +210.0%, every check passes. Caveat that matters more for 5 names than 20: today's
+stock list (survivorship) flatters concentrated momentum. Not adopted.
+
+## Addendum 24 (2026-12-14): concentrated bull sleeve grid, EXPLORATORY (rule written before the run; Addendum 23 results already seen)
+`conc.py --configs ... --weights 0.1,0.2,0.3`: top 3/5/7/10 x weekly (w) / month-end + mid-month (h) x with/without the 10% monthly stop
+(16 sleeves), each at 10/20/30% of the account next to r20_h. A config counts as a CANDIDATE only if, at BOTH 10% and 20%, the combined
+book beats the core in both 10-year halves (split 2022-11-30) AND in both 5-year halves (split 2024-11-29), with Sharpe >= core in both
+windows. 48 cells will produce lucky winners; a candidate goes to paper tracking only, and survivorship bias flatters small top-N.
+
+Correction (same day): the first research run's 10-year download missed 39 symbols (4,779 files vs 4,818 on the second run), so the
+Addendum 22/23 10-year numbers above came from a slightly incomplete cache. On the complete cache (`trader/research/grid24_10`, same
+c5 weekly + stop config): core +506.6%, core90_c5_w_stop +550.5%, half 1 +99.8% vs core +106.0%. Addendum 23 still FAILS on half 1.
+
+## Results of Addendum 24 (complete caches)
+10 years (`trader/research/grid24_10/report.txt`) and 5 years (`grid24_5`). CANDIDATES by the rule: `c7_w` and `c10_w` (weekly, no stop).
+10y: core +506.6% (halves 106.0 / 194.5, Sharpe 0.869); core90_c10_w +558.5% (108.8 / 215.4, 0.880); core80_c10_w +610.5% (111.6 / 235.7,
+0.887); core90_c7_w +551.8% (106.2 / 216.0, 0.874). 5y: core +210.0% (95.8 / 58.3, 1.226); core90_c10_w +229.0% (97.3 / 66.7, 1.240);
+core80_c10_w +247.9% (98.9 / 75.0, 1.250). Cost: max drawdown 1-3 points deeper. Every stop variant and every twice-monthly sleeve failed;
+the 10% monthly stop lowered returns in 13 of 16 configs over 10 years. Top 3 was erratic (c3_w half 1 -9.3%).
+
+## Addendum 25 (2026-12-14): candidates vs the live core and a weekly top-20 control, EXPLORATORY (rule written before the run)
+The live account follows res_etf_w (= grid2 `fw_u500_etf`, weekly, ETFs in the ranking), not r20_h. Re-run `c7_w`, `c10_w` and the
+control `c20_w` (weekly top 20, always fully in stocks: the core's own picks without the volatility dial or ETFs) as 10% and 20% sleeves
+next to fw_u500_etf, 10 years and 5 years. A candidate SURVIVES only if, at both weights, it beats fw_u500_etf in both halves of both
+windows with Sharpe >= fw_u500_etf, AND its combined book beats the c20_w combined book at the same weight over both full windows
+(otherwise the gain is just "drop the dial", which Addendum 20 already measured). A survivor goes to paper tracking only.
+
+## Results of Addendum 25 (`trader/research/add25_10`, `add25_5`)
+Live core fw_u500_etf: 10y +602.9% (halves 120.2 / 219.2, Sharpe 0.945, maxDD -35.9%); 5y +219.7% (93.7 / 65.1, 1.265, -22.7%).
+c10_w at 10%: 10y +645.2% (121.6 / 236.3, Sharpe 0.944, -36.6%); 5y +237.7% (95.5 / 72.8, 1.271). At 20%: 10y +687.5% (Sharpe 0.941,
+-38.9%); 5y +255.7% (1.274, -26.0%). Beats the c20_w control in both windows. FAILS the rule only on 10-year Sharpe (0.944 / 0.941 vs 0.945).
+c7_w fails half 1 of 10 years. NO SURVIVOR. Rolling windows (exploratory): core80_c10_w beat the core in 59 of 72 three-year windows,
+median +1.2% (about +0.4%/yr), worst -4.5%. Reading: the sleeve adds return roughly in proportion to the extra risk, not a better trade-off.
+A profit-first owner could still choose a 10-20% c10_w sleeve knowingly; it would need a forward paper record first. Not adopted.
+## Addendum 26 (2026-12-14): company moves + earnings surprise, RESEARCH ONLY (written before any run on real data)
+Scripts: `balanced-scanner/scripts/corp_events.py` (SEC data), `balanced-backtest/scripts/event_study.py` (the test),
+`balanced-backtest/scripts/earnings_watch.py` (forward log for held stocks). None of them feeds paper.py, auto.py, orders.py or the
+live account. The only earlier earnings test (Addendum 4, price-reaction drift) did NOT pass: UP +0.20% [-0.47, +0.90]; DOWN -0.56%
+[-1.07, -0.06] before the split, informational. This round asks different questions: the size of the EPS surprise, and non-earnings news.
+
+Data (SEC EDGAR, free): every 8-K item for the universe (reaction session = acceptance time, after 4:00 PM ET = next business day; 8-K/A
+skipped; same-day filings merged); quarterly diluted EPS and cover-page shares outstanding from the XBRL frames API (calendar quarters
+from 2018). Price window: the 5-year cache, split at 2026-06-04 as before.
+
+Every event: buy the open after the reaction session, sell at the close H sessions after it, 0.05% per side. Abnormal = stock minus the
+equal-weight eligible market over the same window. Eligible = the momentum.py filters ($5, 500k shares, $15M a day, 253+ bars).
+Families (parameters fixed now):
+- Company moves, H = 20 (60 reported): `m_agreement` 1.01, `m_acq_done` 2.01, `m_writedown` 2.05/2.06, `m_equity_sale` 3.02,
+  `m_restatement` 4.02, `m_exec_change` 5.02, `m_regfd` 7.01 (investor days, guidance updates), `m_other` 8.01 (buybacks, dividends,
+  litigation). Only "pure" filings: no 2.02 in the filing and no 2.02 within 2 sessions. One event per stock per family per 20 sessions.
+  Control: `placebo_vote` 5.07 (annual-meeting vote results).
+- Earnings surprise, H = 60 (20 reported): SUE = (EPS - EPS same quarter a year earlier) / stdev of up to 8 earlier such differences
+  (4+ needed), for the newest quarter ending 1-100 days before an 8-K 2.02. `sue_pos` SUE >= +2, `sue_neg` SUE <= -2,
+  `sue_confirm` SUE >= +2 AND reaction-day return minus the market >= +2%. One event per stock per 60 sessions.
+- Buybacks vs dilution, H = 21: at each month-end, among the top 500 by 50-day dollar volume, 12-month change in shares outstanding
+  (latest count at least 15 days old and at most 120 days old, vs the count 330-400 days before it; changes outside -30%..+40% dropped
+  as splits/mergers). `shr_shrink` <= -2%, `shr_dilute` >= +5%.
+
+Rule (fixed now): a family is a research CANDIDATE if BEFORE the split it has 100+ events and a 95% month-bootstrap interval that excludes
+zero, AFTER the split it has 30+ events with a mean of the same sign, and its before-split mean is larger in size than the placebo's.
+Positive = "buy-side" lead, negative = "avoid-side" lead (no short selling). 13 families are tested, so about 0.65 false candidates are
+expected by luck. A candidate earns a NEW pre-registration of a concrete overlay on res_spx_h / res_etf_w (e.g. skip or trim an
+avoid-side name), tested against those books; it never changes them directly.
+Caveats: today's stock list; frames hold the latest filed value (restatements can leak in; split-restated EPS can distort the SUE
+history); EPS is matched to the 8-K by period end, assuming the press release carried the same number; Q4 is often missing because
+10-Ks report full years; multi-class companies have no single share count; 8-K items are coarse (5.02 mixes CEO exits with routine
+board appointments; 8.01 mixes buybacks with lawsuits).
+Forward log: `earnings_watch.py` lists, for res_spx_h, res_etf_w and the live account, the last report, an estimated next report
+(median of recent gaps, NOT a calendar), the last SUE, and 30 days of company-move filings -> trader/events/watch.md.
+## Addendum 27 (2026-12-14): TradingAgents paper claims, LLM-free check (written before any run)
+Claim under test (arXiv 2412.20138, Table 1): over 2024-01-01 -> 2024-03-29 the multi-agent LLM trader made cumulative return (CR)
+26.62% / 24.36% / 23.21% with Sharpe (SR) 8.21 / 6.39 / 5.60 on AAPL / GOOGL / AMZN, vs buy-and-hold CR -5.23% / 7.78% / 17.1% and
+reported annualized returns (ARR) 30.5% / 27.58% / 24.90%. One run per ticker, no costs stated. Running their LLM pipeline is NOT part of
+this test (API cost, and models trained after the window may know the outcome). Script: `scripts/ta_check.py`, cached Yahoo daily bars.
+Window = sessions 2024-01-02 .. 2024-03-28 (61 sessions; 2024-03-29 was a market holiday).
+- T1 reproduction: our buy-and-hold CR, close(01-02)->close(03-28) and open(01-02)->close(03-28). REPRODUCES if, for every ticker,
+  either convention is within 1.0 point of the paper's figure. Otherwise the paper's own baselines cannot be rebuilt from standard data.
+- T2 consistency: the reported ARR is CONSISTENT if within 2.0 points of (1+CR)^(252/61)-1 or of CR*252/61, for every ticker.
+- T3 luck: 10,000 random daily position series per ticker (each session long/flat/short with equal odds, decided at the close, held to the
+  next close, no costs, seed 22). Also the perfect-foresight long/short bound. NOT LUCK if the paper's CR is above the 99.9th percentile of
+  random CRs on every ticker. NOT LUCK does not mean skill: it leaves skill vs look-ahead/leakage, which only a forward test can separate.
+- T4 base rate (descriptive, no pass/fail): share of (stock, 61-session window) cells with buy-and-hold CR >= 23.21% or daily-Sharpe >= 5.60,
+  windows starting every 5 sessions from 2022-11-30 to the last full window before 2026-11-20, stocks = top 500 by 50-day dollar volume at
+  each window start (momentum.py filters). Shows how often a hand-picked 3-month, 3-stock window looks this good with no skill at all.
+- Overall: whatever T1-T4 show, the TradingAgents result stays UNVERIFIED for us. The only acceptable evidence would be a preregistered
+  forward paper test on dates after the chosen model's training cutoff, scored with `signal_score.py` against the S&P.
+
+## Results of Addendum 27 (run 2026-12-14 in the `checks` workflow on the saved price cache; trader/ta_check/report.txt)
+- T1 DOES NOT REPRODUCE. Buy-and-hold close->close (open->close): AAPL -7.63% (-8.37%) vs paper -5.23%; GOOGL +9.23% (+8.94%) vs +7.78%;
+  AMZN +20.31% (+19.03%) vs +17.1%. All three are off by 1.2-3.2 points under both conventions.
+- T2 INCONSISTENT. A 26.62% / 24.36% / 23.21% gain in 61 sessions compounds to 165% / 146% / 137% a year (simple: 110% / 101% / 96%).
+  The paper reports 30.5% / 27.58% / 24.90%.
+- T3 NOT SHOWN (within luck by the rule). The paper's CR beats 99.89% / 98.07% / 98.08% of 10,000 random long/flat/short strategies, so it is
+  below the 99.9th percentile on every ticker. Its Sharpe is more extreme: it beats 100% / 99.97% / 99.75% of random Sharpes (AAPL 8.21 vs a
+  random max of 8.02). It captures 34% / 22% / 22% of the perfect-foresight long/short return.
+- T4: of 93,000 (top-500 stock, 61-session window) cells from 2022-11-30 to 2026-11-20, 11.1% had buy-and-hold CR >= 23.21% and 0.5% had
+  Sharpe >= 5.60 (today's stock list, so somewhat high).
+- Verdict: UNVERIFIED, as fixed in advance. The returns are reachable by luck on a single run. The baselines don't match standard data, and the
+  annualized figures don't follow from the cumulative ones. Nothing from TradingAgents' trading logic is adopted. Only the engineering ideas
+  are (REVIEW state, signal_score.py, LOOKAHEAD.md).
+## Addendum 28 (2026-12-15): open-source GitHub traders vs the live core, EXPLORATORY (written before any run)
+Question: do popular open-source trading strategies on GitHub beat the live core (res_etf_w = grid2 `fw_u500_etf`), and is any of
+their indicators worth borrowing? Script: `scripts/ghtraders.py` (stdlib, own code; the sources were read, not imported).
+Sources: Clenow "Stocks on the Move" as implemented in GGabriele/momentum and mcf-long-short/stocks-momentum-strategy; Clenow's
+"Trading Evolved" equity momentum model (zipline example code); je-suis-tm/quant-trading (MACD, Parabolic SAR, Awesome Oscillator,
+RSI). Not tested, with reason: virattt/ai-hedge-fund (LLM personas + PEAD; LLMs can know the outcome, PEAD already failed Addendum 4
+and is retested in Addendum 26), TradingAgents (Addendum 27), FinRL / qlib (trained ML models: needs a separate walk-forward design),
+freqtrade and jesse (crypto), pair trading / London breakout / dual thrust (intraday or FX).
+
+Same engine as the core for every line: $10k, 0.05% per side, signal at the close, fill at the next open, today's stock list,
+top 500 stocks by 50-day dollar volume refreshed at month-end. Windows: 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and
+5y 2022-11-30 -> 2026-11-20 (split 2024-11-29).
+Lines (parameters fixed now, the authors' defaults):
+- `core`: rebuild of fw_u500_etf (weekly, residual top 20 with the 41 ETFs competing, 25% vol dial into the S&P).
+  REPRODUCTION CHECK: within 1.0 point of add25's committed fw_u500_etf return in each window, else every overlay result is void.
+- Overlays on the core (same dial, ETFs, weekly timing; only the named piece changes; dropped picks are refilled from the next rank):
+  `o_clenow_rank` rank by Clenow's 90-session exponential-regression slope (annualized) x R^2 instead of residual momentum;
+  `o_clenow_filt` drop picks closing below their 100-day average or with a one-day move over 15% in the last 90 sessions;
+  `o_invvol` the same 20 picks weighted by inverse 20-day volatility instead of equally;
+  `o_macd` drop picks with 10-day average < 21-day average; `o_sar` drop picks with Parabolic SAR (0.02/0.02/0.20) above the close;
+  `o_ao` drop picks with Awesome Oscillator (5 vs 34-day average of the high-low midpoint) < 0; `o_rsi` drop picks with RSI(14) > 70.
+- Standalones (stocks only, no ETFs, no dial): `s_som` Stocks on the Move (weekly; buy only when the S&P closes above its 200-day
+  average; rank by the 90-session Clenow score among names above their 100-day average with no 15% move; hold while in the top 100;
+  size = 0.1% of equity per 20-day ATR; resize every second week; leftover cash stays cash). `s_te` Trading Evolved (month-end;
+  125-session score; sell below 40; fill to 30 names scoring above 40; inverse 20-day-volatility weights).
+  Timing books (weekly, equal weight across the top-500 stocks whose signal is long, cash if none): `s_macd`, `s_sar`, `s_ao`,
+  `s_rsi` (long after RSI(14) < 30 until RSI(14) > 70). Control `ew500_w`: all top-500 stocks equal weight, weekly.
+Rule (fixed now): an overlay or standalone BEATS THE CORE only if it beats core's return in both halves of BOTH windows, has Sharpe >=
+core in both windows, and max drawdown no more than 5 points deeper in either window. 15 lines are tested, so a lucky pass is
+plausible: a pass earns a forward paper track only and never changes paper, auto, orders or the live account. Timing books are also
+compared with ew500_w (does the indicator add anything over just owning the same stocks?). Survivorship (today's list) flatters
+every momentum line here, the core included.
+
+### Addendum 28, first run (2026-12-15, `trader/research/ghtraders_first`): reproduction check FAILED as written
+core 587.5% vs add25's committed fw_u500_etf 602.9% (10y) and 218.7% vs 219.7% (5y). The code matches grid2 exactly on synthetic data
+(`test_ghtraders.py`: `test_core_equals_grid2_fw_u500_etf`); daily returns differ on only 6 days per window, i.e. the price caches were
+re-downloaded/refreshed since Addendum 25 (Yahoo revisions). Deviation, recorded before the rerun: run grid2 on the SAME cache in the
+same job and use that as the reference. No line or parameter is changed. First-run ordering (for the record): no overlay or standalone
+passed the rule in either window; best overlays o_rsi (584.0 / 214.0) and o_invvol (492.3, Sharpe 0.966 / 172.4).
+Rerun with the same-cache reference still FAILED (10y core 587.5% vs grid2 602.3%). Cause found (`research/core_diff.py`,
+`trader/research/core_diff_*.log`): at each window's start no stock yet has 253 bars, so the top-500 list is empty and only ETFs are
+ranked. grid2 keeps that empty list until the first month-end; ghtraders re-built it each week, so it switched to stocks two weeks
+early. Fixed to grid2's behaviour (also: equal weight = 1/number of picks when fewer than 20 rank), with a regression test. These are
+fixes to the rebuild only; no strategy line or parameter changed. The live core's published figures include those ETF-only first weeks.
+
+## Results of Addendum 28 (`trader/research/ghtraders_10`, `ghtraders_5`; core reproduces grid2 exactly: 602.3% / 219.7%)
+NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either window.
+- Closest: `o_rsi` (skip picks with RSI > 70): 10y +600.5% vs +602.3% (Sharpe 0.938 vs 0.945), 5y +215.0% vs +219.7%; adds turnover
+  (24.6x vs 18.8x a year). Skipping "overbought" names does nothing useful for a momentum book.
+- `o_invvol` (Clenow-style inverse-volatility weights): shallower drawdowns (10y -30.2% vs -35.9%; 5y -19.7% vs -22.7%) and 10y Sharpe
+  0.972 vs 0.945, but 100 points less return over 10y (+500.5%) and 46 less over 5y (+173.4%; Sharpe 1.251 vs 1.265). A risk-first
+  trade-off, not a profit gain; it fails half 2 in both windows.
+- Short-term trend filters hurt badly: MACD +151.8% / +99.2%, SAR +149.8% / +50.5%, AO +257.3% / +118.9%, Clenow's 100-day/gap filter
+  +196.7% / +128.3%. They sell strong names on ordinary pullbacks and raise turnover to 25-51x a year.
+- Ranking by Clenow's regression score instead of residual momentum: +267.3% / +121.7%, deeper drawdown (-47.5% / -32.9%).
+- Standalones: Stocks on the Move +93.9% / +39.3%, Trading Evolved +243.6% / +75.5% (the only one above the S&P's +161.0% over 10y, but
+  below it over 5y: +69.4%). The je-suis-tm timing books all trail just owning the same 500 stocks (ew500_w) by 39-71 points over 10y
+  and 17-25 over 5y, and trail the S&P in both windows.
+Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
+open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
+remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.
+
+## Addendum 29 (2026-12-10): regime overlay for res_spx + 2008 / 2020 crash test (written BEFORE regime.py was built or run)
+(Addenda 29-33 were written as 22-26 on a branch and renumbered when merged with main, which had used 22-28 meanwhile.)
 Script: `scripts/regime.py`. Already seen before writing this (so not clean evidence): the 4-year res_spx curve (+174%, -24.8% since
 2026-06-03 vs S&P -8.5%), and over 2025-11-28 -> 2026-11-20 res_spx +8.7%, + S&P 200-day filter +3.4%, + its own 200-day filter +27.7%
 (`volatile.py`). Nothing older than 2017-11 has been looked at for res_spx with point-in-time membership.
@@ -345,39 +601,39 @@ Result (2026-12-10, rerun): coverage 316/497 members in 2006 -> 491/503 in 2026.
 return; none helped since the split (res_spx -18.3%, overlay -18.6%, S&P -8.9%). res_spx vs S&P: TRAIN +52.6% vs +58.0% (0.30 vs 0.32),
 HOLDOUT +302.7% vs +206.1% (0.74 vs 0.71). Crashes: 2008 res_spx -56.9% (S&P -56.8%), 2020 -35.5% (-33.9%). Nothing adopted.
 
-## Addendum 23 (2026-12-10): drawdown switch into T-bills for res_spx (written BEFORE drawdown.py was built or run)
-Script: `scripts/drawdown.py`, on the Addendum 22 curves (`trader/regime/equity.csv`: point-in-time S&P-member res_spx, ^IRX T-bills).
+## Addendum 30 (2026-12-10): drawdown switch into T-bills for res_spx (written BEFORE drawdown.py was built or run)
+Script: `scripts/drawdown.py`, on the Addendum 29 curves (`trader/regime/equity.csv`: point-in-time S&P-member res_spx, ^IRX T-bills).
 Already seen: that res_spx curve's results (2008 -57.7%, 2020 -35.5%, since 2026-06-04 -20.6% max drawdowns), so every big crash triggers.
 - Trigger: res_spx's own curve closes 20%+ below its peak (peak = highest close since the last re-entry). Move f of the portfolio to
   T-bills (stand-in for SGOV; ^IRX yield, no fund fee). f = 25%, 50%, 100%.
 - Re-entry (all of f back into res_spx): half = curve recovers half of the loss from peak to the lowest close since the trigger;
   newhigh = curve closes at or above the old peak; m3 = 63 sessions after the trigger; m6 = 126 sessions. 3 x 4 = 12 candidates.
-- Timing and costs as Addendum 22: decided at close t, earns from day t+2; 0.1% per full switch, scaled by f.
+- Timing and costs as Addendum 29: decided at close t, earns from day t+2; 0.1% per full switch, scaled by f.
 - After tax: the repo's aftertax.py fallback method (each calendar year's net gain taxed at 33% short-term, losses carried forward,
   tax leaves the account at year end), applied to every strategy, T-bill interest included. res_spx turns over monthly, so the extra
   selling of the switch barely changes realized gains; the method charges it the same way.
 - Split: TRAIN 2007-01-03 -> 2016-12-30, HOLDOUT 2017-01-03 -> 2026-11-20. Selection: highest TRAIN after-tax return.
 - PASS: in HOLDOUT the selected rule beats plain res_spx on after-tax return AND Sharpe. Reported, cannot pass: all 12, 2008 and 2020
-  crash/recovery windows (Addendum 22 dates), since 2026-06-04. A pass means a forward paper test, not a live change.
+  crash/recovery windows (Addendum 29 dates), since 2026-06-04. A pass means a forward paper test, not a live change.
 Result (2026-12-10): selected on TRAIN dd20_100%_m6 (after tax +88.1% vs res_spx +31.0%). HOLDOUT after tax +72.7% (Sharpe 0.51) vs
 res_spx +161.7% (0.74): NOT PASSED. Best HOLDOUT rule, dd20_25%_half, +153.3% after tax, still below res_spx. Triggers: 2008-09-09,
 2018-12-20, 2020-03-12, 2022-07-14, 2026-11-20 (the last day of data). Exploratory sweep (drops 5-40%, not pre-registered) in the same
 report: the best setting differs by window and leave-one-window-out scores 40.2% / 7.9% / 26.8% vs res_spx 29.1% / 32.5% / 26.8%.
 Nothing adopted.
 
-## Addendum 24 (2026-12-10): market-direction re-entry for the drawdown switch (written BEFORE the indicator data was exported or run)
-Same as Addendum 23 (trigger: res_spx 20% below its peak; 25/50/100% to T-bills; timing, costs, after-tax method, split, selection by
+## Addendum 31 (2026-12-10): market-direction re-entry for the drawdown switch (written BEFORE the indicator data was exported or run)
+Same as Addendum 30 (trigger: res_spx 20% below its peak; 25/50/100% to T-bills; timing, costs, after-tax method, split, selection by
 TRAIN after-tax return, PASS = HOLDOUT after-tax return AND Sharpe above plain res_spx), but re-entry waits for a market-direction signal
 at a close: spx50 = S&P above its 50-day average; spx200 = S&P above its 200-day average; breadth50 = at least 50% of point-in-time
-members above their 200-day average (Addendum 22 definition); vix25 = VIX close below 25; own50 = res_spx curve above its 50-day average.
-Each signal must be seen at a close AFTER the trigger day. 5 x 3 = 15 candidates. Also reported: Addendum 23's rules side by side and
-each candidate's switch-out / buy-back dates. Already seen: Addendum 23 results and the trigger dates (2008-09-09, 2018-12-20,
+members above their 200-day average (Addendum 29 definition); vix25 = VIX close below 25; own50 = res_spx curve above its 50-day average.
+Each signal must be seen at a close AFTER the trigger day. 5 x 3 = 15 candidates. Also reported: Addendum 30's rules side by side and
+each candidate's switch-out / buy-back dates. Already seen: Addendum 30 results and the trigger dates (2008-09-09, 2018-12-20,
 2020-03-12, 2022-07-14, 2026-11-20).
 Result (2026-12-10): selected on TRAIN dd20_100%_spx200 (after tax +67.9%). HOLDOUT +95.9% after tax (Sharpe 0.60) vs res_spx +161.7%
 (0.74): NOT PASSED. No indicator rule beat res_spx after tax in HOLDOUT; closest dd20_25%_spx50 +156.4% (Sharpe 0.75 vs 0.74). Nothing adopted.
 
-## Addendum 25 (2026-12-10): buy-the-dip parameter sweep over 20 years (written BEFORE dipsweep.py was built or run)
-Script: `scripts/dipsweep.py`, on the Addendum 22 data (point-in-time S&P 500 members, 2006-2026; delisted names missing, which flatters
+## Addendum 32 (2026-12-10): buy-the-dip parameter sweep over 20 years (written BEFORE dipsweep.py was built or run)
+Script: `scripts/dipsweep.py`, on the Addendum 29 data (point-in-time S&P 500 members, 2006-2026; delisted names missing, which flatters
 dip buying in particular: the dips that ended in bankruptcy are not in the data). Already seen: Addendum 11 (2022-2026, today's stocks:
 dip_leader 5-day -10% / 20-day hold, +1.40% per trade vs S&P, interval spans zero) and the last-year rerun (dip_leader -4.9%).
 - Universe each month: top 500 point-in-time members by 50-day dollar volume at the prior month-end. leader = top 100 of those by
@@ -397,7 +653,7 @@ HOLDOUT +5.31%, 95% interval [-2.31%, +8.23%], 240 trades: NOT PASSED. Rank corr
 bigger drops, shorter lookbacks and longer holds scored higher in both halves; stops scored lowest; leaders beat any on HOLDOUT average.
 The deep-drop winners are mostly crash-month trades and the data lacks delisted names, so they are the most flattered. Nothing adopted.
 
-## Addendum 26 (2026-12-15): forward paper log of the crash-dip rule (Addendum 25 winner), SHADOW ONLY
+## Addendum 33 (2026-12-15): forward paper log of the crash-dip rule (Addendum 32 winner), SHADOW ONLY
 `dips.py scan` (run by the daily job) also logs every top-500 stock (repo universe, today's list) whose close fell 25%+ over 3 sessions
 to `trader/dips/crash_log.csv`, one per stock per 40 sessions, with the pre-dip close and headlines. `dips.py review` scores each after
 40 sessions: buy the next open, return minus the S&P over the same days, for (a) hold 40 sessions and (b) sell at the first close at or

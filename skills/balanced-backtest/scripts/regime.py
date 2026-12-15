@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regime overlay for res_spx over ~20 years with point-in-time S&P 500 membership, plus the 2008 / 2020 / 2022 crash windows.
-Pre-registered: PREREGISTERED.md Addendum 22 (written before this script was built or run). Python 3.8+, stdlib only.
+Pre-registered: PREREGISTERED.md Addendum 29 (written before this script was built or run). Python 3.8+, stdlib only.
 
   py regime.py build --members sp500_history.csv [--out-dir trader20]   # universe + 20 years of prices, VIX, T-bill yield
   py regime.py run [--out-dir trader20]                                  # report.txt, equity.csv, summary.csv in <out-dir>/regime
@@ -288,7 +288,7 @@ def report(out_dir, cal, curves, series, cands, chosen, sig, cover):
     od = os.path.join(out_dir, "regime")
     os.makedirs(od, exist_ok=True)
     S = lambda n, lo, hi: seg_stats(series[n], cal, lo, hi)
-    L = ["RES_SPX REGIME OVERLAY + CRASH TEST (Addendum 22) | %s -> %s | point-in-time S&P 500 members" % (cal[0], cal[-1]), "",
+    L = ["RES_SPX REGIME OVERLAY + CRASH TEST (Addendum 29) | %s -> %s | point-in-time S&P 500 members" % (cal[0], cal[-1]), "",
          "Coverage (members with Yahoo history / members, at the first month-end of each year):",
          "  " + "  ".join("%s %d/%d" % (y, c[0], c[1]) for y, c in sorted(cover.items())), ""]
     base = ["S&P 500", "res_spx", "lowvol50", "T-bills"]
