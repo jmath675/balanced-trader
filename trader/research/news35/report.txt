@@ -1,0 +1,31 @@
+GDELT fetch FAILED: 0 days saved, 40 windows failed.
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+window 2025-01-01..2025-03-31 failed
+try 1 failed: HTTP Error 429: Too Many Requests
+try 2 failed: HTTP Error 429: Too Many Requests
+try 3 failed: HTTP Error 429: Too Many Requests
+window 2025-04-01..2025-06-30 failed
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+try 2 failed: HTTP Error 429: Too Many Requests
+try 3 failed: HTTP Error 429: Too Many Requests
+window 2025-07-01..2025-09-30 failed
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+try 3 failed: HTTP Error 429: Too Many Requests
+window 2025-10-01..2025-12-31 failed
+try 1 failed: HTTP Error 429: Too Many Requests
+try 2 failed: HTTP Error 429: Too Many Requests
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+window 2026-01-01..2026-03-31 failed
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+try 2 failed: HTTP Error 429: Too Many Requests
+try 3 failed: HTTP Error 429: Too Many Requests
+window 2026-04-01..2026-06-30 failed
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+non-JSON reply: Parentheses may only be used around OR'd statements. 
+try 3 failed: HTTP Error 429: Too Many Requests
+window 2026-07-01..2026-09-30 failed
+try 1 failed: HTTP Error 429: Too Many Requests
+try 2 failed: HTTP Error 429: Too Many Requests
+try 3 failed: HTTP Error 429: Too Many Requests
+window 2026-10-01..2026-11-20 failed
