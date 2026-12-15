@@ -823,7 +823,7 @@ Metrics (each a percentile rank 0..1 within that week's top-500 universe, from b
   LVOL  st.dev. of the last 63 daily returns                                            low (calm stock)
   HI52  close / max(252-session closes)                                                 high (near the 52-week high)
 A stock missing any metric of a sleeve is skipped for that sleeve. Composite = mean of the sleeve's metric ranks; sleeve = top 20 by
-composite, equal weight, rebuilt weekly (S&P if fewer than 20 qualify... if none, 100% S&P).
+composite, equal weight, rebuilt weekly (if fewer than 20 qualify, equal weight in those; if none, 100% S&P).
 
 Sleeves (18): the 8 single metrics (parents) and 10 combinations, each with a rationale fixed now (no others will be added this round):
   C1 BETA+LOW        rebound beta (Addendum 35A lows52, rank-based)       C6 MOM+HI52     52-week-high momentum (George-Hwang 2004)
