@@ -16,6 +16,7 @@ Run all tests: `py -m unittest discover -s skills\balanced-backtest\scripts` and
 | Earnings dates | SEC 8-K filing/acceptance time, moved to the next session after the close | `test_earnings.py`, `test_backtest.py`: `test_exits_the_close_before_a_report` |
 | Live order prices | as-of close on or before t; missing or more than 5 days stale = REVIEW, never a later close | `test_orders.py` |
 | Signal scoring | alpha starts at the next open; unfinished windows are PENDING | `test_signal_score.py` |
+| GitHub-trader indicators (Clenow score, SAR, MACD, AO, RSI, ATR; Addendum 28) | computed causally from bars <= t; fills at the next open | `test_ghtraders.py`: `test_every_pick_ignores_bars_after_t` |
 
 ## Known gaps (not look-ahead in the code, but they flatter backtests)
 - **Today's stock list** (`universe.txt`): stocks that were delisted or went bust are missing. Survivorship bias, worst for momentum.

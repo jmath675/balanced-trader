@@ -507,3 +507,35 @@ Window = sessions 2024-01-02 .. 2024-03-28 (61 sessions; 2024-03-29 was a market
 - Verdict: UNVERIFIED, as fixed in advance. The returns are reachable by luck on a single run. The baselines don't match standard data, and the
   annualized figures don't follow from the cumulative ones. Nothing from TradingAgents' trading logic is adopted. Only the engineering ideas
   are (REVIEW state, signal_score.py, LOOKAHEAD.md).
+## Addendum 28 (2026-12-15): open-source GitHub traders vs the live core, EXPLORATORY (written before any run)
+Question: do popular open-source trading strategies on GitHub beat the live core (res_etf_w = grid2 `fw_u500_etf`), and is any of
+their indicators worth borrowing? Script: `scripts/ghtraders.py` (stdlib, own code; the sources were read, not imported).
+Sources: Clenow "Stocks on the Move" as implemented in GGabriele/momentum and mcf-long-short/stocks-momentum-strategy; Clenow's
+"Trading Evolved" equity momentum model (zipline example code); je-suis-tm/quant-trading (MACD, Parabolic SAR, Awesome Oscillator,
+RSI). Not tested, with reason: virattt/ai-hedge-fund (LLM personas + PEAD; LLMs can know the outcome, PEAD already failed Addendum 4
+and is retested in Addendum 26), TradingAgents (Addendum 27), FinRL / qlib (trained ML models: needs a separate walk-forward design),
+freqtrade and jesse (crypto), pair trading / London breakout / dual thrust (intraday or FX).
+
+Same engine as the core for every line: $10k, 0.05% per side, signal at the close, fill at the next open, today's stock list,
+top 500 stocks by 50-day dollar volume refreshed at month-end. Windows: 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and
+5y 2022-11-30 -> 2026-11-20 (split 2024-11-29).
+Lines (parameters fixed now, the authors' defaults):
+- `core`: rebuild of fw_u500_etf (weekly, residual top 20 with the 41 ETFs competing, 25% vol dial into the S&P).
+  REPRODUCTION CHECK: within 1.0 point of add25's committed fw_u500_etf return in each window, else every overlay result is void.
+- Overlays on the core (same dial, ETFs, weekly timing; only the named piece changes; dropped picks are refilled from the next rank):
+  `o_clenow_rank` rank by Clenow's 90-session exponential-regression slope (annualized) x R^2 instead of residual momentum;
+  `o_clenow_filt` drop picks closing below their 100-day average or with a one-day move over 15% in the last 90 sessions;
+  `o_invvol` the same 20 picks weighted by inverse 20-day volatility instead of equally;
+  `o_macd` drop picks with 10-day average < 21-day average; `o_sar` drop picks with Parabolic SAR (0.02/0.02/0.20) above the close;
+  `o_ao` drop picks with Awesome Oscillator (5 vs 34-day average of the high-low midpoint) < 0; `o_rsi` drop picks with RSI(14) > 70.
+- Standalones (stocks only, no ETFs, no dial): `s_som` Stocks on the Move (weekly; buy only when the S&P closes above its 200-day
+  average; rank by the 90-session Clenow score among names above their 100-day average with no 15% move; hold while in the top 100;
+  size = 0.1% of equity per 20-day ATR; resize every second week; leftover cash stays cash). `s_te` Trading Evolved (month-end;
+  125-session score; sell below 40; fill to 30 names scoring above 40; inverse 20-day-volatility weights).
+  Timing books (weekly, equal weight across the top-500 stocks whose signal is long, cash if none): `s_macd`, `s_sar`, `s_ao`,
+  `s_rsi` (long after RSI(14) < 30 until RSI(14) > 70). Control `ew500_w`: all top-500 stocks equal weight, weekly.
+Rule (fixed now): an overlay or standalone BEATS THE CORE only if it beats core's return in both halves of BOTH windows, has Sharpe >=
+core in both windows, and max drawdown no more than 5 points deeper in either window. 15 lines are tested, so a lucky pass is
+plausible: a pass earns a forward paper track only and never changes paper, auto, orders or the live account. Timing books are also
+compared with ew500_w (does the indicator add anything over just owning the same stocks?). Survivorship (today's list) flatters
+every momentum line here, the core included.
