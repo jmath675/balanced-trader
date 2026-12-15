@@ -1,5 +1,5 @@
 #!/bin/bash
-# Research queue for the GitHub job. Outputs go to trader/research/ (committed). Edit and push to rerun. Run 2026-12-15c (Addendum 28 reproduction debug)
+# Research queue for the GitHub job. Outputs go to trader/research/ (committed). Edit and push to rerun. Run 2026-12-15d (Addendum 28 reproduction debug)
 set -x
 S=skills/balanced-backtest/scripts
 O=trader/research; mkdir -p $O
