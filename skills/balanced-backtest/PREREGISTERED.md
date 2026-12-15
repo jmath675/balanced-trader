@@ -539,3 +539,10 @@ core in both windows, and max drawdown no more than 5 points deeper in either wi
 plausible: a pass earns a forward paper track only and never changes paper, auto, orders or the live account. Timing books are also
 compared with ew500_w (does the indicator add anything over just owning the same stocks?). Survivorship (today's list) flatters
 every momentum line here, the core included.
+
+### Addendum 28, first run (2026-12-15, `trader/research/ghtraders_first`): reproduction check FAILED as written
+core 587.5% vs add25's committed fw_u500_etf 602.9% (10y) and 218.7% vs 219.7% (5y). The code matches grid2 exactly on synthetic data
+(`test_ghtraders.py`: `test_core_equals_grid2_fw_u500_etf`); daily returns differ on only 6 days per window, i.e. the price caches were
+re-downloaded/refreshed since Addendum 25 (Yahoo revisions). Deviation, recorded before the rerun: run grid2 on the SAME cache in the
+same job and use that as the reference. No line or parameter is changed. First-run ordering (for the record): no overlay or standalone
+passed the rule in either window; best overlays o_rsi (584.0 / 214.0) and o_invvol (492.3, Sharpe 0.966 / 172.4).
