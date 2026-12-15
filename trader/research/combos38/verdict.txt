@@ -1,0 +1,37 @@
+Addendum 38 verdict (cells at w = 20%; 126 non-always cells in both windows)
+
+F1 FAMILY TIMING: statistic 1 = non-always cells passing RULE34 in BOTH windows; statistic 2 = mean 10y in-condition weekly t-stat.
+  Null: 200 joint circular shifts, seed 38. One shift per window per draw (the windows have different lengths, so s10 in [52, L10-52] and
+  s5 in [52, L5-52] are drawn from the same RNG, in that order), applied to all conditions at once in that window.
+  The observed count is recomputed at WEEKLY granularity (same footing as the shifted null); the p-value uses that count.
+  count: observed weekly 23 (daily-based 22), null mean 1.44, max 14, p = 0.000
+  mean t: observed -0.330, null mean -0.670, p = 0.030
+  F1: SUPPORTED
+
+F2 COMBINATION VALUE: combination beats all its parents (daily combined-book return, same condition), 80 cells.
+  10y 16 (coin-flip expectation 40, P(>=) 1.000); 5y 16 (40, 1.000); both 11 (20, 0.995)  [binomial; cells correlated: indicative]
+
+RULE34 in both windows (daily): 22 cells; PROMISING (RULE34 both + placebo >= 0.90 + F2 both for combinations): 13
+  PROMISING cells
+    BETA.dd10            placebo 0.92 F2 1/1 DSR144 0.002052
+    BETA.dd10_vixfall    placebo 0.956 F2 1/1 DSR144 0.006163
+    LOW.dd10             placebo 0.998 F2 1/1 DSR144 0.004532
+    LOW.dd10_turn        placebo 0.982 F2 1/1 DSR144 0.007255
+    LOW.dd10_vixfall     placebo 1.0 F2 1/1 DSR144 0.019381
+    DD.dd10_vixfall      placebo 0.982 F2 1/1 DSR144 0.002417
+    REV.dd10             placebo 0.966 F2 1/1 DSR144 0.002648
+    REV.dd10_turn        placebo 0.96 F2 1/1 DSR144 0.008059
+    REV.dd10_vixfall     placebo 1.0 F2 1/1 DSR144 0.018579
+    REV.credit           placebo 0.92 F2 1/1 DSR144 0.002308
+    C2.dd10              placebo 0.992 F2 1/1 DSR144 0.006556
+    C2.dd10_turn         placebo 0.978 F2 1/1 DSR144 0.013131
+    C2.dd10_vixfall      placebo 1.0 F2 1/1 DSR144 0.021801
+
+WALK-FORWARD (descriptive, 10y weekly books): year, best-to-date cell, its return, core, #trailing-RULE34 cells, their equal-weight return
+  2020 REV.calm               +63.7% core   +70.5%    8 cells   +72.9%
+  2021 DD.dd10_vixfall        +13.7% core   +13.7%   15 cells   +13.6%
+  2022 DD.dd10_vixfall        -15.2% core   -11.6%   15 cells   -13.5%
+  2023 C1.dd10_vixfall        +20.3% core   +20.4%   13 cells   +21.7%
+  2024 C1.dd10_vixfall        +40.2% core   +40.2%   23 cells   +40.2%
+  2025 C1.dd10_vixfall        +60.3% core   +58.2%   24 cells   +59.5%
+  2026 C1.dd10_vixfall        +15.7% core   +15.7%   26 cells   +15.5%
