@@ -1,0 +1,43 @@
+Addendum 34 verdict at w = 20%: SURVIVES = both halves of both windows beat the core, Sharpe >= core in both, maxDD within 3 points
+
+  sleeve.regime          10y h1 h2 S D 5y h1 h2 S D verdict
+  mom10.always           y y y y      y y N y      
+  mom10.vix25            y y y y      N y y y      
+  mom10.dd10             y N N y      N N N y      
+  mom10.bear200          y N y y      N y N y      
+  rev20.always           N N N N      y N N N      
+  rev20.vix25            N y N y      y y y y      
+  rev20.dd10             y y y y      y y y y      SURVIVES
+  rev20.bear200          y N N y      N y N y      
+  crashdip.always        N N N y      N N N y      
+  crashdip.vix25         y N N y      y N N y      
+  crashdip.dd10          y y y y      N y N y      
+  crashdip.bear200       N y N y      N y N y      
+  preearn.always         N N N y      N N N y      
+  preearn.vix25          N N N y      N N N y      
+  preearn.dd10           N N N y      N y y y      
+  preearn.bear200        N N N N      N y N y      
+  newsgap.always         N N N y      N N N y      
+  newsgap.vix25          N N N y      N N N y      
+  newsgap.dd10           y N N y      N N N y      
+  newsgap.bear200        N N N y      N N N y      
+  ipo.always             N N N N      N N N N      
+  ipo.vix25              N y N N      N y y y      
+  ipo.dd10               y y y y      N y y y      
+  ipo.bear200            N N N N      N y N y      
+  small.always           y N N y      N N N y      
+  small.vix25            y N N y      y N N y      
+  small.dd10             N N N y      N N N y      
+  small.bear200          N N N y      N N N y      
+  mega.always            N y N y      N y N y      
+  mega.vix25             y y y y      N y y y      
+  mega.dd10              y y y y      N y N y      
+  mega.bear200           y y y y      N y y y      
+  beta.always            N N N N      y N N N      
+  beta.vix25             y N N y      N N N y      
+  beta.dd10              y y y y      y y y y      SURVIVES
+  beta.bear200           N y N N      y y y y      
+
+Survivors: rev20.dd10, beta.dd10
+  rev20.dd10 10y DSR N=36 0.114319, N=136 0.046269 -> could be luck
+  beta.dd10 10y DSR N=36 0.093642, N=136 0.036333 -> could be luck
