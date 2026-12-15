@@ -286,7 +286,7 @@ def simulate(data, idx, cal, etfs, lines=LINES):
     P = {x: mo.Port(E, SLIP) for x in lines}
     U = {x: mo.Port(E, SLIP) for x in lines if x == "core" or x.startswith("o_")}
     cv = {x: [E] for x in lines}; cu = {x: [] for x in U}
-    pend, uni, nweek = {}, [], 0
+    pend, uni, nweek = {}, None, 0
     wk = lambda d: dt.date.fromisoformat(d).isocalendar()[:2]
     for k, t in enumerate(cal):
         for x in lines:
@@ -307,7 +307,7 @@ def simulate(data, idx, cal, etfs, lines=LINES):
         w_end = k == 0 or wk(nx) != wk(t)
         if not (m_end or w_end):
             continue
-        if m_end or not uni:
+        if m_end or uni is None:       # as grid2: refreshed at month-end only, even if empty at the start (short history)
             snap, dv = mo.snapshot(data, t), mo.dollar_volumes(data, t)
             uni = [x[0] for x in sorted(snap, key=lambda x: -dv.get(x[0], 0.0)) if x[0] not in etfs][:mo.LARGE_N]
         nweek += 1
@@ -323,7 +323,7 @@ def simulate(data, idx, cal, etfs, lines=LINES):
                     clen[s] = sc
         for x in lines:
             if x in U:
-                raw = {s: 1.0 / TOP for s in ranked[:TOP]} if x == "core" else overlay_pick(x, ranked, ind, data, t, clen)
+                raw = {s: 1.0 / len(ranked[:TOP]) for s in ranked[:TOP]} if x == "core" else overlay_pick(x, ranked, ind, data, t, clen)
                 sc = mo.vol_scale([E] + cu[x]); tf = {s: sc * w for s, w in raw.items()}
                 if sc < 1:
                     tf[mo.SPX] = tf.get(mo.SPX, 0) + 1 - sc

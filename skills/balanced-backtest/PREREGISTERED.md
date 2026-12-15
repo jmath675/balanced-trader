@@ -546,3 +546,8 @@ core 587.5% vs add25's committed fw_u500_etf 602.9% (10y) and 218.7% vs 219.7% (
 re-downloaded/refreshed since Addendum 25 (Yahoo revisions). Deviation, recorded before the rerun: run grid2 on the SAME cache in the
 same job and use that as the reference. No line or parameter is changed. First-run ordering (for the record): no overlay or standalone
 passed the rule in either window; best overlays o_rsi (584.0 / 214.0) and o_invvol (492.3, Sharpe 0.966 / 172.4).
+Rerun with the same-cache reference still FAILED (10y core 587.5% vs grid2 602.3%). Cause found (`research/core_diff.py`,
+`trader/research/core_diff_*.log`): at each window's start no stock yet has 253 bars, so the top-500 list is empty and only ETFs are
+ranked. grid2 keeps that empty list until the first month-end; ghtraders re-built it each week, so it switched to stocks two weeks
+early. Fixed to grid2's behaviour (also: equal weight = 1/number of picks when fewer than 20 rank), with a regression test. These are
+fixes to the rebuild only; no strategy line or parameter changed. The live core's published figures include those ETF-only first weeks.

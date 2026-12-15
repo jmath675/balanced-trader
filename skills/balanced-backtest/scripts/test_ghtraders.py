@@ -69,7 +69,10 @@ class ReproducesGrid2(unittest.TestCase):
             os.makedirs(os.path.join(d, "cache"))
             syms = ["S%d" % i for i in range(30)] + ["XLK", "GLD"]
             for i, s in enumerate(syms):
-                json.dump(walk(n, i, drift=0.0001 * (i % 9)), open(os.path.join(d, "cache", s + ".json"), "w"))
+                b = walk(n, i, drift=0.0001 * (i % 9))
+                if not s.startswith("X") and s != "GLD":      # stocks reach 253 bars ~8 sessions after the start, ETFs have more
+                    b = {k: v[260 - 245:] for k, v in b.items()}
+                json.dump(b, open(os.path.join(d, "cache", s + ".json"), "w"))
             json.dump(walk(n, 99, drift=0.0003, start=4000.0, vol=1e9), open(os.path.join(d, "cache", "%5EGSPC.json"), "w"))
             open(os.path.join(d, "universe.txt"), "w").write("\n".join(syms[:-2]) + "\n")
             cal = dates(n)
