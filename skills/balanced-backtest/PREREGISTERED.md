@@ -568,3 +568,24 @@ NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either windo
 Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
 open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
 remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.
+
+## Addendum 29 (2026-12-15): university research ideas vs the live core, EXPLORATORY (written before any run)
+Source survey: `research` thread, university_resources.md (project files). Script: `scripts/academic.py` (stdlib; reuses the Addendum 28
+engine `ghtraders.simulate`, so `core` is the same fw_u500_etf rebuild). Same engine, costs, universe and windows as Addendum 28:
+10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and 5y 2022-11-30 -> 2026-11-20 (split 2024-11-29).
+Overlays on the core (same dial, ETFs, weekly timing; only the ranking changes; parameters are the papers' defaults, fixed now):
+- `o_hi52` George & Hwang (J. Finance 2004): rank the names that have a residual score by close / highest close of the last 252
+  sessions (ties keep residual order); hold the top 20.
+- `o_fip` Da, Gurun & Warachka (RFS 2014) "frog in the pan": of the top 40 by residual momentum, hold the 20 with the lowest
+  information discreteness ID = sign(return t-252..t-21) x (share of down days - share of up days) over the same window.
+Rule (fixed now, as Addendum 28): an overlay BEATS THE CORE only if it beats core's return in both halves of BOTH windows, has Sharpe >=
+core in both windows, and max drawdown no more than 5 points deeper in either window. Two lines: a pass earns a forward paper track
+only and never changes paper, auto, orders or the live account. Survivorship (today's list) flatters every line, the core included.
+Diagnostics (no pass rule; reported, change nothing):
+- Factor regression (Ken French data library, daily FF5 + momentum, downloaded in the job): OLS of each line's daily excess return,
+  Newey-West 5 lags. Question: is the core's return alpha, or exposure to market + momentum that a cheap factor fund also gives?
+  Reading fixed now: FF5+Mom alpha t-stat >= 2 = "alpha beyond the standard factors"; below 2 = "explained by factor exposure".
+  The French files lag by about a month, so the regression covers the overlap only (dates printed).
+- Deflated Sharpe (Bailey & Lopez de Prado 2014) of core's daily return over the S&P 500. Trial-Sharpe variance from this run's lines
+  plus Addendum 28's 14 lines in the same window. Headline N = 100 tries (a round count of variants tried across Addenda 1-29);
+  N = 25 and 400 shown for sensitivity. DSR >= 0.95 = "core's edge over the S&P survives the multiple-testing haircut".
