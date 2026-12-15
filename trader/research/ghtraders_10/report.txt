@@ -1,0 +1,43 @@
+Addendum 28: GitHub traders vs the live core, 2017-11-30 -> 2026-11-20, halves split 2022-11-30, $10k each, ETFs loaded 40
+
+line                 ret%   half1%   half2%  sharpe   maxdd% aftertax% turnover/y    costs$
+core                602.3    120.0    219.2   0.945    -35.9     298.6      18.8x      2484
+o_clenow_rank       267.3     69.0    117.3   0.633    -47.5     151.0      13.0x      1212
+o_clenow_filt       196.7     30.8    126.9   0.653    -32.9     113.5      25.4x      1810
+o_invvol            500.5    120.2    172.8   0.972    -30.2     255.8      26.2x      3163
+o_macd              151.8     28.3     96.4   0.541    -37.7      91.1      36.8x      2557
+o_sar               149.8     66.5     50.0   0.534    -34.5      87.6      50.7x      3979
+o_ao                257.3     67.7    113.1   0.697    -35.1     144.6      31.5x      2664
+o_rsi               600.5    123.7    213.2   0.938    -34.3     295.1      24.6x      3239
+s_som                93.9     44.1     34.5   0.480    -24.6      54.3      11.7x       759
+s_te                243.6    109.3     64.2   0.587    -40.0     137.4       9.2x       928
+s_macd               74.0     29.9     33.9   0.421    -31.6      45.5      33.4x      2043
+s_sar                46.5     18.1     24.0   0.317    -36.5      27.9      48.5x      2663
+s_ao                 78.5     35.7     31.5   0.438    -31.1      48.3      27.6x      1721
+s_rsi                74.7     36.3     28.1   0.388    -41.8      44.0      10.1x       634
+ew500_w             117.0     45.3     49.3   0.516    -39.3      69.4       3.2x       218
+spx                 161.0     54.1     69.4   0.658    -33.9      94.0                     
+
+Reproduction: core 602.3% vs committed fw_u500_etf 602.3% -> OK
+
+Rule inside this window (both halves > core, Sharpe >= core, maxDD within 5 points): h1 h2 sharpe dd
+  o_clenow_rank   N N N N  
+  o_clenow_filt   N N N y  
+  o_invvol        y N y y  
+  o_macd          N N N y  
+  o_sar           N N N y  
+  o_ao            N N N y  
+  o_rsi           y N N y  
+  s_som           N N N y  
+  s_te            N N N y  
+  s_macd          N N N y  
+  s_sar           N N N y  
+  s_ao            N N N y  
+  s_rsi           N N N N  
+  ew500_w         N N N y  
+
+Timing books vs ew500_w (same stocks, no indicator): return / Sharpe
+  s_macd        -43.0 pts  -0.095
+  s_sar         -70.5 pts  -0.198
+  s_ao          -38.5 pts  -0.078
+  s_rsi         -42.3 pts  -0.127

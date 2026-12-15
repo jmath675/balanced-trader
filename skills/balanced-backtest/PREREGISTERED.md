@@ -507,3 +507,64 @@ Window = sessions 2024-01-02 .. 2024-03-28 (61 sessions; 2024-03-29 was a market
 - Verdict: UNVERIFIED, as fixed in advance. The returns are reachable by luck on a single run. The baselines don't match standard data, and the
   annualized figures don't follow from the cumulative ones. Nothing from TradingAgents' trading logic is adopted. Only the engineering ideas
   are (REVIEW state, signal_score.py, LOOKAHEAD.md).
+## Addendum 28 (2026-12-15): open-source GitHub traders vs the live core, EXPLORATORY (written before any run)
+Question: do popular open-source trading strategies on GitHub beat the live core (res_etf_w = grid2 `fw_u500_etf`), and is any of
+their indicators worth borrowing? Script: `scripts/ghtraders.py` (stdlib, own code; the sources were read, not imported).
+Sources: Clenow "Stocks on the Move" as implemented in GGabriele/momentum and mcf-long-short/stocks-momentum-strategy; Clenow's
+"Trading Evolved" equity momentum model (zipline example code); je-suis-tm/quant-trading (MACD, Parabolic SAR, Awesome Oscillator,
+RSI). Not tested, with reason: virattt/ai-hedge-fund (LLM personas + PEAD; LLMs can know the outcome, PEAD already failed Addendum 4
+and is retested in Addendum 26), TradingAgents (Addendum 27), FinRL / qlib (trained ML models: needs a separate walk-forward design),
+freqtrade and jesse (crypto), pair trading / London breakout / dual thrust (intraday or FX).
+
+Same engine as the core for every line: $10k, 0.05% per side, signal at the close, fill at the next open, today's stock list,
+top 500 stocks by 50-day dollar volume refreshed at month-end. Windows: 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and
+5y 2022-11-30 -> 2026-11-20 (split 2024-11-29).
+Lines (parameters fixed now, the authors' defaults):
+- `core`: rebuild of fw_u500_etf (weekly, residual top 20 with the 41 ETFs competing, 25% vol dial into the S&P).
+  REPRODUCTION CHECK: within 1.0 point of add25's committed fw_u500_etf return in each window, else every overlay result is void.
+- Overlays on the core (same dial, ETFs, weekly timing; only the named piece changes; dropped picks are refilled from the next rank):
+  `o_clenow_rank` rank by Clenow's 90-session exponential-regression slope (annualized) x R^2 instead of residual momentum;
+  `o_clenow_filt` drop picks closing below their 100-day average or with a one-day move over 15% in the last 90 sessions;
+  `o_invvol` the same 20 picks weighted by inverse 20-day volatility instead of equally;
+  `o_macd` drop picks with 10-day average < 21-day average; `o_sar` drop picks with Parabolic SAR (0.02/0.02/0.20) above the close;
+  `o_ao` drop picks with Awesome Oscillator (5 vs 34-day average of the high-low midpoint) < 0; `o_rsi` drop picks with RSI(14) > 70.
+- Standalones (stocks only, no ETFs, no dial): `s_som` Stocks on the Move (weekly; buy only when the S&P closes above its 200-day
+  average; rank by the 90-session Clenow score among names above their 100-day average with no 15% move; hold while in the top 100;
+  size = 0.1% of equity per 20-day ATR; resize every second week; leftover cash stays cash). `s_te` Trading Evolved (month-end;
+  125-session score; sell below 40; fill to 30 names scoring above 40; inverse 20-day-volatility weights).
+  Timing books (weekly, equal weight across the top-500 stocks whose signal is long, cash if none): `s_macd`, `s_sar`, `s_ao`,
+  `s_rsi` (long after RSI(14) < 30 until RSI(14) > 70). Control `ew500_w`: all top-500 stocks equal weight, weekly.
+Rule (fixed now): an overlay or standalone BEATS THE CORE only if it beats core's return in both halves of BOTH windows, has Sharpe >=
+core in both windows, and max drawdown no more than 5 points deeper in either window. 15 lines are tested, so a lucky pass is
+plausible: a pass earns a forward paper track only and never changes paper, auto, orders or the live account. Timing books are also
+compared with ew500_w (does the indicator add anything over just owning the same stocks?). Survivorship (today's list) flatters
+every momentum line here, the core included.
+
+### Addendum 28, first run (2026-12-15, `trader/research/ghtraders_first`): reproduction check FAILED as written
+core 587.5% vs add25's committed fw_u500_etf 602.9% (10y) and 218.7% vs 219.7% (5y). The code matches grid2 exactly on synthetic data
+(`test_ghtraders.py`: `test_core_equals_grid2_fw_u500_etf`); daily returns differ on only 6 days per window, i.e. the price caches were
+re-downloaded/refreshed since Addendum 25 (Yahoo revisions). Deviation, recorded before the rerun: run grid2 on the SAME cache in the
+same job and use that as the reference. No line or parameter is changed. First-run ordering (for the record): no overlay or standalone
+passed the rule in either window; best overlays o_rsi (584.0 / 214.0) and o_invvol (492.3, Sharpe 0.966 / 172.4).
+Rerun with the same-cache reference still FAILED (10y core 587.5% vs grid2 602.3%). Cause found (`research/core_diff.py`,
+`trader/research/core_diff_*.log`): at each window's start no stock yet has 253 bars, so the top-500 list is empty and only ETFs are
+ranked. grid2 keeps that empty list until the first month-end; ghtraders re-built it each week, so it switched to stocks two weeks
+early. Fixed to grid2's behaviour (also: equal weight = 1/number of picks when fewer than 20 rank), with a regression test. These are
+fixes to the rebuild only; no strategy line or parameter changed. The live core's published figures include those ETF-only first weeks.
+
+## Results of Addendum 28 (`trader/research/ghtraders_10`, `ghtraders_5`; core reproduces grid2 exactly: 602.3% / 219.7%)
+NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either window.
+- Closest: `o_rsi` (skip picks with RSI > 70): 10y +600.5% vs +602.3% (Sharpe 0.938 vs 0.945), 5y +215.0% vs +219.7%; adds turnover
+  (24.6x vs 18.8x a year). Skipping "overbought" names does nothing useful for a momentum book.
+- `o_invvol` (Clenow-style inverse-volatility weights): shallower drawdowns (10y -30.2% vs -35.9%; 5y -19.7% vs -22.7%) and 10y Sharpe
+  0.972 vs 0.945, but 100 points less return over 10y (+500.5%) and 46 less over 5y (+173.4%; Sharpe 1.251 vs 1.265). A risk-first
+  trade-off, not a profit gain; it fails half 2 in both windows.
+- Short-term trend filters hurt badly: MACD +151.8% / +99.2%, SAR +149.8% / +50.5%, AO +257.3% / +118.9%, Clenow's 100-day/gap filter
+  +196.7% / +128.3%. They sell strong names on ordinary pullbacks and raise turnover to 25-51x a year.
+- Ranking by Clenow's regression score instead of residual momentum: +267.3% / +121.7%, deeper drawdown (-47.5% / -32.9%).
+- Standalones: Stocks on the Move +93.9% / +39.3%, Trading Evolved +243.6% / +75.5% (the only one above the S&P's +161.0% over 10y, but
+  below it over 5y: +69.4%). The je-suis-tm timing books all trail just owning the same 500 stocks (ew500_w) by 39-71 points over 10y
+  and 17-25 over 5y, and trail the S&P in both windows.
+Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
+open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
+remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.
