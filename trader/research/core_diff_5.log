@@ -1,4 +1,23 @@
 done trader/grid2 etfs 40
+grid2 residual calls:
+  ('2022-12-02', 0, [], [], [], [])
+  ('2022-12-02', 0, [], [], [], [])
+  ('2022-12-02', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'DBC', 'USO', 'EWZ'], [31.64, 28.028, 17.952, 17.646, 17.25])
+  ('2022-12-09', 0, [], [], [], [])
+  ('2022-12-09', 0, [], [], [], [])
+  ('2022-12-09', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'DBC', 'USO', 'XLI'], [31.82, 28.166, 17.432, 16.652, 16.522])
+  ('2022-12-15', 0, [], [], [], [])
+  ('2022-12-15', 0, [], [], [], [])
+  ('2022-12-15', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'DBC', 'USO', 'MDY'], [33.619, 29.893, 18.685, 17.016, 16.095])
+  ('2022-12-16', 0, [], [], [], [])
+  ('2022-12-16', 0, [], [], [], [])
+  ('2022-12-16', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'DBC', 'USO', 'MDY'], [32.261, 29.043, 17.667, 16.227, 15.715])
+  ('2022-12-23', 0, [], [], [], [])
+  ('2022-12-23', 0, [], [], [], [])
+  ('2022-12-23', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'XLI', 'DBC', 'MDY'], [32.591, 28.116, 17.831, 14.512, 13.876])
+  ('2022-12-30', 500, ['TSLA', 'AAPL', 'AMZN'], ['HST', 'WY', 'CPRI'], ['MPC', 'GPC', 'MCK', 'XOM', 'MRK'], [39.449, 36.628, 36.035, 34.608, 34.196])
+  ('2022-12-30', 1000, ['TSLA', 'AAPL', 'AMZN'], ['GNTX', 'NXH', 'CRC'], ['STNG', 'MPC', 'TKO', 'CNR', 'GPC'], [46.136, 39.449, 37.39, 36.63, 36.628])
+  ('2022-12-30', 540, ['TSLA', 'AAPL', 'AMZN'], ['IEF', 'HYG', 'TIP'], ['MPC', 'GPC', 'MCK', 'XOM', 'MRK'], [39.449, 36.628, 36.035, 34.608, 34.196])
 grid2 ports with same rebalance count: 6 of 18 ; ghtraders rebalances 13
 port: 6 differing rebalances; first: [('2022-12-01', ['DBC', 'EWU', 'EWZ', 'GDX', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XLY', 'XOP']), ('2022-12-05', ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP']), ('2022-12-12', ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP']), ('2022-12-19', ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DINO', 'GPC', 'HWM', 'LW', 'MCK', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'STLD', 'VLO', 'XLE', 'XOM'])]
 port: 6 differing rebalances; first: [('2022-12-01', ['DBC', 'EWU', 'EWZ', 'GDX', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XLY', 'XOP']), ('2022-12-05', ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP']), ('2022-12-12', ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP']), ('2022-12-19', ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DINO', 'GPC', 'HWM', 'LW', 'MCK', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'STLD', 'VLO', 'XLE', 'XOM'])]
@@ -6,3 +25,13 @@ port: 13 differing rebalances; first: [('2022-12-01', ['DBC', 'EWU', 'EWZ', 'GDX
 port: 13 differing rebalances; first: [('2022-12-01', ['DBC', 'EWU', 'EWZ', 'GDX', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XLY', 'XOP']), ('2022-12-05', ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP']), ('2022-12-12', ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP']), ('2022-12-19', ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DINO', 'GPC', 'HWM', 'LW', 'MCK', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'STLD', 'VLO', 'XLE', 'XOM'])]
 port: 2 differing rebalances; first: [('2022-12-19', ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DBC', 'DINO', 'EWU', 'EWZ', 'GDX', 'GLD', 'GPC', 'HWM', 'INDA', 'IWM', 'KRE', 'LW', 'MCK', 'MDY', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'SLV', 'STLD', 'USO', 'VLO', 'XBI', 'XLB', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOM', 'XOP']), ('2022-12-27', ['AFL', 'CAH', 'CI', 'CTVA', 'CVX', 'DBC', 'DINO', 'EWU', 'EWZ', 'FSLR', 'GDX', 'GLD', 'GPC', 'INDA', 'IWM', 'KRE', 'MCK', 'MDY', 'MET', 'MPC', 'MRK', 'OXY', 'PBF', 'PFG', 'SLV', 'SMH', 'SQM', 'STLD', 'USO', 'VLO', 'XLB', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOM', 'XOP'])]
 port: 2 differing rebalances; first: [('2022-12-19', ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DBC', 'DINO', 'EWU', 'EWZ', 'GDX', 'GLD', 'GPC', 'HWM', 'INDA', 'IWM', 'KRE', 'LW', 'MCK', 'MDY', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'SLV', 'STLD', 'USO', 'VLO', 'XBI', 'XLB', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOM', 'XOP']), ('2022-12-27', ['AFL', 'CAH', 'CI', 'CTVA', 'CVX', 'DBC', 'DINO', 'EWU', 'EWZ', 'FSLR', 'GDX', 'GLD', 'GPC', 'INDA', 'IWM', 'KRE', 'MCK', 'MDY', 'MET', 'MPC', 'MRK', 'OXY', 'PBF', 'PFG', 'SLV', 'SMH', 'SQM', 'STLD', 'USO', 'VLO', 'XLB', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOM', 'XOP'])]
+ghtraders residual calls:
+  ('2022-12-02', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'DBC', 'USO', 'EWZ'], [31.64, 28.028, 17.952, 17.646, 17.25])
+  ('2022-12-09', 40, ['XLK', 'XLF', 'XLE'], ['IEF', 'HYG', 'TIP'], ['XLE', 'XOP', 'DBC', 'USO', 'XLI'], [31.82, 28.166, 17.432, 16.652, 16.522])
+  ('2022-12-16', 540, ['TSLA', 'AAPL', 'NVDA'], ['IEF', 'HYG', 'TIP'], ['PBF', 'MPC', 'GPC', 'MCK', 'XOM'], [40.028, 39.975, 37.906, 37.688, 35.149])
+  ('2022-12-23', 540, ['TSLA', 'AAPL', 'NVDA'], ['IEF', 'HYG', 'TIP'], ['MPC', 'GPC', 'MCK', 'PBF', 'XOM'], [41.826, 40.078, 38.444, 37.962, 35.531])
+  ('2022-12-30', 540, ['TSLA', 'AAPL', 'AMZN'], ['IEF', 'HYG', 'TIP'], ['MPC', 'GPC', 'MCK', 'XOM', 'MRK'], [39.449, 36.628, 36.035, 34.608, 34.196])
+DIFF 2022-12-19 grid2: ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP'] ghtraders: ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DINO', 'GPC', 'HWM', 'LW', 'MCK', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'STLD', 'VLO', 'XLE', 'XOM']
+DIFF 2022-12-27 grid2: ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'SMH', 'USO', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP'] ghtraders: ['AFL', 'CAH', 'CI', 'CTVA', 'CVX', 'DINO', 'FSLR', 'GPC', 'MCK', 'MET', 'MPC', 'MRK', 'OXY', 'PBF', 'PFG', 'SQM', 'STLD', 'VLO', 'XLE', 'XOM']
+DIFF 2022-12-19 grid2: ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'USO', 'XBI', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP'] ghtraders: ['AFL', 'CAH', 'CI', 'COP', 'CVX', 'DINO', 'GPC', 'HWM', 'LW', 'MCK', 'MET', 'MPC', 'OXY', 'PBF', 'PFG', 'RJF', 'STLD', 'VLO', 'XLE', 'XOM']
+DIFF 2022-12-27 grid2: ['DBC', 'EWU', 'EWZ', 'GDX', 'GLD', 'INDA', 'IWM', 'KRE', 'MDY', 'SLV', 'SMH', 'USO', 'XLB', 'XLE', 'XLF', 'XLI', 'XLP', 'XLU', 'XLV', 'XOP'] ghtraders: ['AFL', 'CAH', 'CI', 'CTVA', 'CVX', 'DINO', 'FSLR', 'GPC', 'MCK', 'MET', 'MPC', 'MRK', 'OXY', 'PBF', 'PFG', 'SQM', 'STLD', 'VLO', 'XLE', 'XOM']
