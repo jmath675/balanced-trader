@@ -1,0 +1,7 @@
+EQUITY SUMMARY SCORE forward test, Addendum ESS (shadow) | 0 snapshots recorded, 0 months usable
+month asof    names | IC21   IC63  | top-minus-bottom 21 / 63 | res_spx picks <=3.0 minus rest (21) [n low/rest]
+
+21 sessions: 0 months with full returns so far (need 3 to show, 12 to judge)
+63 sessions: 0 months with full returns so far (need 3 to show, 12 to judge)
+
+VERDICT: too early: 0 of 12 months have 63-session returns. No conclusions yet.
