@@ -1,4 +1,4 @@
-import json, os, random, shutil, tempfile, unittest
+import os, random, shutil, tempfile, unittest
 import ta_check as tc
 from test_momentum import write_cache
 

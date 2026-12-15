@@ -22,7 +22,7 @@ jobs:
       - name: fill in any missing prices (cached files are kept as they are)
         run: python skills/balanced-scanner/scripts/scan.py scan --range 5y --workers 4 --cache-hours 100000 > /dev/null
       - name: unit tests
-        run: python -m unittest discover -s skills/balanced-backtest/scripts
+        run: python run_tests.py
       - name: TradingAgents claim check (Addendum 27)
         run: python skills/balanced-backtest/scripts/ta_check.py
       - name: score the paper signals

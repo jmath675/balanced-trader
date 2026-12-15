@@ -8,7 +8,7 @@ Signals in the top-500 stocks: CEO / officer / director buys ($25k+), House buys
 Baseline: a buy of every top-500 stock on the first session of each month (no signal). Best settings are chosen before 2025-06-04
 and checked after. Stops are checked on daily highs/lows (a stop is assumed hit first when both are touched the same day).
 """
-import argparse, bisect, csv, os, random, statistics as S, sys
+import argparse, bisect, csv, os, statistics as S, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import momentum as mo, dips, investors as iv, congress as cg
 

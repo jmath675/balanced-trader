@@ -55,8 +55,11 @@ The page reads only `trader\` results, never brokerage exports.
 
 ## Folders
 - `skills/`   editable source, one folder per skill
-- `packaged/` ready-to-install .skill files
+- `packaged/` ready-to-install .skill files (rebuild with `py packaged\build.py` after editing `skills/`)
 - `tests/`    notes from replay tests
+
+All offline tests (every skill, about 5 seconds): `py run_tests.py` from the repo root. GitHub runs them on every push
+and pull request (Actions > unit tests).
 
 ## Not included yet
 Broker execution (must always require an explicit yes), alerts, weekly review. Earnings and company-news (8-K) tracking exists as

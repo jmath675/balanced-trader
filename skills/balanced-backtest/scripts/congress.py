@@ -13,12 +13,11 @@ Positions are entered the session AFTER the filing date became known (no look-ah
 Writes trader/congress_bt/: report.txt, summary.csv, equity.csv, realized.csv (for aftertax.py --file), members_latest.csv.
 Limits: today's stock list, House only (Senate not included), handwritten filings skipped, amounts ignored. Not financial advice.
 """
-import argparse, bisect, csv, datetime as dt, io, json, math, os, sys
+import argparse, bisect, csv, datetime as dt, io, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import backtest as bt
-import metrics_extra as mx
 import momentum as mo
 
 STRATS = ["cong_top", "cong_all", "cong_spx"]
