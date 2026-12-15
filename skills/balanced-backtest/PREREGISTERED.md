@@ -706,3 +706,17 @@ Note: the verdict file's DSR labels say "N=36 / N=136" (printed by regime_sleeve
   check that fails if bars are not daily.
 - 35C: GDELT rejected the query ("Parentheses may only be used around OR'd statements") and rate-limited (HTTP 429). Query rewritten to the
   equivalent `Iran (war OR strike OR attack OR missile OR Israel OR "Strait of Hormuz") sourcelang:english`; pause 12 s, back-off 30 s x try.
+
+## Results of Addendum 35B (`trader/research/longhist35`; daily bars, separate job 2026-12-15 11:10 UTC)
+Window 1999-12-01 -> 2026-11-20, S&P price index +394.4% (1999-2012 +2.0%, 2013-2026 +384.5%), Sharpe 0.405, maxDD -56.8%.
+- PASSES (rule incl. beating sec_all in the same regime): `sec_loser3.dd10_turn` (+431.4%, halves 8.6 / 389.2, Sharpe 0.420, maxDD -56.5%;
+  weekly sleeve-minus-S&P when on +0.30% [+0.07, +0.54], n=169; DSR N=18 0.56), `sec_loser3.dd20` (+408.3%, DSR 0.20) and
+  `sec_loser3.dd10_vixfall` (+400.7%, DSR 0.13). All "could be luck" by DSR < 0.95, but dd10_turn is the first line in this repo whose
+  in-regime weekly interval excludes zero over 27 years. Reading: once the S&P is 10%+ off its high AND closes back above its 10-day average,
+  20% in the 3 sector funds that fell most over the last 20 sessions added about +37 points over 27 years (+1.4 points a year at most).
+- Highest-beta sectors (sec_beta3) did not help; buying at a VIX spike hurt every sleeve (sec_loser3.vixspike +371.9%, sec_all +387.8%).
+- Sectors in dd10 weeks (mean weekly return minus S&P): consumer discretionary XLY +0.23% [+0.04, +0.43] (the only interval above zero),
+  utilities XLU -0.15% [-0.42, +0.11]; in the 8 weeks after a spell ends, tech XLK +0.20% [-0.11, +0.52], energy XLE -0.28%. No sector is a
+  reliable "drawdown mover" on its own; which sector leads changes by episode (2000-03 tech -26.8 points; 2008-09 financials -16.2, energy
+  -14.3; 2020 tech +6.6, energy -9.1; 2022 energy +15.4, discretionary -13.7; 2025-04 tech +5.4, energy -7.5). That is why the "worst 3
+  sectors after the turn" rule works better than any fixed sector.
