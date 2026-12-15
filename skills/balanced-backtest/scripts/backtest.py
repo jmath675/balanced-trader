@@ -418,19 +418,6 @@ def write_outputs(out_dir, name, res, m):
     json.dump(m, open(os.path.join(out_dir, name + "_summary.json"), "w"), indent=2)
 
 
-class Tee:
-    def __init__(self, *streams):
-        self.streams = streams
-
-    def write(self, x):
-        for f in self.streams:
-            f.write(x)
-
-    def flush(self):
-        for f in self.streams:
-            f.flush()
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--days", type=int, default=120, help="trading days to test; 0 = as many as the cached history allows")

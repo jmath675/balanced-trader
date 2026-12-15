@@ -83,7 +83,7 @@ def main(argv=None):
             pend[c] = (nxt, {s: 1.0 / n for s in r[:n]})
     od = os.path.join(a.out_dir, a.name); os.makedirs(od, exist_ok=True)
     cols = {c: cv[c] for c in CFG}
-    rows, lines = [], []
+    lines = []
     core = None
     if a.core_file:
         cr = {r["date"]: float(r[a.core_col]) for r in csv.DictReader(open(a.core_file))}

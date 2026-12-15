@@ -16,7 +16,7 @@ day's high reaches it. A gap below the stop exits at the open. If one bar touche
 assumed to hit first. Otherwise exit at the close (one-day test). Optional --slippage-pct applies to every fill.
 Intraday order of events is not known from daily bars, so treat results as approximate.
 """
-import argparse, json, os, sys
+import argparse, json, os
 import scan
 
 

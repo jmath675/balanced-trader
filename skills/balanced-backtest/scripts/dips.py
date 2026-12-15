@@ -12,7 +12,7 @@ Trade: buy at the next open, sell at the close 20 sessions later; 10 slots of 10
 20 sessions; 0.05% per side. Headlines (Yahoo Finance RSS) are logged going forward only: no free news history exists to backtest them.
 Not financial advice.
 """
-import argparse, bisect, csv, datetime as dt, json, os, statistics as S, sys, xml.etree.ElementTree as ET
+import argparse, bisect, csv, json, os, statistics as S, sys, xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

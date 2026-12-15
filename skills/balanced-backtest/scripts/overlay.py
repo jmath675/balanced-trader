@@ -114,7 +114,6 @@ def main(argv=None):
             months.setdefault(m, []).append(x)
         ci = mo.mx.boot_mean([S.mean(v) for v in months.values()], 2000, 1) if months else {"lo": 0, "hi": 0}
         mean = S.mean(x for _, x, _, _ in done) if done else 0.0
-        at = (curve[-1] - pnl[-1] * ST_TAX) / curve[0] - 1          # sleeve profit taxed as short-term; base untaxed here
         ok[n] = (ci, sg, mean)
         lines.append("%-9s %7.1f%% %7.2f %6.1f%% | %8d | %+.2f%% [%+.2f%%, %+.2f%%] | %d%% | %.0f | sleeve adds %+.1f%% pre-tax, %+.1f%% after 33%%"
                      % (n, 100 * sg["ret"], sg["sharpe"], 100 * sg["dd"], len(done), 100 * mean, 100 * ci["lo"], 100 * ci["hi"],

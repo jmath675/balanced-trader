@@ -14,7 +14,7 @@ l500_combo (S&P + 35% vol target + top-40 hold buffer; the higher-risk option), 
 the S&P 500 benchmark buys the index at the same first open. Fills at the next session's open, 0.05% cost per side, fractional shares.
 State: trader/paper/state.json. History: trader/paper/ledger.csv (one row per update). Not financial advice.
 """
-import argparse, bisect, csv, datetime as dt, json, math, os, sys
+import argparse, bisect, csv, datetime as dt, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

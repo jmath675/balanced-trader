@@ -15,7 +15,7 @@ same window. Eligible: 253+ bars, price >= $5, 50-day volume >= 500,000 shares a
 The 95% intervals resample whole entry months. Nothing here changes the paper tracker or the live account.
 Writes trader/events/ (report.txt, summary.csv, events.csv). Not financial advice.
 """
-import argparse, bisect, csv, datetime as dt, json, math, os, sys, time
+import argparse, bisect, csv, datetime as dt, json, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
