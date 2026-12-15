@@ -71,8 +71,14 @@ def windows(a, b, months=3):
 def cmd_fetch(a):
     os.makedirs(a.out, exist_ok=True)
     rows, log, bad = {}, [], 0
-    t_end = time.time() + 25 * 60                          # hard 25-minute budget so the research job can't stall on GDELT
-    for s, e in windows(START, END):
+    t_end = time.time() + 40 * 60                          # hard 25-minute budget so the research job can't stall on GDELT
+    np_ = os.path.join(a.out, "news.csv")                  # keep days already saved by an earlier (rate-limited) run
+    if os.path.exists(np_):
+        for r in csv.DictReader(open(np_)):
+            rows[r["date"]] = [float(r["count"]), float(r["total"])]
+    for s, e in sorted(windows(START, END), reverse=True):   # newest first: the recent conflict period matters most
+        if any(d >= s.isoformat() and d <= e.isoformat() for d in rows):
+            continue
         if time.time() > t_end:
             bad += 1; log.append("time budget used up before %s" % s); continue
         q = {"query": QUERY, "mode": "timelinevolraw", "format": "json",

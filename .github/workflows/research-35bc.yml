@@ -1,5 +1,5 @@
 name: research 35B/35C (temporary)
-# One-off, research only: long-history sector funds and Iran news vs energy (Addendum 35). Remove after the run.
+# One-off, research only: Iran news vs energy (Addendum 35C), second pass for the windows GDELT rate-limited. Remove after the run.
 on:
   push:
     branches: ["claude/project-thread-m3t554"]
@@ -10,7 +10,7 @@ concurrency: research35bc
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,8 +19,6 @@ jobs:
       - name: run 35B and 35C
         run: |
           S=skills/balanced-backtest/scripts; O=trader/research; mkdir -p $O trader10/cache
-          python $S/longhist.py fetch --dir trader_long
-          python $S/longhist.py run --dir trader_long --start 1999-12-01 --end 2026-11-20 --half 2013-01-01 --out $O/longhist35
           python $S/news_vol.py fetch --out $O/news35
           python $S/news_vol.py fetch-prices --cache trader10/cache
           python $S/news_vol.py run --cache trader10/cache --out $O/news35
