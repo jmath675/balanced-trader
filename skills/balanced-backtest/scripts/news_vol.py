@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "balanced-scanner", "scripts")
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 QUERY = 'Iran (war OR strike OR attack OR missile OR Israel OR "Strait of Hormuz") sourcelang:english'   # GDELT allows () only around ORs
 START, END, HALF = "2017-01-01", "2026-11-20", "2022-01-01"
-PAUSE, TRIES, NBOOT, SEED = 12, 4, 2000, 35
+PAUSE, TRIES, NBOOT, SEED = 8, 3, 2000, 35
 PRICES = ["XLE", "XOP", "%5EOVX", "%5EGSPC"]
 
 
@@ -45,7 +45,7 @@ def get(url, log):
     for k in range(TRIES):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "balanced-trader-research"})
-            txt = urllib.request.urlopen(req, timeout=90).read().decode("utf-8", "replace")
+            txt = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
             try:
                 return parse_timeline(txt)
             except Exception:
@@ -54,7 +54,7 @@ def get(url, log):
         except Exception as ex:
             log.append("try %d failed: %s" % (k + 1, ex))
             print(log[-1])
-        time.sleep(30 * (k + 1))                           # GDELT answers 429 when called faster than ~1 per 5 s
+        time.sleep(20 * (k + 1))                           # GDELT answers 429 when called faster than ~1 per 5 s
     return None
 
 
@@ -71,7 +71,10 @@ def windows(a, b, months=3):
 def cmd_fetch(a):
     os.makedirs(a.out, exist_ok=True)
     rows, log, bad = {}, [], 0
+    t_end = time.time() + 25 * 60                          # hard 25-minute budget so the research job can't stall on GDELT
     for s, e in windows(START, END):
+        if time.time() > t_end:
+            bad += 1; log.append("time budget used up before %s" % s); continue
         q = {"query": QUERY, "mode": "timelinevolraw", "format": "json",
              "startdatetime": s.strftime("%Y%m%d") + "000000", "enddatetime": e.strftime("%Y%m%d") + "235959"}
         r = get(API + "?" + urllib.parse.urlencode(q), log)
