@@ -568,3 +568,48 @@ NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either windo
 Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
 open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
 remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.
+
+## Addendum 34 (2026-12-15): sub-strategies as sleeves next to the live core, always or only in a market regime, EXPLORATORY (written before any run)
+Numbering: open PR 4 uses 29-33 and open PR 12 uses 29, so this round is 34. Question (owner): can any earlier sub-plan, or a new idea
+(market-cap tilt, earnings reactions and pre-earnings drift, IPOs, buying dips, companies with notable news), run ALONGSIDE the live core
+(res_etf_w = grid2 `fw_u500_etf`) to raise return, either all the time or only in certain market conditions? Script: `scripts/regime_sleeves.py`
+(stdlib). Parameters come from the published rules (Lehmann 1990 / Nagel 2012 reversal; Frazzini & Lamont 2007 earnings-announcement
+premium; Gervais, Kaniel & Mingelgrin 2001 volume shocks; Daniel & Moskowitz 2016 rebounds; PR 4's Addendum 32 crash-dip selection;
+Addendum 24/25's c10_w), not from our data. Nothing here touches paper.py, auto.py, orders.py or the live account.
+
+Engine for every sleeve: $10k, signal at the close of t, fill at the next open, 0.05% per side, today's stock list. Universe = top 500
+stocks by 50-day dollar volume (momentum.py filters; ETFs excluded), refreshed at month-end. "Weekly" = each ISO week's last session.
+Sleeves (each a standalone book; parameters fixed now):
+- `mom10`  weekly residual-momentum (Addendum 8 score) top 10, equal weight. The Addendum 25 near miss (c10_w).
+- `rev20`  weekly: the 20 stocks with the lowest 5-session return minus the S&P's 5-session return, equal weight (buy the week's losers).
+- `crashdip` daily: close <= 75% of the close 3 sessions earlier -> buy next open, sell at the open 40 sessions after entry; 10 slots of
+           10% of the sleeve's value; deepest drops first when oversubscribed; one event per stock per 40 sessions; idle money in the S&P.
+- `preearn` past announcement days detected from volume: day D with volume >= 3x its prior 50-day average and the highest volume within
+           30 sessions either side. Predicted next report P = D + 364 calendar days (Frazzini & Lamont's one-year-earlier rule; only D at
+           least 330 days before the signal are used). Signal at close t when P is 5-9 calendar days after t; sell at the open of the second
+           session after P. 20 slots of 5%; one trade per stock per 40 sessions; idle money in the S&P.
+- `newsgap` daily: volume >= 3x prior 50-day average AND the day's return minus the S&P's >= +5% (an earnings beat, product launch or other
+           notable news, without needing a news feed) -> buy next open, sell at the open 20 sessions later; 20 slots of 5%, biggest
+           abnormal move first; one event per stock per 20 sessions; idle money in the S&P.
+- `ipo`    weekly: stocks whose first cached bar is 30+ days after the cache's first S&P bar (a listing; also catches spin-offs and ticker
+           changes), aged 21-252 sessions, close >= $5, average dollar volume since listing (up to 50 sessions) >= $15M; the 20 most traded,
+           equal weight; S&P if none.
+- `small`  weekly residual-momentum top 20 among dollar-volume ranks 501-1500 (market-cap tilt down; dollar volume stands in for size,
+           we have no point-in-time market caps).
+- `mega`   weekly residual-momentum top 10 among the 100 most traded stocks (market-cap tilt up).
+- `beta`   weekly: the 20 highest 252-session betas vs the S&P in the universe, equal weight (the momentum-crash "rebound" side).
+Regimes, read at each weekly signal close: `always`; `vix25` = VIX close > 25; `dd10` = S&P close at least 10% below its 252-session high;
+`bear200` = S&P close below its 200-day average.
+Combined book: at each weekly signal the money is reset to (1 - w) core + w sleeve when the regime is on, 100% core when off; buckets drift
+between signals; money moved between buckets costs 0.1% of the amount (sell + buy). Core = grid2 `fw_u500_etf` from the same job and cache.
+PRIMARY weight w = 20% (10% and 30% are reported, not the test). 9 sleeves x 4 regimes = 36 primary trials.
+Windows: 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and 5y 2022-11-30 -> 2026-11-20 (split 2024-11-29).
+Rule (fixed now). A sleeve x regime SURVIVES only if, at w = 20%, the combined book beats the core in both halves of BOTH windows, has Sharpe
+>= core in both windows, and max drawdown no more than 3 points deeper in either window. For any survivor we also report the deflated Sharpe
+ratio (Bailey & Lopez de Prado 2014) of its daily return over the core, with N = 36 and N = 136 (about 100 earlier tries in this repo); a
+survivor whose DSR is below 0.95 is labelled "could be luck". A survivor earns a forward paper track only, never a live change.
+Diagnostic (no pass/fail): for each sleeve and regime, mean weekly sleeve return minus core return in regime-on weeks, with a 95% bootstrap
+interval (2,000 resamples of weeks, seed 34), so "does it beat the core in those conditions?" is answered even when the full rule fails.
+Caveats fixed now: today's stock list flatters crashdip (failed companies vanish), ipo (failed listings vanish) and small most of all; a pass
+in those is an upper bound. Volume-detected report dates are approximate. Few independent regime episodes exist in 10 years (2018 Q4,
+2020, 2022, 2025, 2026), so regime results rest on a handful of events.
