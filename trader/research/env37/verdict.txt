@@ -1,10 +1,10 @@
 Addendum 34 verdict at w = 20%: SURVIVES = both halves of both windows beat the core, Sharpe >= core in both, maxDD within 3 points
 
   sleeve.regime          10y h1 h2 S D 5y h1 h2 S D verdict
-  curve_inv.etf          N N y y      N N y y      
-  curve_inv.stk          N N y y      N N y y      
-  curve_steep.etf        N N y y      N N y y      
-  curve_steep.stk        N N y y      N N y y      
+  curve_inv.etf          y N N y      N y N y      
+  curve_inv.stk          N N N y      N y N y      
+  curve_steep.etf        N N N y      N N N y      
+  curve_steep.stk        N y N y      N y N y      
   sahm.etf               N N y y      N N y y      
   sahm.stk               N N y y      N N y y      
   sahm_recover.etf       N N y y      N N y y      
@@ -17,8 +17,8 @@ Addendum 34 verdict at w = 20%: SURVIVES = both halves of both windows beat the 
   credit_ease.stk        N N y y      N N y y      
   infl_high.etf          N N y y      N N y y      
   infl_high.stk          N N y y      N N y y      
-  rate_shock.etf         N N y y      N N y y      
-  rate_shock.stk         N N y y      N N y y      
+  rate_shock.etf         y N y y      N y y y      
+  rate_shock.stk         N N N y      N y N y      
   fed_ease.etf           N N y y      N N y y      
   fed_ease.stk           N N y y      N N y y      
   fed_ease_up.etf        N N y y      N N y y      
@@ -42,15 +42,15 @@ Survivors: NONE
 
 HEADLINE (Addendum 37): candidate = passes test A AND one sleeve survives test B
   regime        category   A      B       plc     
-  curve_inv     recession  -      -       -       
-  curve_steep   recession  -      -       -       
+  curve_inv     recession  -      -       0.132   
+  curve_steep   recession  -      -       0.07    
   sahm          recession  -      -       -       
   sahm_recover  recession  -      -       -       
   claims        recession  -      -       -       
   credit_onset  credit     -      -       -       
   credit_ease   credit     -      -       -       
   infl_high     inflation  -      -       -       
-  rate_shock    inflation  -      -       -       
+  rate_shock    inflation  -      -       0.558   
   fed_ease      inflation  -      -       -       
   fed_ease_up   inflation  -      -       -       
   fed_tight     inflation  -      -       -       

@@ -23,10 +23,10 @@ Sleeves alone:
   stk:RIDE         68.9% Sharpe 0.956 maxDD -18.9%
 
   regime.sleeve           on%     ret%   half1%   half2%  sharpe  maxdd%  weekly sleeve-core when on
-  curve_inv.etf             0    219.7     93.7     65.1   1.265   -22.7  0
-  curve_inv.stk             0    219.7     93.7     65.1   1.265   -22.7  0
-  curve_steep.etf           0    219.7     93.7     65.1   1.265   -22.7  0
-  curve_steep.stk           0    219.7     93.7     65.1   1.265   -22.7  0
+  curve_inv.etf            52    188.1     74.0     65.6   1.210   -22.7  121 -0.48 [-0.92, -0.02]
+  curve_inv.stk            52    195.2     78.5     65.4   1.212   -22.7  121 -0.36 [-0.69, -0.03]
+  curve_steep.etf          25    204.3     93.7     57.1   1.254   -22.7  58 -0.51 [-1.35, +0.28]
+  curve_steep.stk          25    224.7     93.7     67.6   1.230   -24.7  58 +0.31 [-1.48, +2.02]
   sahm.etf                  0    219.7     93.7     65.1   1.265   -22.7  0
   sahm.stk                  0    219.7     93.7     65.1   1.265   -22.7  0
   sahm_recover.etf          0    219.7     93.7     65.1   1.265   -22.7  0
@@ -39,8 +39,8 @@ Sleeves alone:
   credit_ease.stk           0    219.7     93.7     65.1   1.265   -22.7  0
   infl_high.etf             0    219.7     93.7     65.1   1.265   -22.7  0
   infl_high.stk             0    219.7     93.7     65.1   1.265   -22.7  0
-  rate_shock.etf            0    219.7     93.7     65.1   1.265   -22.7  0
-  rate_shock.stk            0    219.7     93.7     65.1   1.265   -22.7  0
+  rate_shock.etf           29    216.0     85.1     70.7   1.274   -20.7  67 -0.11 [-0.68, +0.46]
+  rate_shock.stk           29    208.3     85.2     66.5   1.237   -22.0  67 -0.26 [-0.85, +0.40]
   fed_ease.etf              0    219.7     93.7     65.1   1.265   -22.7  0
   fed_ease.stk              0    219.7     93.7     65.1   1.265   -22.7  0
   fed_ease_up.etf           0    219.7     93.7     65.1   1.265   -22.7  0
