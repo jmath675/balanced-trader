@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "balanced-scanner", "scripts"))
 
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
-QUERY = '(Iran AND (war OR strike OR attack OR missile OR Israel OR "Strait of Hormuz")) sourcelang:english'
+QUERY = 'Iran (war OR strike OR attack OR missile OR Israel OR "Strait of Hormuz") sourcelang:english'   # GDELT allows () only around ORs
 START, END, HALF = "2017-01-01", "2026-11-20", "2022-01-01"
-PAUSE, TRIES, NBOOT, SEED = 6, 3, 2000, 35
+PAUSE, TRIES, NBOOT, SEED = 12, 4, 2000, 35
 PRICES = ["XLE", "XOP", "%5EOVX", "%5EGSPC"]
 
 
@@ -54,7 +54,7 @@ def get(url, log):
         except Exception as ex:
             log.append("try %d failed: %s" % (k + 1, ex))
             print(log[-1])
-        time.sleep(PAUSE * (k + 1))
+        time.sleep(30 * (k + 1))                           # GDELT answers 429 when called faster than ~1 per 5 s
     return None
 
 

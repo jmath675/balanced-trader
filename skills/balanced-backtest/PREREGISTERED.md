@@ -681,3 +681,28 @@ compared with all other days (difference and 95% bootstrap interval, resampling 
 interval above zero; a TRADEABLE lead also needs the XLE-minus-S&P return interval to exclude zero with the same sign in both halves (split
 2022-01-01). Anything less is described as "news coincides with energy volatility" (T1) or "no link". Caveats: GDELT coverage changes over time,
 keyword queries catch unrelated articles, and news is often published after prices move (same-day news cannot be traded at that day's open).
+
+## Results of Addendum 35A (`trader/research/regime35_10`, `regime35_5`, `regime35/verdict.txt`; research job 2026-12-15 09:18 UTC)
+Same-cache core: 10y +602.3% (120.0 / 219.2, Sharpe 0.945, maxDD -35.9%); 5y +219.7% (93.7 / 65.1, 1.265, -22.7%). (Addendum 34's 10y run had
++608.9% on an earlier cache refresh, so beta.dd10 and rev20.dd10 read 664.9% / 650.1% here vs 676.3% / 669.4% there.)
+Note: the verdict file's DSR labels say "N=36 / N=136" (printed by regime_sleeves' judge); for 35A the values are N = 32 / N = 168.
+- 9 lines SURVIVE Addendum 34's rule: beta.dd10, beta.dd10_vixfall, rev20.dd10, rev20.dd10_turn, rev20.dd10_vixfall, rev20.credit,
+  lows52.dd10_vixfall, lows52.credit, sect3.dd10_vixfall. Every one is "could be luck": DSR (N=168) 0.04-0.32 (best rev20.dd10_vixfall 0.32).
+- IMPROVEMENT on Addendum 34 by the rule (also beats its own dd10 version in both windows): only `lows52.credit` (20% in the 20 highest-beta
+  stocks near their 52-week low while HYG/IEF has fallen 2%+ in 20 sessions): 10y +648.9% (120.6 / 239.5, Sharpe 0.960, maxDD -35.0%);
+  5y +240.1% (94.2 / 75.1, 1.318, -21.4%); weekly sleeve-minus-core when on +0.70% [-0.71, +2.20] (10y, n=60), +2.58% [+0.15, +5.24] (5y, n=12).
+  The 52-week-low sleeve alone made +3.0% in 10 years: it only works as a short, credit-stress-timed position.
+- Timing the upturn: waiting for fear to fade (dd10 AND VIX at or below 80% of its 20-day high) gave the best 10y Sharpes (rev20 0.983,
+  beta 0.974 vs core 0.945) but did not beat plain dd10 over 5y. Waiting for the S&P to close above its 10-day average (dd10_turn) helped
+  rev20/beta Sharpe slightly; neither beat plain dd10 in both windows.
+- Indicators that HURT: VIX spike (VIX >= 1.5x its 50-day average; beta.vixspike 10y +561.4%, rev20 +535.6%), and 10%+ of stocks at 52-week
+  lows (beta.lows10 +557.1%). Buying at the moment of peak panic was worse than waiting. Dow 10% off its high (dji10) did best for beta over 10y
+  (+707.3%, Sharpe 0.976) but fails the 5y window. Breadth < 30% helped drawdown (beta -32.9%) but not the 5y window.
+- Sectors: the 3 highest-beta sector SPDRs (sect3) add little: best sect3.dd10_vixfall +609.3% vs +602.3% (10y).
+
+### Addendum 35 deviations recorded before the rerun of 35B and 35C (no parameter or rule changed)
+- 35B: Yahoo's chart endpoint silently returns MONTHLY bars for range=max (first run: episodes dated on the 1st of months, S&P "Sharpe" 4.05,
+  no sector fund reached 252 bars for beta). Results of that run are void. Fetch changed to daily bars via period1/period2 (from 1993), with a
+  check that fails if bars are not daily.
+- 35C: GDELT rejected the query ("Parentheses may only be used around OR'd statements") and rate-limited (HTTP 429). Query rewritten to the
+  equivalent `Iran (war OR strike OR attack OR missile OR Israel OR "Strait of Hormuz") sourcelang:english`; pause 12 s, back-off 30 s x try.

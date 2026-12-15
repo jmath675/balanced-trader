@@ -27,13 +27,33 @@ REGIMES = ["dd10", "dd20", "dji10", "vixspike", "dd10_turn", "dd10_vixfall"]
 W, N_TRIALS, AFTER = 0.2, 18, 8
 
 
+def fetch_daily(scan, sym, cd):
+    """Daily bars since 1993 via period1/period2 (Yahoo silently returns MONTHLY bars for range=max, which broke the first run)."""
+    import datetime as _dt
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=725846400&period2=%d&interval=1d&includePrePost=false"
+           % (sym, int(_dt.datetime(2026, 12, 1).timestamp())))
+    res = json.loads(scan.http_get(url))["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]; bars = {k: [] for k in ("d", "o", "h", "l", "c", "v")}
+    for i, t in enumerate(res.get("timestamp") or []):
+        vals = [q[k][i] for k in ("open", "high", "low", "close", "volume")]
+        if any(v is None for v in vals):
+            continue
+        bars["d"].append(_dt.datetime.fromtimestamp(t, _dt.timezone.utc).strftime("%Y-%m-%d"))
+        for k, v in zip(("o", "h", "l", "c", "v"), vals):
+            bars[k].append(float(v))
+    if len(bars["d"]) > 1 and (_dt.date.fromisoformat(bars["d"][1]) - _dt.date.fromisoformat(bars["d"][0])).days > 5:
+        raise RuntimeError("not daily bars")
+    os.makedirs(cd, exist_ok=True); json.dump(bars, open(os.path.join(cd, sym + ".json"), "w"))
+    return bars
+
+
 def cmd_fetch(a):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "balanced-scanner", "scripts"))
     import scan
     cd = os.path.join(a.dir, "cache")
     for s in FETCH:
         try:
-            b = scan.fetch_bars(s, cd, refresh=True, rng="max")
+            b = fetch_daily(scan, s, cd)
             print("%-8s %6d bars %s -> %s" % (s, len(b["d"]), b["d"][0] if b["d"] else "-", b["d"][-1] if b["d"] else "-"))
         except Exception as e:
             print("%-8s FAILED: %s" % (s, e))
