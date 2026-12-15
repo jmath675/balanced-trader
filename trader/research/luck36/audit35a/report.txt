@@ -1,0 +1,20 @@
+Luck-check audit: trader/research/luck36/r35_10 + trader/research/luck36/r35_5, w=20%, 32 trials (32 non-zero)
+N_eff participation ratio 4.59, eigenvalues for 95% variance 15
+Trial-Sharpe variance (per day) 2.537e-04, sd 0.0159
+SR0 (per day) N=1 0.0000, N=2 0.0083, N=5 0.0190, N=10 0.0251, N=4.6 0.0182, N=32 0.0334, N=168 0.0431
+White RC p 0.322, Hansen SPA p 0.579, PBO 0.579
+Bootstrap p<=0.05: 0 trials; Holm rejects 0, BH rejects 0
+DSR columns: 1 2 5 10 neff ntr nprev
+
+Rule survivors: beta.dd10, beta.dd10_vixfall, rev20.dd10, rev20.dd10_turn, rev20.dd10_vixfall, rev20.credit, lows52.dd10_vixfall, lows52.credit
+beta.dd10 ret 674%  PSR 0.765  DSR 1=0.765 2=0.628 5=0.426 10=0.317 neff=0.442 ntr=0.190 nprev=0.090  MinTRL 46.4y  boot p 0.214  Holm n BH n
+beta.dd10_vixfall ret 688%  PSR 0.873  DSR 1=0.873 2=0.769 5=0.586 10=0.469 neff=0.601 ntr=0.314 nprev=0.170  MinTRL 18.7y  boot p 0.144  Holm n BH n
+rev20.dd10 ret 659%  PSR 0.769  DSR 1=0.769 2=0.633 5=0.431 10=0.321 neff=0.447 ntr=0.194 nprev=0.092  MinTRL 44.6y  boot p 0.232  Holm n BH n
+rev20.dd10_turn ret 657%  PSR 0.900  DSR 1=0.900 2=0.809 5=0.635 10=0.519 neff=0.651 ntr=0.358 nprev=0.201  MinTRL 14.8y  boot p 0.117  Holm n BH n
+rev20.dd10_vixfall ret 697%  PSR 0.947  DSR 1=0.947 2=0.885 5=0.746 10=0.640 neff=0.759 ntr=0.476 nprev=0.293  MinTRL 9.3y  boot p 0.086  Holm n BH n
+rev20.credit ret 650%  PSR 0.752  DSR 1=0.752 2=0.612 5=0.410 10=0.302 neff=0.426 ntr=0.179 nprev=0.084  MinTRL 52.3y  boot p 0.230  Holm n BH n
+lows52.dd10_vixfall ret 663%  PSR 0.843  DSR 1=0.843 2=0.728 5=0.534 10=0.417 neff=0.550 ntr=0.269 nprev=0.139  MinTRL 23.8y  boot p 0.147  Holm n BH n
+lows52.credit ret 665%  PSR 0.830  DSR 1=0.830 2=0.711 5=0.516 10=0.401 neff=0.532 ntr=0.257 nprev=0.132  MinTRL 26.7y  boot p 0.162  Holm n BH n
+
+Lowest bootstrap p: rev20.dd10_vixfall 0.086, lows52.breadth30 0.099, rev20.breadth30 0.099, beta.breadth30 0.105, rev20.dd10_turn 0.117
+Runtime 5 s
