@@ -50,3 +50,9 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - `py skills\balanced-backtest\scripts\ghtraders.py --out-dir trader10 --etfs "..."` (or the research GitHub job) -> trader\research\ghtraders_10 / _5.
 - Clenow (Stocks on the Move, Trading Evolved) and je-suis-tm/quant-trading indicators (MACD, SAR, AO, RSI), standalone and as tweaks to the core.
 - Result: none beats the live core (10y +602.3%, 5y +219.7%). Inverse-volatility weights cut drawdown ~3-6 points but cost 46-100 points of return.
+
+## Research only: university ideas (Addendum 29, 2026-12-15)
+- `academic.py` (or the research GitHub job) -> trader\research\academic_10 / _5. Ken French factors are downloaded in the job.
+- 52-week-high ranking and frog-in-the-pan both lose to the live core (o_hi52 -16.7% 10y; o_fip +405.7% vs +638.9%).
+- Core's factor alpha: +11.6%/yr (t 2.6) over 10y, an upper bound because of survivorship. Deflated Sharpe vs the S&P 0.09 (10y) /
+  0.16 (5y): not significant after ~100 tries. Trust the forward record over the backtests. Nothing adopted.

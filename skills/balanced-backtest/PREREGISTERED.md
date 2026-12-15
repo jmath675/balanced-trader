@@ -589,3 +589,19 @@ Diagnostics (no pass rule; reported, change nothing):
 - Deflated Sharpe (Bailey & Lopez de Prado 2014) of core's daily return over the S&P 500. Trial-Sharpe variance from this run's lines
   plus Addendum 28's 14 lines in the same window. Headline N = 100 tries (a round count of variants tried across Addenda 1-29);
   N = 25 and 400 shown for sensitivity. DSR >= 0.95 = "core's edge over the S&P survives the multiple-testing haircut".
+
+## Results of Addendum 29 (`trader/research/academic_10`, `academic_5`)
+NOTHING BEATS THE CORE. Note: this job's 10-year cache gives core +638.9% (vs +602.3% in Addendum 28; Yahoo revisions again); the
+5-year core reproduces exactly (+219.7%). Overlays are judged against the core on the same cache, so the rule is unaffected.
+- `o_fip` (frog in the pan): 10y +405.7% (Sharpe 0.841, maxDD -34.6%) vs core +638.9% (0.967, -34.1%); 5y +187.1% (1.251) vs +219.7%
+  (1.265). Fails both halves of both windows. Restricting the core to "smooth" winners gives up its best (jumpy) names.
+- `o_hi52` (52-week high): 10y -16.7%, 5y -1.0%, turnover 78x a year. Ranking weekly by nearness to the high picks whichever names
+  (often low-volatility ETFs) sit at a new high that week and churns them; it is far worse than residual momentum in our setup.
+- Factor regression (diagnostic): core FF5+Mom alpha +11.6%/yr (t 2.61) over 10y and +13.8%/yr (t 2.00) over 5y, momentum beta
+  0.59-0.65, market beta 1.00, negative profitability loading (RMW -0.38). By the fixed reading this is "alpha beyond the standard
+  factors", BUT today's stock list (survivorship) inflates exactly this number, so it is an upper bound. The S&P line's own -1.3 to
+  -1.8%/yr "alpha" is the dividends missing from ^GSPC.
+- Deflated Sharpe (diagnostic): core's active Sharpe over the S&P 0.73 (10y) / 0.98 (5y) vs a luck hurdle of 1.19 / 1.48 for 100
+  tries. DSR 0.09 / 0.16: NOT significant (even at N = 25: 0.27 / 0.35). After this many variants, the core's lead over the S&P in
+  backtests cannot be told apart from the best of many lucky tries; the forward paper/live record is the evidence that counts.
+Nothing is adopted; paper, auto, orders and the live account are unchanged.
