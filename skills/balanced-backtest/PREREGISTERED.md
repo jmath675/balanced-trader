@@ -797,3 +797,67 @@ HEADLINE: a regime is a candidate only if it PASSES test A and one of its sleeve
 only by owner decision; nothing changes paper or live trading.
 Round 2 (planned): one reviewer per category reads the results and may propose up to 2 changed or new regimes; they are written here
 before running and judged by the same rule, with the trial count raised accordingly.
+
+## Addendum 38 (2026-12-15): metric combinations, judged by condition, with a family-level placebo, EXPLORATORY (written before any run)
+Numbering: 36 = luck-check thread, 37 = market-environment thread (PR 14), so this round is 38. Question (owner): which COMBINATIONS of stock
+metrics show promise, so they can later be crossed with the market-environment regimes (Addendum 37) and sectors? Owner's position, tested
+here rather than assumed: "regime-conditional combinations are a different hypothesis from the single-strategy failures". Script:
+`scripts/combos38.py`. Research only: paper, auto, orders and live are unchanged.
+
+Why the design differs from Addenda 34-35: the luck-check thread (Addendum 36) found (a) deflated Sharpe has ~0% power at our edge sizes, and
+(b) under RANDOM regime timing, at least one of 36 lines passes the "both halves" rule 95% of the time. So a per-line pass means little, and a
+per-line DSR fail also means little. This round therefore puts the main weight on a FAMILY test (does real condition timing produce more
+passes than placebo timing, across all cells at once?) and on whether a combination beats its own parts. Neither depends on the trial count.
+
+Engine, universe, costs, core, windows: as Addendum 35A (`regime_sleeves` engine; weekly signal at the close, fill next open, 0.05% per side;
+month-end top-500 universe by 50-day dollar volume; core = grid2 `fw_u500_etf`; combined book = 80% core + 20% sleeve when the condition is ON,
+else 100% core, 0.1% on money moved; 10y 2017-11-30 -> 2026-11-20 halves split 2022-11-30; 5y 2022-11-30 -> 2026-11-20 split 2024-11-29).
+
+Metrics (each a percentile rank 0..1 within that week's top-500 universe, from bars up to the signal close only; "high rank = wanted"):
+  MOM   residual 12-1 momentum (momentum.residual_scores, the core's own signal)        high = wanted
+  BETA  252-session OLS beta vs the S&P (regime_sleeves.betas)                          high
+  LOW   close / min(252-session closes) - 1                                             low (nearer the 52-week low)
+  DD    1 - close / max(252-session closes)                                             high (deeper drawdown)
+  REV   5-session return minus the S&P's                                                low (short-term loser)
+  TURN  close / 10-session average close - 1                                            high (turning up)
+  LVOL  st.dev. of the last 63 daily returns                                            low (calm stock)
+  HI52  close / max(252-session closes)                                                 high (near the 52-week high)
+A stock missing any metric of a sleeve is skipped for that sleeve. Composite = mean of the sleeve's metric ranks; sleeve = top 20 by
+composite, equal weight, rebuilt weekly (S&P if fewer than 20 qualify... if none, 100% S&P).
+
+Sleeves (18): the 8 single metrics (parents) and 10 combinations, each with a rationale fixed now (no others will be added this round):
+  C1 BETA+LOW        rebound beta (Addendum 35A lows52, rank-based)       C6 MOM+HI52     52-week-high momentum (George-Hwang 2004)
+  C2 BETA+REV        high-beta short-term losers (Nagel 2012)             C7 MOM+REV      leaders on a pullback
+  C3 DD+TURN         deep drawdown names turning up                       C8 LOW+REV+TURN capitulation then turn
+  C4 BETA+DD+TURN    rebound beta with a turn                             C9 LVOL+HI52    calm leaders
+  C5 MOM+LVOL        low-volatility momentum (crash-resistant, Barroso-Santa-Clara 2015)   C10 MOM+BETA  aggressive momentum
+Conditions (8; read at the weekly signal close; all defined in earlier addenda or fixed now WITHOUT looking at returns):
+  always; dd10, dd10_turn, dd10_vixfall, credit (exactly as regime35.flags_at); vix25 (VIX close > 25, Addendum 34);
+  calm = S&P above its 200-day average AND VIX close < 20 [conv]; disp_hi = cross-sector st.dev. of 20-session returns of the 9 original
+  Select Sector SPDRs above its trailing 252-session median [conv].
+Cells: 18 sleeves x 8 conditions = 144 at w = 20%.
+
+Per cell, in each window: full/half returns, Sharpe, maxDD of the combined book; RULE34 = Addendum 34's rule (beats the core in both halves,
+Sharpe >= core, maxDD within 3 points). Weekly sleeve-minus-core return while ON (mean, 95% bootstrap). For conditions other than always:
+PLACEBO percentile of the 10y combined-book final value among 500 circular shifts of the weekly ON series by >= 52 weeks (seed 38).
+
+Tests (all fixed now):
+ F1 FAMILY TIMING (the owner's hypothesis, as a whole): statistic = number of the 126 non-always cells that pass RULE34 in BOTH windows.
+    Null = 200 joint circular shifts (one shift applied to every condition's ON series in both windows at once, >= 52 weeks, seed 38),
+    recount. p = share of shifts with count >= observed. Second statistic: mean over the 126 cells of the 10y in-condition weekly t-stat
+    (mean / s.e. of sleeve-minus-core while ON), same null. SUPPORTED if either p <= 0.05; otherwise "condition timing not distinguishable
+    from random timing in this data".
+ F2 COMBINATION VALUE: for each combination x condition, does the combination's 10y combined-book return beat BOTH parents' (for C4 and C8:
+    all three) under the same condition, and the same in 5y? Count reported vs the count expected if combination and best parent were a coin
+    flip (binomial, 80 cells; cells are correlated so this is indicative only).
+ PROMISING (per cell) = RULE34 in both windows AND placebo percentile >= 0.90 AND (combinations only) F2 holds in both windows.
+ WALK-FORWARD (descriptive): each January 2020..2026, pick the non-always cell with the best combined-book return from 2017-11-30 to that date
+    (10y data), hold that cell's book for the year; chain vs the core. Also "every PROMISING-by-trailing-data cell, equal weight".
+DSR (N = 144 and N = 312 = 144 + 168) is reported for completeness only; Addendum 36 showed it has ~0% power here, so it is not a gate.
+
+Debate (recorded with the results, in trader/research/combos38/debate.md): for each PROMISING cell (or, if fewer than 3, the 3 best cells
+by 10y placebo percentile among RULE34-in-both passers), one advocate argues it is real, one argues "we have tried too many strategies,
+this is luck", and a judge rules using only the numbers above plus published evidence. The judge must address the owner's point explicitly:
+a regime-conditional combination is a different hypothesis ONLY to the extent F1 says real timing beats random timing and F2 says the
+combination beats its parts; otherwise it is another draw from the same search. Outcome labels: CROSS-READY (carry into the crossing with
+Addendum 37 regimes and sectors), WATCH, or DROP. Nothing earns paper or live money from this round.
