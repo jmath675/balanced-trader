@@ -613,3 +613,31 @@ interval (2,000 resamples of weeks, seed 34), so "does it beat the core in those
 Caveats fixed now: today's stock list flatters crashdip (failed companies vanish), ipo (failed listings vanish) and small most of all; a pass
 in those is an upper bound. Volume-detected report dates are approximate. Few independent regime episodes exist in 10 years (2018 Q4,
 2020, 2022, 2025, 2026), so regime results rest on a handful of events.
+
+## Results of Addendum 34 (`trader/research/sleeves34_10`, `sleeves34_5`, verdict in `sleeves34/verdict.txt`; run 2026-12-15 in the research job)
+Same-cache core (fw_u500_etf): 10y +608.9% (halves 126.1 / 213.6, Sharpe 0.949, maxDD -37.0%); 5y +219.7% (93.7 / 65.1, 1.265, -22.7%).
+The 10y figure is 6.6 points above Addendum 28's +602.3% because the cache was refreshed; every line here uses the same cache.
+TWO SURVIVORS BY THE RULE, BOTH "COULD BE LUCK" BY THE DEFLATED SHARPE:
+- `rev20.dd10` (20% in the week's 20 biggest losers while the S&P is 10%+ below its 52-week high): 10y +669.4% (136.6 / 225.2, Sharpe 0.961,
+  maxDD -39.5%); 5y +235.3% (99.7 / 67.9, 1.302, -22.7%). DSR 0.11 (N=36), 0.05 (N=136).
+- `beta.dd10` (20% in the 20 highest-beta stocks in the same regime): 10y +676.3% (134.1 / 231.6, 0.957, -37.6%); 5y +240.5% (100.1 / 70.1,
+  1.309, -22.7%). DSR 0.09 / 0.04.
+- Where the gain comes from (combined minus core per dd10 episode, 10y): 2020-02 -> 2020-05 +4.2 / +8.5 points; 2022-03 (one week) +4.3 / +4.8;
+  2025-04 +1.9 / +3.2; the long 2022-04 -> 2023-03 grind +0.6 / -5.2 (the beta sleeve lost 38.9% there). Three V-shaped rebounds carry the
+  result, as Daniel & Moskowitz (2016) and Nagel (2012) predict, and a grinding bear costs it. The two survivors are the same bet (high-beta
+  names after a sell-off), not two independent findings, and the 5y window overlaps the 10y window, so "both windows" is weaker than it looks.
+  Weekly sleeve-minus-core in dd10 weeks: rev20 +0.61% [-0.74, +1.86] (10y, n=89), beta +0.67% [-1.04, +2.49]: intervals span zero.
+- The dd10 regime helped most sleeves over 10y (crashdip, ipo and mega also passed the 10y half of the rule), which supports "add risk after a
+  10% market drop" as a theme, but none of those passed 5y.
+Always-on sleeves: none survives. mom10 (Addendum 25's c10_w) again passes 10y (+686.3%, Sharpe 0.949 vs 0.949) and fails 5y Sharpe (1.259 vs 1.265).
+Owner's new ideas, one line each (sleeve alone, 10y / 5y):
+- Pre-earnings drift (`preearn`): +29.8% / +12.8%, Sharpe 0.24, 79x turnover. Hurts the core in every regime. Not worth it with volume-detected dates.
+- Earnings reaction / notable news (`newsgap`, +5% on 3x volume, hold 20): +63.0% / +40.2%. Hurts the core in every regime.
+- IPOs (`ipo`, 1-12 months after listing): -32.6% / -15.5% even with failed IPOs missing from the data (an upper bound). Worst sleeve tested.
+- Market cap: small (ranks 501-1500) +346.6% / +100.2%, below the core and hurts it in every regime; mega (top 100) +685.3% / +251.0% alone but
+  lower Sharpe; mega.vix25 passes 10y and fails 5y half 1 (93.0% vs 93.7%). No size tilt survives.
+- Buying dips: crashdip (25% in 3 days) always-on hurts (-105 points over 10y at 20%); only inside dd10 does it help, and not in 5y.
+Reading: no sub-strategy raises return reliably all the time. The only pattern with support in both windows is a regime switch: when the S&P is
+10%+ off its high, a 20% sleeve of high-beta or just-sold-off stocks has added about +60 points over 10 years and +16-21 over 5. It rests on three
+rebounds (2020, 2022-03, 2025-04), fails the deflated-Sharpe check, and lost 5 points in the 2022 grind. It earns a forward paper track only
+(a shadow line, rules unchanged) if the owner wants one; paper, auto, orders and the live account are unchanged.

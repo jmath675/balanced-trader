@@ -50,3 +50,8 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - `py skills\balanced-backtest\scripts\ghtraders.py --out-dir trader10 --etfs "..."` (or the research GitHub job) -> trader\research\ghtraders_10 / _5.
 - Clenow (Stocks on the Move, Trading Evolved) and je-suis-tm/quant-trading indicators (MACD, SAR, AO, RSI), standalone and as tweaks to the core.
 - Result: none beats the live core (10y +602.3%, 5y +219.7%). Inverse-volatility weights cut drawdown ~3-6 points but cost 46-100 points of return.
+
+## Research only: sub-strategies as sleeves by market regime (Addendum 34, 2026-12-15)
+- `py skills\balanced-backtest\scripts\regime_sleeves.py run --out-dir trader10 --core trader10\grid2\equity.csv` (or the research GitHub job) -> trader\research\sleeves34_10 / _5, verdict in sleeves34\verdict.txt.
+- 9 sleeves (mom10, week's losers, crash dips, pre-earnings, news gaps, IPOs, small, mega, high beta) x 4 regimes (always, VIX > 25, S&P 10% off its high, S&P < 200-day), 20% of the book.
+- Nothing helps all the time. Two pass the rule only when the S&P is 10%+ off its high (high-beta / week's losers: about +60 points over 10y, +16-21 over 5y), but the deflated Sharpe says it could be luck (three rebounds carry it). Pre-earnings, news gaps, IPOs and small caps hurt in every regime.
