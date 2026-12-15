@@ -797,3 +797,10 @@ HEADLINE: a regime is a candidate only if it PASSES test A and one of its sleeve
 only by owner decision; nothing changes paper or live trading.
 Round 2 (planned): one reviewer per category reads the results and may propose up to 2 changed or new regimes; they are written here
 before running and judged by the same rule, with the trial count raised accordingly.
+
+### Addendum 37 deviation recorded before the rerun (no rule or threshold changed)
+- First run (job 49635144072): every FRED download timed out from the GitHub runner, so all FRED-based regimes were never ON and
+  their rows are void (only dollar_surge, vix_clear, extended, bubble_ride and lead_disp were really tested). The fetch now tries curl and
+  urllib with browser headers, two URL forms and three rounds. If FRED still cannot be reached, Yahoo stand-ins are used and named in the
+  report: T10Y3M = ^TNX - ^IRX (13-week bill instead of the 3-month constant maturity), DGS10 = ^TNX, DCOILWTICO = CL=F (front-month
+  future). Same next-session lag. Sahm, claims, BAA10Y, CPI and the Fed target have no stand-in and stay untested if FRED fails.

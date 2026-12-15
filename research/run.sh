@@ -1,5 +1,5 @@
 #!/bin/bash
-# Research queue for the GitHub job. Outputs go to trader/research/ (committed). Edit and push to rerun. Run 2026-12-15i (Addendum 37 round 1)
+# Research queue for the GitHub job. Outputs go to trader/research/ (committed). Edit and push to rerun. Run 2026-12-15j (Addendum 37 round 1 rerun: FRED fetch fix)
 set -x
 S=skills/balanced-backtest/scripts
 O=trader/research; mkdir -p $O

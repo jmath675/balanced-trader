@@ -19,7 +19,9 @@ import regime_sleeves as rs
 FUNDS = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"]
 FUND_SECTOR = {"XLK": "Technology", "XLF": "Financials", "XLE": "Energy", "XLV": "Health Care", "XLI": "Industrials",
                "XLY": "Consumer Discretionary", "XLP": "Consumer Staples", "XLU": "Utilities", "XLB": "Materials"}
-YAHOO = ["%5EGSPC", "%5EVIX", "%5EVIX3M", "DX-Y.NYB"] + FUNDS
+YAHOO = ["%5EGSPC", "%5EVIX", "%5EVIX3M", "DX-Y.NYB", "%5ETNX", "%5EIRX", "CL=F"] + FUNDS
+BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+FALLBACK = {"T10Y3M": "^TNX - ^IRX", "DGS10": "^TNX", "DCOILWTICO": "CL=F"}   # Yahoo stand-ins if FRED cannot be reached (deviation note)
 FRED = ["T10Y3M", "BAA10Y", "DGS10", "DCOILWTICO", "DFEDTAR", "DFEDTARU", "ICSA", "SAHMREALTIME", "CPIAUCNS"]
 BASKETS = {"DEF": ["XLP", "XLV", "XLU"], "CYC": ["XLY", "XLF", "XLI", "XLK"], "CYC3": ["XLF", "XLY", "XLI"], "REAL": ["XLE", "XLB"],
            "RATE": ["XLF", "XLE"], "DEFE": ["XLP", "XLV", "XLE"], "DOLLAR": ["XLU", "XLP"]}
@@ -48,11 +50,43 @@ def fetch(a):
             print("%-10s FAILED: %s" % (s, e))
     for s in FRED:
         try:
-            txt = scan.http_get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + s, timeout=60)
+            txt = fred_get(s)
             open(os.path.join(md, s + ".csv"), "w").write(txt)
             obs = parse_fred(txt); print("%-12s %6d obs %s -> %s" % (s, len(obs), obs[0][0], obs[-1][0]))
         except Exception as e:
             print("%-12s FAILED: %s" % (s, e))
+
+
+def fred_get(s):
+    """FRED CSV. The first run's plain urllib requests timed out from the GitHub runner, so try curl and urllib with browser headers,
+    two URL forms, three rounds."""
+    import subprocess, time, urllib.request
+    urls = ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=1960-01-01" % s, "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + s]
+    last = None
+    for rnd in range(3):
+        for u in urls:
+            try:
+                r = subprocess.run(["curl", "-sS", "-L", "--max-time", "90", "-A", BROWSER, "-H", "Accept: text/csv,text/plain,*/*", u],
+                                   capture_output=True, text=True, timeout=120)
+                if r.returncode == 0 and parse_fred(r.stdout):
+                    return r.stdout
+                last = "curl rc %d %s" % (r.returncode, r.stderr.strip()[:120])
+            except Exception as e:
+                last = "curl " + str(e)
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": BROWSER, "Accept": "text/csv,*/*"})
+                txt = urllib.request.urlopen(req, timeout=90).read().decode("utf-8", "replace")
+                if parse_fred(txt):
+                    return txt
+                last = "urllib: no rows"
+            except Exception as e:
+                last = "urllib " + str(e)
+        time.sleep(10 * (rnd + 1))
+    raise RuntimeError(last)
+
+
+def yahoo_obs(b):
+    return list(zip(b["d"], b["c"])) if b else []
 
 
 def parse_fred(txt):
@@ -105,8 +139,15 @@ def load_long(d):
     g = lambda s: json.load(open(os.path.join(cd, s + ".json"))) if os.path.exists(os.path.join(cd, s + ".json")) else None
     f = lambda s: parse_fred(open(os.path.join(md, s + ".csv")).read()) if os.path.exists(os.path.join(md, s + ".csv")) else []
     funds = {s: g(s) for s in FUNDS}
-    return g("%5EGSPC"), {"vix": g("%5EVIX"), "vix3m": g("%5EVIX3M"), "dxy": g("DX-Y.NYB")}, {s: b for s, b in funds.items() if b}, \
-        {s: f(s) for s in FRED}
+    fred = {s: f(s) for s in FRED}
+    tnx, irx, cl = g("%5ETNX"), g("%5EIRX"), g("CL=F")
+    if not fred["T10Y3M"] and tnx and irx:
+        im = dict(yahoo_obs(irx)); fred["T10Y3M"] = [(d, v - im[d]) for d, v in yahoo_obs(tnx) if d in im]; fred["_fallback_T10Y3M"] = True
+    if not fred["DGS10"] and tnx:
+        fred["DGS10"] = yahoo_obs(tnx); fred["_fallback_DGS10"] = True
+    if not fred["DCOILWTICO"] and cl:
+        fred["DCOILWTICO"] = yahoo_obs(cl); fred["_fallback_DCOILWTICO"] = True
+    return g("%5EGSPC"), {"vix": g("%5EVIX"), "vix3m": g("%5EVIX3M"), "dxy": g("DX-Y.NYB")}, {s: b for s, b in funds.items() if b}, fred
 
 
 # ------------------------------------------------------------------ regime flags (one boolean per session of dates)
@@ -338,7 +379,8 @@ def cmd_longrun(a):
             w.writerow([cal[k]] + [int(on[r][j]) for r in REGIMES])
     L = ["Addendum 37 test A: %s -> %s, halves split %s, %d funds, FRED series loaded: %s" % (
         cal[0], cal[-1], a.half, len(funds), " ".join(s for s in FRED if fred.get(s)) or "NONE"),
-        "Yahoo extras: VIX %s, VIX3M %s, dollar index %s" % tuple(bool(yb.get(x)) for x in ("vix", "vix3m", "dxy")), "",
+        "Yahoo extras: VIX %s, VIX3M %s, dollar index %s; Yahoo stand-ins used for: %s" % (
+            tuple(bool(yb.get(x)) for x in ("vix", "vix3m", "dxy")) + (" ".join(k[10:] for k in fred if k.startswith("_fallback_")) or "none",)), "",
         "Baseline S&P: ret %.1f%% half1 %.1f%% half2 %.1f%% sharpe %.3f maxdd %.1f%%" % (100 * bf["ret"], 100 * b1["ret"], 100 * b2["ret"], bf["sharpe"], 100 * bf["dd"]),
         "", "Tilt sleeves alone     ret%   half1%   half2%  sharpe  maxdd%"]
     for x in tilts:
