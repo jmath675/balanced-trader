@@ -1,0 +1,61 @@
+Addendum 37 test B: 2017-11-30 -> 2026-11-20, halves split 2022-11-30; core 567.3% (h1 117.4, h2 206.9) Sharpe 0.924 maxDD -35.8%; funds 9
+
+Sleeves alone:
+  etf:CYC         171.4% Sharpe 0.634 maxDD -37.8%
+  etf:CYC3        119.7% Sharpe 0.529 maxDD -40.0%
+  etf:DEF          78.6% Sharpe 0.495 maxDD -29.8%
+  etf:DEFE         99.6% Sharpe 0.531 maxDD -39.8%
+  etf:DOLLAR       59.6% Sharpe 0.401 maxDD -30.8%
+  etf:LEAD2       135.2% Sharpe 0.560 maxDD -31.7%
+  etf:LOSER3      145.2% Sharpe 0.571 maxDD -45.8%
+  etf:RATE         97.5% Sharpe 0.433 maxDD -57.4%
+  etf:REAL         80.0% Sharpe 0.396 maxDD -56.6%
+  etf:RIDE        128.9% Sharpe 0.559 maxDD -33.9%
+  stk:CYC         528.5% Sharpe 0.685 maxDD -62.3%
+  stk:CYC3         49.8% Sharpe 0.303 maxDD -52.0%
+  stk:DEF          47.4% Sharpe 0.309 maxDD -51.0%
+  stk:DEFE         39.1% Sharpe 0.275 maxDD -41.7%
+  stk:DOLLAR       55.2% Sharpe 0.375 maxDD -33.3%
+  stk:LEAD2       270.7% Sharpe 0.575 maxDD -54.3%
+  stk:LOSER3       22.2% Sharpe 0.244 maxDD -57.6%
+  stk:RATE         73.7% Sharpe 0.356 maxDD -52.5%
+  stk:REAL         66.4% Sharpe 0.344 maxDD -57.0%
+  stk:RIDE        137.5% Sharpe 0.556 maxDD -33.9%
+
+  regime.sleeve           on%     ret%   half1%   half2%  sharpe  maxdd%  weekly sleeve-core when on
+  curve_inv.etf             0    567.3    117.4    206.9   0.924   -35.8  0
+  curve_inv.stk             0    567.3    117.4    206.9   0.924   -35.8  0
+  curve_steep.etf           0    567.3    117.4    206.9   0.924   -35.8  0
+  curve_steep.stk           0    567.3    117.4    206.9   0.924   -35.8  0
+  sahm.etf                  0    567.3    117.4    206.9   0.924   -35.8  0
+  sahm.stk                  0    567.3    117.4    206.9   0.924   -35.8  0
+  sahm_recover.etf          0    567.3    117.4    206.9   0.924   -35.8  0
+  sahm_recover.stk          0    567.3    117.4    206.9   0.924   -35.8  0
+  claims.etf                0    567.3    117.4    206.9   0.924   -35.8  0
+  claims.stk                0    567.3    117.4    206.9   0.924   -35.8  0
+  credit_onset.etf          0    567.3    117.4    206.9   0.924   -35.8  0
+  credit_onset.stk          0    567.3    117.4    206.9   0.924   -35.8  0
+  credit_ease.etf           0    567.3    117.4    206.9   0.924   -35.8  0
+  credit_ease.stk           0    567.3    117.4    206.9   0.924   -35.8  0
+  infl_high.etf             0    567.3    117.4    206.9   0.924   -35.8  0
+  infl_high.stk             0    567.3    117.4    206.9   0.924   -35.8  0
+  rate_shock.etf            0    567.3    117.4    206.9   0.924   -35.8  0
+  rate_shock.stk            0    567.3    117.4    206.9   0.924   -35.8  0
+  fed_ease.etf              0    567.3    117.4    206.9   0.924   -35.8  0
+  fed_ease.stk              0    567.3    117.4    206.9   0.924   -35.8  0
+  fed_ease_up.etf           0    567.3    117.4    206.9   0.924   -35.8  0
+  fed_ease_up.stk           0    567.3    117.4    206.9   0.924   -35.8  0
+  fed_tight.etf             0    567.3    117.4    206.9   0.924   -35.8  0
+  fed_tight.stk             0    567.3    117.4    206.9   0.924   -35.8  0
+  oil_shock.etf             0    567.3    117.4    206.9   0.924   -35.8  0
+  oil_shock.stk             0    567.3    117.4    206.9   0.924   -35.8  0
+  dollar_surge.etf          9    589.1    124.6    206.9   0.948   -33.8  46 +0.26 [-0.84, +1.32]
+  dollar_surge.stk          9    584.0    122.9    206.9   0.943   -34.8  46 +0.20 [-0.67, +1.05]
+  vix_clear.etf            48    558.2    118.5    201.2   0.955   -33.2  253 -0.07 [-0.49, +0.34]
+  vix_clear.stk            48    573.8    140.3    180.4   0.953   -32.7  253 +0.02 [-0.61, +0.62]
+  extended.etf              0    567.3    117.4    206.9   0.924   -35.8  0
+  extended.stk              0    567.3    117.4    206.9   0.924   -35.8  0
+  bubble_ride.etf          10    548.4    113.4    203.8   0.913   -36.3  53 -0.22 [-0.94, +0.50]
+  bubble_ride.stk          10    562.9    118.9    202.8   0.918   -35.1  53 +0.03 [-0.72, +0.77]
+  lead_disp.etf            56    521.9    111.3    194.4   0.917   -31.6  293 -0.14 [-0.42, +0.12]
+  lead_disp.stk            56    545.2    119.7    193.7   0.892   -34.9  293 -0.00 [-0.35, +0.35]

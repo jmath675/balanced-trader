@@ -1,0 +1,61 @@
+Addendum 37 test A: 1999-12-01 -> 2026-11-20, halves split 2013-01-01, 9 funds, FRED series loaded: NONE
+Yahoo extras: VIX True, VIX3M True, dollar index True
+
+Baseline S&P: ret 394.4% half1 2.0% half2 384.5% sharpe 0.405 maxdd -56.8%
+
+Tilt sleeves alone     ret%   half1%   half2%  sharpe  maxdd%
+  CYC               511.8      8.3    464.7   0.417   -65.5
+  CYC3              450.7     23.2    347.0   0.398   -69.7
+  DEF               352.4     41.9    218.9   0.455   -40.9
+  DEFE              475.2     90.5    201.9   0.470   -40.7
+  DOLLAR            253.5     36.1    159.7   0.382   -42.9
+  LEAD2             529.1     56.2    302.9   0.439   -50.1
+  LOSER3            674.2     90.4    306.5   0.454   -59.6
+  RATE              329.2     51.0    184.2   0.341   -69.0
+  REAL              386.7    114.9    126.4   0.366   -59.0
+  RIDE              310.9     -3.2    324.5   0.365   -57.9
+  ALL               485.1     45.9    300.9   0.453   -54.3
+
+Books: 80%% S&P + 20%% tilt when the regime is on.  Pass = h1 h2 Sharpe maxDD, beats the 9-fund mix with the same timing (all)
+and the same tilt held always (alw). plc = placebo percentile (500 circular shifts); DSR with N=18.
+  regime        tilt    on%     ret%   half1%   half2%  sharpe  maxdd%  pass h1 h2 S D all alw     all%     alw%   plc   DSR  weekly tilt-S&P when on: n mean% [95%]
+  curve_inv     DEF       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    397.9     -  0.00  
+  curve_steep   CYC       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    419.2     -  0.00  
+  sahm          DEF       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    397.9     -  0.00  
+  sahm_recover  CYC       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    419.2     -  0.00  
+  claims        DEF       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    397.9     -  0.00  
+  credit_onset  DEF       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    397.9     -  0.00  
+  credit_ease   CYC3      0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    411.8     -  0.00  
+  infl_high     REAL      0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    414.2     -  0.00  
+  rate_shock    RATE      0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    399.7     -  0.00  
+  fed_ease      CYC       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    419.2     -  0.00  
+  fed_ease_up   CYC       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    419.2     -  0.00  
+  fed_tight     DEFE      0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    420.3     -  0.00  
+  oil_shock     REAL      0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    414.2     -  0.00  
+  dollar_surge  DOLLAR   14    434.7      9.8    387.1   0.426   -54.9  PASS y y y y y y          408.8    379.4  0.96  0.00  228 +0.14 [-0.13, +0.41]
+  vix_clear     LOSER3   40    388.8      1.2    383.1   0.403   -57.8       N N N y N N          389.8    451.0  0.33  0.00  640 +0.02 [-0.07, +0.11]
+  extended      DEF       0    394.4      2.0    384.5   0.405   -56.8       N N N y N N          394.4    397.9     -  0.00  
+  bubble_ride   RIDE      5    380.1      0.4    378.1   0.400   -56.8       N N N y N y          394.5    379.7  0.02  0.00  79 -0.14 [-0.86, +0.61]
+  lead_disp     LEAD2    44    366.7     -0.3    368.0   0.397   -56.0       N N N y N N          388.1    430.6  0.13  0.00  695 -0.02 [-0.15, +0.10]
+
+PASSES (test A): dollar_surge
+
+ON spells (first signal -> last signal, weeks):
+  curve_inv     never
+  curve_steep   never
+  sahm          never
+  sahm_recover  never
+  claims        never
+  credit_onset  never
+  credit_ease   never
+  infl_high     never
+  rate_shock    never
+  fed_ease      never
+  fed_ease_up   never
+  fed_tight     never
+  oil_shock     never
+  dollar_surge  2000-04..2000-12(41), 2001-06..2001-08(7), 2005-06..2005-08(10), 2005-10..2005-12(9), 2008-09..2009-04(35), 2010-04..2010-07(15), 2011-12..2012-03(14), 2014-10..2015-07(45), 2016-12..2017-01(6), 2018-08..2018-11(14), 2022-04..2022-11(32)
+  vix_clear     2006-07..2006-10(14), 2007-03..2007-04(5), 2007-05..2007-06(6), 2007-06..2007-07(6), 2007-09..2007-10(7), 2007-11..2007-12(7), 2008-01..2008-01(1), 2008-03..2008-06(15), 2008-07..2008-07(1), 2008-08..2008-09(5), 2008-12..2008-12(1), 2008-12..2009-01(5), 2009-04..2009-06(15), 2009-11..2010-01(12) +60 more
+  extended      never
+  bubble_ride   2005-07..2005-08(4), 2005-08..2005-09(6), 2005-10..2005-11(2), 2005-11..2005-12(5), 2006-01..2006-01(1), 2006-04..2006-04(1), 2010-11..2010-11(1), 2011-02..2011-03(6), 2020-12..2021-01(4), 2021-01..2021-01(1), 2021-02..2021-02(1), 2021-08..2021-08(1), 2021-08..2021-08(1), 2022-03..2022-04(8) +4 more
+  lead_disp     2001-01..2001-05(21), 2001-06..2001-07(9), 2001-08..2001-09(8), 2001-10..2001-10(2), 2002-09..2002-09(1), 2002-10..2002-10(2), 2003-10..2003-10(2), 2004-10..2004-11(9), 2005-02..2005-04(12), 2005-04..2005-05(3), 2005-05..2005-07(9), 2005-07..2005-10(13), 2005-12..2006-02(11), 2006-04..2006-05(4) +57 more
