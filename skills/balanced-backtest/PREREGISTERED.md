@@ -720,3 +720,13 @@ Window 1999-12-01 -> 2026-11-20, S&P price index +394.4% (1999-2012 +2.0%, 2013-
   reliable "drawdown mover" on its own; which sector leads changes by episode (2000-03 tech -26.8 points; 2008-09 financials -16.2, energy
   -14.3; 2020 tech +6.6, energy -9.1; 2022 energy +15.4, discretionary -13.7; 2025-04 tech +5.4, energy -7.5). That is why the "worst 3
   sectors after the turn" rule works better than any fixed sector.
+
+## Results of Addendum 35C (`trader/research/news35`; two passes because GDELT rate-limited the GitHub runner)
+Coverage: 1,257 news days (2017-01 -> 2018-06 and 2022-06 -> 2025-06-14); 2018-07 -> 2022-05 and 2025-06-15 -> 2026-11 could not be
+downloaded (HTTP 429 / time budget), so the most recent conflict period is NOT covered. Verdict on what exists: NO LINK.
+- T1: weekly Iran-conflict news share vs XLE realized volatility, Spearman -0.18 [-0.33, -0.03] (negative: heavy-news weeks were, if anything,
+  calmer for energy); XOP -0.15 [-0.32, +0.03].
+- T2: 55 spike days vs 808 others: next-5-session XLE volatility -2.6 points [-6.6, +1.0]; XLE minus S&P over the next 5 sessions -0.02%
+  [-0.98, +0.92]; the halves disagree in sign (before 2022 +1.22%, after -0.54%). No lead, nothing tradeable.
+- Same-day: XLE was up on 11 of the 15 biggest news days (e.g. 2023-10-09 +3.3%, 2024-10-01 +2.3%, 2025-06-13 +1.7%), i.e. the market reprices
+  energy the same day the news breaks, before a next-open trade could act; the following 5 sessions average out.
