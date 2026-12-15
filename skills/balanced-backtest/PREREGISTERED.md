@@ -730,3 +730,70 @@ downloaded (HTTP 429 / time budget), so the most recent conflict period is NOT c
   [-0.98, +0.92]; the halves disagree in sign (before 2022 +1.22%, after -0.54%). No lead, nothing tradeable.
 - Same-day: XLE was up on 11 of the 15 biggest news days (e.g. 2023-10-09 +3.3%, 2024-10-01 +2.3%, 2025-06-13 +1.7%), i.e. the market reprices
   energy the same day the news breaks, before a next-open trade could act; the following 5 sessions average out.
+
+## Addendum 37 (2026-12-15): market-environment indicators (macro, credit, rates, commodity, volatility/leadership), EXPLORATORY (written before any run)
+Numbering: PR 13 used 34-35; 36 is left to the parallel "luck check" thread. Question (owner): can a "market environment" indicator (e.g. tech
+in Covid, recession signals) be used to raise return? Script: `scripts/envregime.py`. Research only: paper, auto, orders and live are unchanged.
+Round-1 categories came from five literature reviews (one per category) done before any data was pulled; thresholds below are taken from
+those reviews (published where a source exists, otherwise a common practitioner convention, marked [conv]). None was chosen by looking at
+returns. Categories may be revised in later rounds; every revision is written here before it runs, and counts as new trials.
+
+Data (fetched in the GitHub job; point-in-time rules are part of the definition):
+- Yahoo daily bars: ^GSPC ^VIX ^VIX3M DX-Y.NYB and the 9 Select Sector SPDRs (XLK XLF XLE XLV XLI XLY XLP XLU XLB), via longhist.fetch_daily.
+- FRED CSV (fredgraph.csv?id=): T10Y3M, BAA10Y, DGS10, DCOILWTICO (daily; a value dated d is used from the next session after d),
+  DFEDTAR (to 2008-12-15) + DFEDTARU (after; daily target, same next-session rule), ICSA (weekly, week ending Saturday d: used from d+6 days),
+  SAHMREALTIME (monthly, real-time vintage by construction; month M used from day 12 of M+1), CPIAUCNS (monthly, not seasonally adjusted, not
+  revised; month M used from day 20 of M+1). Known gap: government-shutdown delays (2013-10, 2025-10/11) are not modelled.
+- Excluded on purpose: NFCI/ANFCI and STLFSI4 (re-estimated every week; FRED serves only the last vintage, so a backtest would look ahead);
+  ICE BofA high-yield spreads (FRED keeps ~3 years); the Caldara-Iacoviello GPR index (Excel only, preliminary values revised; Addendum 35C
+  already found no Iran-news edge). ICSA is the revised series (small look-ahead), kept and labelled.
+
+Tilt baskets (equal weight, weekly): DEF = XLP XLV XLU; CYC = XLY XLF XLI XLK; CYC3 = XLF XLY XLI; REAL = XLE XLB; RATE = XLF XLE;
+DEFE = XLP XLV XLE; DOLLAR = XLU XLP; LOSER3 = 3 funds with the worst 60-session return; RIDE = every fund with a 504-session return >= 100% and
+a close above its 200-day average (S&P if none); LEAD2 = 2 funds with the best 12-1 month return (sessions t-252..t-21).
+
+Regimes (flags evaluated at every session close from data available at that close; read at the weekly signal close like Addenda 34-35):
+  Recession / cycle
+  - curve_inv      T10Y3M 10-session mean < 0 (Estrella-Mishkin 1996/98)                                       -> DEF
+  - curve_steep    the 10-session mean crosses back above 0 after >= 63 sessions below; ON for 252 sessions  -> CYC  (early cycle, add risk)
+  - sahm           SAHMREALTIME >= 0.50 ON, OFF when < 0.30 (Sahm 2019; exit [conv])                           -> DEF
+  - sahm_recover   SAHMREALTIME falls back below 0.50 after a sahm spell; ON for 252 sessions               -> CYC
+  - claims         ICSA 4-week mean >= 1.20 x its 52-week low of the 4-week mean [conv]                         -> DEF
+  Credit
+  - credit_onset   BAA10Y 5-session mean up >= 0.50 over 60 sessions AND above its 250-session median [conv; Gilchrist-Zakrajsek 2012] -> DEF
+  - credit_ease    BAA10Y 5-session mean <= 0.75 x its 120-session max AND that max >= 2.50 [conv; Fama-French 1989]          -> CYC3
+  Inflation / rates / Fed
+  - infl_high      CPIAUCNS YoY >= 4%, or >= 3% and up >= 2 points over 12 months; OFF when < 3% and below 3 months earlier
+                   [conv; Neville et al. 2021, Ang-Briere-Signori 2012]                                         -> REAL
+  - rate_shock     DGS10 252-session change >= +1.00 ON, OFF when < +0.50 [conv; Gormsen-Lazarus 2023]           -> RATE
+  - fed_ease       last change in the fed funds target was a cut (Jensen-Mercer-Johnson 1996; Conover et al. 2008)  -> CYC
+  - fed_ease_up    fed_ease AND S&P above its 200-day average                                                   -> CYC
+  - fed_tight      last change was a hike                                                                       -> DEFE
+  Commodity / dollar
+  - oil_shock      month-end WTI > 1.20 x the max of the 36 previous month-ends (Hamilton 2003 NOPI, 20% [conv]); stays ON
+                   while the month-end close >= 0.90 x the max of the last 12 month-ends; switches at month-ends only -> REAL
+  - dollar_surge   DX-Y.NYB 126-session change >= +8% ON, OFF when < +3% [conv; Avdjiev et al. 2019]            -> DOLLAR
+  Volatility / euphoria / leadership
+  - vix_clear      panic = ^VIX / ^VIX3M > 1; after a panic, 3 consecutive closes < 1 start a 63-session ON spell (a new
+                   panic ends it). Never ON before ^VIX3M exists (2007-12).                                    -> LOSER3
+  - extended       S&P >= 1.20 x its 200-day average [conv]                                                     -> DEF
+  - bubble_ride    at least one fund has a 504-session return >= 100% and closes above its 200-day average (Greenwood-Shleifer-You
+                   2019 run-up definition; ride/exit rule [conv])                                               -> RIDE
+  - lead_disp      cross-fund st.dev. of 252-session returns above its trailing 1260-session median (Moskowitz-Grinblatt 1999 industry
+                   momentum, dispersion gate [conv])                                                            -> LEAD2
+
+Test A (long history, 1999-12-01 -> 2026-11-20, halves split 2013-01-01): baseline 100% S&P; book = 80% S&P + 20% tilt sleeve when ON
+(regime_sleeves.combine, 0.1% on money moved). Controls for each regime: (i) `all` = the 9 funds equal weight with the same ON/OFF timing,
+(ii) `always` = the same tilt sleeve held at 20% all the time, (iii) placebo = 500 circular shifts of the weekly ON/OFF series by 52+ weeks
+(seed 37). A PASSES if: beats the S&P in both halves, Sharpe >= S&P, maxDD within 3 points, full return > `all` AND > `always`.
+Reported, not part of the pass: placebo percentile of the full return, DSR with N = 18, weekly sleeve-minus-S&P when ON with 95% bootstrap.
+Test B (stock core; 10y 2017-11-30 -> 2026-11-20 half 2022-11-30, and 5y 2022-11-30 -> 2026-11-20 half 2024-11-29): core = grid2
+`fw_u500_etf`. For each regime two sleeves: `etf` = the same tilt basket of sector funds; `stk` = 20 stocks with the best 126-session
+return among the month's top-500 universe whose sector (trader/sectors.json) maps to the basket's funds (XLK Technology, XLF Financials,
+XLE Energy, XLV Health Care, XLI Industrials, XLY Consumer Discretionary, XLP Consumer Staples, XLU Utilities, XLB Materials); for LOSER3 the
+stock sleeve is regime35's `lows52` (20 highest-beta stocks near a 52-week low). Rule = Addendum 34 (beats the core in both halves of both
+windows, Sharpe >= core in both, maxDD within 3 points in both).
+HEADLINE: a regime is a candidate only if it PASSES test A and one of its sleeves survives test B. A candidate earns a forward shadow line
+only by owner decision; nothing changes paper or live trading.
+Round 2 (planned): one reviewer per category reads the results and may propose up to 2 changed or new regimes; they are written here
+before running and judged by the same rule, with the trial count raised accordingly.
