@@ -1,24 +1,24 @@
 Addendum 28: GitHub traders vs the live core, 2022-11-30 -> 2026-11-20, halves split 2024-11-29, $10k each, ETFs loaded 40
 
 line                 ret%   half1%   half2%  sharpe   maxdd% aftertax% turnover/y    costs$
-core                218.7     93.1     65.1   1.260    -22.7     127.1      18.2x       740
-o_clenow_rank       122.1     99.0     11.6   0.807    -32.9      75.1      12.6x       428
-o_clenow_filt       128.3     71.1     33.4   1.098    -18.9      77.9      23.6x       776
-o_invvol            172.4     75.2     55.5   1.246    -19.7     102.3      26.2x       952
-o_macd               96.2     61.4     21.5   0.810    -29.6      60.1      33.9x      1041
-o_sar                49.8     39.4      7.4   0.542    -26.8      29.9      49.2x      1310
-o_ao                114.3     57.1     36.4   0.911    -23.4      70.0      29.6x       921
-o_rsi               214.0     93.0     62.7   1.241    -23.5     124.3      25.1x      1019
+core                219.7     93.7     65.1   1.265    -22.7     127.6      18.1x       740
+o_clenow_rank       121.7     98.6     11.6   0.806    -32.9      74.8      12.5x       424
+o_clenow_filt       128.3     71.1     33.4   1.099    -18.9      77.9      23.6x       776
+o_invvol            173.4     75.8     55.5   1.251    -19.7     102.8      26.1x       953
+o_macd               99.2     63.9     21.5   0.826    -29.6      61.8      33.9x      1056
+o_sar                50.5     40.1      7.4   0.547    -26.8      30.3      49.4x      1321
+o_ao                118.9     60.5     36.4   0.933    -23.4      72.4      29.6x       941
+o_rsi               215.0     93.7     62.7   1.245    -23.5     124.8      25.0x      1020
 s_som                39.3     37.5      1.3   0.533    -22.1      22.8      12.7x       317
 s_te                 75.5     75.8     -0.2   0.587    -40.0      46.8       8.7x       272
-s_macd               41.5     43.6     -1.5   0.604    -23.2      26.0      32.2x       824
-s_sar                30.9     26.9      3.1   0.507    -22.6      20.1      47.1x      1101
-s_ao                 39.1     39.0      0.1   0.595    -21.8      24.4      26.5x       662
-s_rsi                37.0     38.3     -1.0   0.526    -18.5      21.7      10.0x       256
-ew500_w              58.5     47.3      7.6   0.767    -20.4      36.5       3.5x        94
+s_macd               40.4     42.5     -1.5   0.594    -23.2      25.3      31.8x       807
+s_sar                32.8     28.9      3.1   0.534    -22.6      21.3      46.7x      1107
+s_ao                 39.2     39.1      0.1   0.598    -21.8      24.4      26.2x       656
+s_rsi                36.3     37.6     -1.0   0.520    -18.5      21.3      10.0x       254
+ew500_w              57.8     46.7      7.6   0.763    -20.4      36.0       3.4x        93
 spx                  69.4     47.8     14.6   0.959    -18.9      43.8                     
 
-Reproduction: core 218.7% vs committed fw_u500_etf 219.7% -> FAILED (overlay results void)
+Reproduction: core 219.7% vs committed fw_u500_etf 219.7% -> OK
 
 Rule inside this window (both halves > core, Sharpe >= core, maxDD within 5 points): h1 h2 sharpe dd
   o_clenow_rank   y N N N  
@@ -37,7 +37,7 @@ Rule inside this window (both halves > core, Sharpe >= core, maxDD within 5 poin
   ew500_w         N N N y  
 
 Timing books vs ew500_w (same stocks, no indicator): return / Sharpe
-  s_macd        -17.0 pts  -0.163
-  s_sar         -27.6 pts  -0.260
-  s_ao          -19.4 pts  -0.172
-  s_rsi         -21.5 pts  -0.241
+  s_macd        -17.4 pts  -0.169
+  s_sar         -24.9 pts  -0.229
+  s_ao          -18.6 pts  -0.165
+  s_rsi         -21.5 pts  -0.243
