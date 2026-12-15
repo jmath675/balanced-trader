@@ -193,6 +193,15 @@ def cmd_run(a):
     cal = [d for d in idx["d"] if a.start <= d <= a.end]
     base, cv, flags, sig = simulate(idx, dji, vix, funds, cal)
     os.makedirs(a.out, exist_ok=True)
+    if a.dump:
+        with open(os.path.join(a.out, "equity.csv"), "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["date", "base"] + SLEEVES)
+            for i, d in enumerate(cal):
+                w.writerow([d, round(base[i], 2)] + [round(cv[s][i], 2) for s in SLEEVES])
+        with open(os.path.join(a.out, "regimes.csv"), "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["date"] + REGIMES)
+            for j, k in enumerate(sig):
+                w.writerow([cal[k]] + [int(flags[r][j]) for r in REGIMES])
     seg = lambda v: (rs.seg_stats(cal, v), rs.seg_stats(cal, v, None, a.half), rs.seg_stats(cal, v, a.half))
     (bf, b1, b2) = seg(base)
     L = ["Addendum 35B: long history, index + sector funds, %s -> %s, halves split %s, DJI %s, VIX %s, %d sector funds" %
@@ -253,6 +262,7 @@ def main(argv=None):
     r = sub.add_parser("run"); r.add_argument("--dir", default="trader_long"); r.add_argument("--start", default="1999-12-01")
     r.add_argument("--end", default="2026-11-20"); r.add_argument("--half", default="2013-01-01")
     r.add_argument("--out", default="trader/research/longhist35")
+    r.add_argument("--dump", action="store_true", help="also write equity.csv and regimes.csv into --out")
     a = ap.parse_args(argv)
     (cmd_fetch if a.cmd == "fetch" else cmd_run)(a)
 

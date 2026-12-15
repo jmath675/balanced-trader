@@ -730,3 +730,43 @@ downloaded (HTTP 429 / time budget), so the most recent conflict period is NOT c
   [-0.98, +0.92]; the halves disagree in sign (before 2022 +1.22%, after -0.54%). No lead, nothing tradeable.
 - Same-day: XLE was up on 11 of the 15 biggest news days (e.g. 2023-10-09 +3.3%, 2024-10-01 +2.3%, 2025-06-13 +1.7%), i.e. the market reprices
   energy the same day the news breaks, before a next-open trade could act; the following 5 sessions average out.
+
+## Addendum 36 (2026-12-15): challenge the luck check (deflated Sharpe), EXPLORATORY, research only (written before any run)
+Owner's question: is the luck check (deflated Sharpe ratio, DSR, Bailey & Lopez de Prado 2014, used as a "could be luck" label since Addendum 34)
+keeping us from return, or is it limiting losses? Every recent survivor failed it (DSR 0.04-0.56). Nothing here changes paper, auto, orders or the
+live account, and no rule from Addenda 34-35 is re-judged: this addendum judges the CHECK, not the sleeves.
+Data: the daily curves of the 36 (Addendum 34) + 32 (35A) sleeve x regime trials next to the live core (10y and 5y windows) and the 18 (35B) sector
+trials next to the S&P (1999-12 -> 2026-11), all at w = 20% with the existing combiner (`regime_sleeves.combine`). 35A and 35B curves are
+re-dumped by the research job from the same scripts and parameters (a `--dump` flag only; no rule or parameter changes). Scripts:
+`scripts/luckcheck.py` (methods), `scripts/luck_sim.py` (placebo, power, walk-forward). Stdlib only. Seeds 36.
+Questions and tests (fixed now):
+- Q1 Is the deflation what fails them? Report, for every rule survivor, the plain probabilistic Sharpe (PSR vs 0, no multiple-testing
+  penalty, N = 1), DSR at N = 1, 2, 5, 10, N_eff and the N used before, and the minimum track record length (years of data needed for PSR >= 0.95
+  at the observed information ratio). If PSR (N = 1) is already below 0.95, the multiple-testing penalty is NOT what fails them.
+- Q2 Is N too big? Effective number of independent trials N_eff from the eigenvalues of the correlation matrix of the trials' daily excess
+  returns (participation ratio (sum l)^2 / sum l^2, and the count of eigenvalues needed for 95% of variance); DSR recomputed with N_eff.
+  Also report the implementation check: the trial-Sharpe variance used by the DSR comes from the window's own trials while N may count
+  earlier addenda; we report DSR with variance and N from the same set.
+- Q3 Other luck checks on the same trials: stationary-bootstrap (mean block 20 sessions, 2,000 resamples) p-value of mean daily excess > 0 per
+  trial; Holm and Benjamini-Hochberg at 5%; White's Reality Check and Hansen's SPA for "best trial beats the core"; probability of backtest
+  overfitting (PBO) by CSCV with 16 blocks (Bailey et al. 2017). Reported side by side with the DSR.
+- Q4 Placebo timing (calibration, the most direct luck test for regime sleeves): shift each trial's weekly regime-on series by a random
+  circular offset (keeps the share and clustering of on-weeks, breaks the link to real market drops), 1,000 shifts. Report, per trial, where
+  the real result ranks among its shifts (one-sided p), and for the family the share of shifts in which ANY trial passes the Addendum 34 rule
+  (false-positive rate of the rule alone). If the rule alone already passes placebo trials rarely (<= 5%), the DSR adds little protection; if
+  often, the DSR (or a stand-in) is needed.
+- Q5 Power: synthetic worlds where the sleeve's true in-regime edge equals the observed mean (weekly stationary bootstrap of on-weeks with that
+  mean kept) vs zero edge. Share of worlds where DSR >= 0.95 (N used before and N_eff), PSR >= 0.95, and the Addendum 34 rule passes, for
+  9 years and for 27 years of data. A check with power < 20% at the observed edge cannot tell a real edge from luck; it is not protecting
+  money, it is just silent.
+- Q6 Out of sample (what would actually have happened): walk-forward with yearly re-selection on (a) the 35B sector trials (select on data up to
+  each Nov 30 from 2005, hold the next 12 months, 21 out-of-sample years) and (b) the Addendum 34 + 35A trials (select from 2020-11-30, 6 years,
+  descriptive only). Selection policies: P0 baseline only; P1 every trial that passes the in-sample rule (beats baseline in both in-sample
+  halves, Sharpe >= baseline, maxDD within 3 points), equal weight across chosen trials' combined books; P2 = P1 AND DSR >= 0.95; P3 = P1 AND
+  PSR >= 0.95; P4 = P1 AND Holm-significant; P5 the single best in-sample trial by return. Report out-of-sample return, Sharpe, maxDD and
+  worst 12-month period vs P0, and how often each policy holds anything.
+Verdict rule (fixed now): the DSR is COSTING RETURN if P1 beats P2 out of sample in the 21-year walk-forward by more than its 95% bootstrap
+interval of yearly differences (excludes zero) without a deeper maxDD than 3 points; it is LIMITING LOSSES if P2 beats P1 the same way; otherwise
+it is NOT DECISIVE and the reading falls to Q4/Q5 (calibration and power). Any proposed replacement check earns a new preregistration only.
+Caveats fixed now: the 10y window has 4-5 drawdown episodes, so Q6(b) is anecdote; 35B sector funds are survivorship-free but price-only; all
+trials share the core or the S&P as baseline, so they are positively correlated, which is exactly what N_eff measures.
