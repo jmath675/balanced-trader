@@ -396,3 +396,10 @@ Result (2026-12-10): selected any -25%/3d hold 40 time (TRAIN +8.88% per trade v
 HOLDOUT +5.31%, 95% interval [-2.31%, +8.23%], 240 trades: NOT PASSED. Rank correlation TRAIN vs HOLDOUT across configs 0.24. Pattern:
 bigger drops, shorter lookbacks and longer holds scored higher in both halves; stops scored lowest; leaders beat any on HOLDOUT average.
 The deep-drop winners are mostly crash-month trades and the data lacks delisted names, so they are the most flattered. Nothing adopted.
+
+## Addendum 26 (2026-12-15): forward paper log of the crash-dip rule (Addendum 25 winner), SHADOW ONLY
+`dips.py scan` (run by the daily job) also logs every top-500 stock (repo universe, today's list) whose close fell 25%+ over 3 sessions
+to `trader/dips/crash_log.csv`, one per stock per 40 sessions, with the pre-dip close and headlines. `dips.py review` scores each after
+40 sessions: buy the next open, return minus the S&P over the same days, for (a) hold 40 sessions and (b) sell at the first close at or
+above the pre-dip close. Verdict once 30+ dips are scored (expect 1-2 years at the backtest's ~24 a year): PASS = (a)'s 95%
+month-bootstrap interval above zero. No money follows it before a pass.
