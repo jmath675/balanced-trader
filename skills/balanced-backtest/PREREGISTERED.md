@@ -641,3 +641,43 @@ Reading: no sub-strategy raises return reliably all the time. The only pattern w
 10%+ off its high, a 20% sleeve of high-beta or just-sold-off stocks has added about +60 points over 10 years and +16-21 over 5. It rests on three
 rebounds (2020, 2022-03, 2025-04), fails the deflated-Sharpe check, and lost 5 points in the 2022 grind. It earns a forward paper track only
 (a shadow line, rules unchanged) if the owner wants one; paper, auto, orders and the live account are unchanged.
+
+## Addendum 35 (2026-12-15, overnight): what else pairs with the S&P-drop regime, EXPLORATORY (written before any run)
+Follow-up to Addendum 34, whose only survivors (`beta.dd10`, `rev20.dd10`) could be luck. Owner's questions: (1) which sectors move more when the
+S&P is 10%+ off its high; (2) do other market indicators work as well or better than the S&P drop; (3) in crashes, can buying dips and timing the
+upturn (S&P or Dow moves, stocks at or below 52-week lows) add profit, using as much history as possible; (4) does news about the Iran war line up
+with energy-stock volatility. Research only; paper, auto, orders and the live account are unchanged.
+
+### 35A: stock sleeves x new regime indicators (10y and 5y, same engine, combiner, windows and rule as Addendum 34; script `scripts/regime35.py`)
+New sleeves (weekly, top-500 universe, equal weight): `lows52` = the 20 highest-beta stocks whose close is within 2% of (or below) their
+252-session low close; `sect3` = the 3 Select Sector SPDRs (XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC; only those with 253+ bars) with the
+highest 252-session beta vs the S&P. Old sleeves reused: `beta`, `rev20`.
+Regimes (read at the weekly signal close): `dd10` (reference, as in 34); `dji10` = Dow (^DJI) 10%+ below its 252-session high; `vixspike` = VIX
+close >= 1.5x its 50-session average; `breadth30` = under 30% of the top-500 stocks close above their 200-day average; `lows10` = 10%+ of the
+top 500 close within 2% of their 252-session low; `dd10_turn` = dd10 AND the S&P closes above its 10-day average (timing the upturn);
+`dd10_vixfall` = dd10 AND VIX at or below 80% of its 20-session high (fear fading); `credit` = HYG/IEF price ratio down 2%+ over 20 sessions.
+4 sleeves x 8 regimes = 32 trials at w = 20%. SURVIVES = Addendum 34's rule (both halves of both windows beat the core, Sharpe >= core in both,
+maxDD within 3 points). A survivor counts as AN IMPROVEMENT on Addendum 34 only if it also beats the same sleeve's dd10 version over the full
+10y AND 5y windows. Deflated Sharpe reported with N = 32 and N = 168 (36 + 32 + ~100 earlier).
+
+### 35B: long history with index funds and sector funds only (script `scripts/longhist.py`)
+Data: Yahoo daily bars, range=max, for ^GSPC, ^DJI, ^VIX and the 9 original Select Sector SPDRs (XLK XLF XLE XLV XLI XLY XLP XLU XLB; from
+1998-12). Window 1999-12-01 -> 2026-11-20 (crashes 2000-02, 2008-09, 2011, 2015-16, 2018, 2020, 2022, 2025). Baseline = 100% S&P (price index;
+dividends ignored on both sides). Book = 80% S&P + 20% sleeve when the regime is on, else 100% S&P; weekly decisions applied one session
+later, 0.1% on money moved (same combiner as 34). Sleeves: `sec_beta3` = 3 sector funds with the highest 252-session beta; `sec_loser3` = 3 with
+the worst 20-session return; `sec_all` = equal weight in all 9 (control: is it the sectors or just more equity?). Regimes: dd10, dd20 (20%+ off
+the high), dji10, vixspike, dd10_turn, dd10_vixfall. 3 x 6 = 18 trials. Halves split 2013-01-01. PASS = beats the S&P in both halves with
+Sharpe >= S&P and maxDD no more than 3 points deeper, AND beats the `sec_all` sleeve in the same regime over the full window.
+Descriptive (no pass/fail): for each sector fund, mean weekly return minus the S&P in dd10 weeks, in the 8 weeks after a dd10 spell ends, and
+otherwise, with 95% bootstrap intervals; and the same by crash episode. Note: leverage is not used; the 20% sleeve is extra equity beta, not cash.
+
+### 35C: Iran-conflict news vs energy volatility (script `scripts/news_vol.py`)
+News series: GDELT 2.0 DOC API, `timelinevolraw`-style daily article counts for the query `(Iran AND (war OR strike OR attack OR missile OR
+Israel OR "Strait of Hormuz"))`, English-language sources, 2017-01-01 -> 2026-11-20, normalized by the day's total article count (share).
+Market series: XLE and XOP daily absolute return minus the S&P's absolute return, 5-session realized volatility, and ^OVX (oil VIX) where available.
+Tests (fixed now): T1 contemporaneous: Spearman correlation of weekly news share with weekly XLE realized volatility; T2 leading: news-share
+spike days (top 5% of days by share, or share >= 3x its 60-day median) vs the next 5 sessions' XLE realized volatility and XLE minus S&P return,
+compared with all other days (difference and 95% bootstrap interval, resampling by month). A LEAD exists only if T2's volatility difference has an
+interval above zero; a TRADEABLE lead also needs the XLE-minus-S&P return interval to exclude zero with the same sign in both halves (split
+2022-01-01). Anything less is described as "news coincides with energy volatility" (T1) or "no link". Caveats: GDELT coverage changes over time,
+keyword queries catch unrelated articles, and news is often published after prices move (same-day news cannot be traded at that day's open).
