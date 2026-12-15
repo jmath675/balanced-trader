@@ -551,3 +551,20 @@ Rerun with the same-cache reference still FAILED (10y core 587.5% vs grid2 602.3
 ranked. grid2 keeps that empty list until the first month-end; ghtraders re-built it each week, so it switched to stocks two weeks
 early. Fixed to grid2's behaviour (also: equal weight = 1/number of picks when fewer than 20 rank), with a regression test. These are
 fixes to the rebuild only; no strategy line or parameter changed. The live core's published figures include those ETF-only first weeks.
+
+## Results of Addendum 28 (`trader/research/ghtraders_10`, `ghtraders_5`; core reproduces grid2 exactly: 602.3% / 219.7%)
+NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either window.
+- Closest: `o_rsi` (skip picks with RSI > 70): 10y +600.5% vs +602.3% (Sharpe 0.938 vs 0.945), 5y +215.0% vs +219.7%; adds turnover
+  (24.6x vs 18.8x a year). Skipping "overbought" names does nothing useful for a momentum book.
+- `o_invvol` (Clenow-style inverse-volatility weights): shallower drawdowns (10y -30.2% vs -35.9%; 5y -19.7% vs -22.7%) and 10y Sharpe
+  0.972 vs 0.945, but 100 points less return over 10y (+500.5%) and 46 less over 5y (+173.4%; Sharpe 1.251 vs 1.265). A risk-first
+  trade-off, not a profit gain; it fails half 2 in both windows.
+- Short-term trend filters hurt badly: MACD +151.8% / +99.2%, SAR +149.8% / +50.5%, AO +257.3% / +118.9%, Clenow's 100-day/gap filter
+  +196.7% / +128.3%. They sell strong names on ordinary pullbacks and raise turnover to 25-51x a year.
+- Ranking by Clenow's regression score instead of residual momentum: +267.3% / +121.7%, deeper drawdown (-47.5% / -32.9%).
+- Standalones: Stocks on the Move +93.9% / +39.3%, Trading Evolved +243.6% / +75.5% (the only one above the S&P's +161.0% over 10y, but
+  below it over 5y: +69.4%). The je-suis-tm timing books all trail just owning the same 500 stocks (ew500_w) by 39-71 points over 10y
+  and 17-25 over 5y, and trail the S&P in both windows.
+Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
+open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
+remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.

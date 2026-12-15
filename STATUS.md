@@ -45,3 +45,8 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - `py skills\balanced-backtest\scripts\earnings_watch.py` -> trader\events\watch.md (held stocks: last/next-estimated report, last EPS surprise, recent 8-Ks)
 - Or run the manual GitHub job "research - company moves and earnings" (needs repo secret SEC_USER_AGENT).
 - Nothing here changes paper, live or orders. A candidate only earns a new pre-registered overlay test.
+
+## Research only: open-source GitHub traders (Addendum 28, 2026-12-15)
+- `py skills\balanced-backtest\scripts\ghtraders.py --out-dir trader10 --etfs "..."` (or the research GitHub job) -> trader\research\ghtraders_10 / _5.
+- Clenow (Stocks on the Move, Trading Evolved) and je-suis-tm/quant-trading indicators (MACD, SAR, AO, RSI), standalone and as tweaks to the core.
+- Result: none beats the live core (10y +602.3%, 5y +219.7%). Inverse-volatility weights cut drawdown ~3-6 points but cost 46-100 points of return.
