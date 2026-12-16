@@ -804,3 +804,40 @@ before running and judged by the same rule, with the trial count raised accordin
   urllib with browser headers, two URL forms and three rounds. If FRED still cannot be reached, Yahoo stand-ins are used and named in the
   report: T10Y3M = ^TNX - ^IRX (13-week bill instead of the 3-month constant maturity), DGS10 = ^TNX, DCOILWTICO = CL=F (front-month
   future). Same next-session lag. Sahm, claims, BAA10Y, CPI and the Fed target have no stand-in and stay untested if FRED fails.
+
+## Addendum 37 round 2 (2026-12-16), written before any round-2 run
+Round-1 summary (job 49642968858, details in the PR): FRED cannot be reached from the GitHub runner (probe: `trader/research/env37/probe.txt`), so
+only curve_inv, curve_steep, rate_shock (Yahoo stand-ins), oil_shock (never fired: broken threshold), dollar_surge, vix_clear, extended (never
+fired), bubble_ride and lead_disp were really tested. Only dollar_surge passed test A (placebo 0.96); no regime survived test B; no candidate.
+Three category reviewers read those results and proposed the set below (fixes of broken definitions are marked FIX; nothing was tuned to round-1
+numbers). Dropped as tested-and-failed or untestable: curve_inv, curve_steep, rate_shock, vix_clear, extended, bubble_ride, lead_disp; replaced:
+sahm/claims/credit/infl/fed/oil definitions that depended on FRED.
+
+New data (all reachable from the runner per the probe):
+- DBnomics BLS: CPI-U NSA `BLS/cu/CUUR0000SA0` (identical to CPIAUCNS, not revised; month M used from day 20 of M+1) and unemployment rate
+  `BLS/ln/LNS14000000` (latest vintage: revisions are a small look-ahead, labelled; month M used from day 12 of M+1).
+- US Dept of Labor `oui.doleta.gov/unemploy/csv/ar539.csv`: national NSA initial claims = sum of column c3 over states per rptdate; a week
+  is used from rptdate + 12 days (conservative). The report prints the 2020-03/04 weeks as a sanity check.
+- NY Fed effective fed funds rate (daily from 2000-07; value dated d used from the next session). Yahoo HYG (2007+), IEF.
+
+Round-2 regimes (13; tilts as in round 1):
+  Recession: sahm (FIX source: Sahm = 3-month mean unemployment minus the min of the 3-month means of the prior 12 months; ON >= 0.50, OFF < 0.30)
+             -> DEF; sahm_recover (same series, round-1 rule) -> CYC; claims_yoy (FIX for NSA data: 4-week mean / the same 4-week mean 52 weeks
+             earlier >= 1.20 ON, OFF < 1.10; cannot turn ON while the 4-week mean is below its level 104 weeks earlier) -> DEF
+  Credit:    hyg_stress (HYG/IEF close ratio 20-session change <= -2% ON, OFF > -1%; Addendum 35's flag) -> DEF;
+             credit_calm (stress = ratio <= 0.95 x its 60-session max; after stress, 5 consecutive closes above its 50-session mean start a
+             126-session ON spell; a new stress ends it) -> CYC3. Both exist only from 2007.
+  Inflation/Fed: infl_high (FIX source, round-1 rule) -> REAL; infl_fall (12-month peak of CPI YoY >= 4% and YoY <= peak - 1.5 points; ON 126
+             sessions from each new trigger) -> CYC; fed_pivot_cut / fed_first_hike from an EFFR change detector (5-session median m5,
+             change when |m5(t) - m5(t-10)| >= 0.20, 30-session refractory, ignored when both m5 values < 0.30): pivot_cut = a cut when the last
+             change was a hike or there was no change for 504 sessions, ON 252 sessions -> CYC; first_hike = a hike after a cut or after 504
+             sessions with no hike, ON 252 sessions -> DEFE
+  Commodity/dollar: oil_nopi (FIX: Hamilton NOPI without the 20% add-on: CL=F month-end >= max of the 36 previous month-ends; exit as round 1)
+             -> DEFE; dollar_surge (kept, round-1 rule) -> DOLLAR; dollar_fall (mirror: 126-session change <= -8% ON, > -3% OFF) -> REAL
+  Volatility: vix_stress_turn (armed when the S&P is 10%+ below its 252-session high and ^VIX/^VIX3M > 1 on any of the last 20 sessions;
+             3 consecutive closes with the ratio < 1 while armed start a 63-session spell; a new 252-session S&P low or a new armed panic ends it)
+             -> LOSER3 (stock sleeve lows52); cyc_leadership (geometric-mean price ratio of XLY XLF XLI XLK over XLP XLV XLU: ON when above its
+             200-session mean AND up over 126 sessions; OFF only after 10 consecutive closes below the mean) -> CYC
+Pass rules unchanged (test A and test B as in round 1; headline = A pass and B survive). DSR now uses N = 31 (18 + 13 trials).
+Added, reported, not part of the pass: a FAMILY placebo for test A: the mean over the 13 regimes of (book return - S&P return), against 500
+joint circular shifts that move every regime's ON/OFF series by the same offset (seed 37); and test B ON-week diagnostics (already printed).
