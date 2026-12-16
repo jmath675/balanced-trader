@@ -861,3 +861,20 @@ this is luck", and a judge rules using only the numbers above plus published evi
 a regime-conditional combination is a different hypothesis ONLY to the extent F1 says real timing beats random timing and F2 says the
 combination beats its parts; otherwise it is another draw from the same search. Outcome labels: CROSS-READY (carry into the crossing with
 Addendum 37 regimes and sectors), WATCH, or DROP. Nothing earns paper or live money from this round.
+
+## Results of Addendum 38 (`trader/research/combos38_10`, `combos38_5`, `combos38/verdict.txt`, `combos38/debate.md`; research job 2026-12-15)
+Same-cache core: 10y +558.6% (Sharpe 0.922, maxDD -36.3%); 5y +219.7% (1.265, -22.7%).
+- F1 FAMILY TIMING: SUPPORTED. Non-always cells passing RULE34 in both windows: 23 (weekly recount; 22 daily) vs null mean 1.44, max 14,
+  p = 0.000 (200 joint shifts). Mean 10y in-condition t: -0.33 vs null -0.67, p = 0.030. 19 of the 23 are S&P-drawdown conditions.
+- F2 COMBINATION VALUE: NOT SUPPORTED. 16 of 80 cells in each window (11 in both). Deviation recorded after the run: the preregistered
+  "coin-flip expectation 40" is wrong because a combination must beat ALL its parents (P = 1/3 for pairs, 1/4 for triples under
+  exchangeability), so the correct expectation is ~25 per window; 16 is still below it. Conclusion unchanged.
+- PROMISING: 13 cells, all S&P-drawdown or credit conditions: BETA, LOW, REV (dd10, dd10_turn, dd10_vixfall and REV.credit), DD.dd10_vixfall,
+  and the only combination, C2 = BETA+REV, in dd10 / dd10_turn / dd10_vixfall. C2.dd10: 10y +655.7% (Sharpe 0.951, maxDD -37.3%), 5y +253.8%
+  (1.349, -22.7%), weekly sleeve-minus-core while ON +0.96% [-0.65, +2.65] (n = 89), positive in 6 of 8 half-year episodes.
+- dd10_vixfall cells have the highest weekly edge but rest mostly on 2020 (REV.dd10_vixfall: +60.2 of about +67 summed points); 5y has 6 ON weeks.
+- WALK-FORWARD: best-to-date cell each year 2020-26 chained +393.7% vs core +429.5%; equal weight of trailing-RULE34 cells +434.0% (2021-26
+  +208.9% vs +210.5%). No out-of-sample gain yet.
+- DSR (N = 144) for every PROMISING cell <= 0.02 (not a gate; Addendum 36).
+- Debate rulings: CROSS-READY = drawdown-conditioned rebound exposure (family) and C2.dd10 as its lead line; WATCH = C2.dd10_vixfall as a
+  timing variant; DROP = credit-timed stock cells and multi-metric combinations as a search direction. Nothing changes paper or live trading.
