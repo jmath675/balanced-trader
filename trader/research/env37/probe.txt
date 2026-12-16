@@ -1,0 +1,11 @@
+FAIL  40.1s https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME | The read operation timed out
+FAIL  40.1s https://fred.stlouisfed.org/data/SAHMREALTIME.txt | The read operation timed out
+FAIL   0.2s https://api.stlouisfed.org/fred/series/observations?series_id=SAHMREALTIME&file_type=json | HTTP Error 400: Bad Request
+FAIL  40.2s https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=SAHMREALTIME | The read operation timed out
+OK     0.2s    3469 bytes https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0 | b'{"status":"REQUEST_SUCCEEDED","responseTime":19,"message":[],"Results":{\n"series":\n[{"seriesID":"CUUR0000SA0","data":[{"year":"2026","period":"M11","p'
+OK     0.9s   57168 bytes https://api.db.nomics.world/v22/series/BLS/cu/CUUR0000SA0?observations=1 | b'{"_meta":{"args":{"align_periods":false,"dataset_code":"cu","dimensions":{},"facets":false,"format":"json","limit":1000,"metadata":true,"observations"'
+OK     0.5s   95039 bytes https://api.db.nomics.world/v22/series/BLS/ln/LNS14000000?observations=1 | b'{"_meta":{"args":{"align_periods":false,"dataset_code":"ln","dimensions":{},"facets":false,"format":"json","limit":1000,"metadata":true,"observations"'
+OK     0.3s 13438859 bytes https://oui.doleta.gov/unemploy/csv/ar539.csv | b'"st","rptdate","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12","c13","c14","c15","c16","c17","c18","c19","c20","c21","c22","c23"\n"AK","'
+OK     0.2s     300 bytes https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json | b'{ "refRates": [ { "effectiveDate": "2026-12-14", "type": "EFFR" ,"percentRate": 4.14 ,"percentPercentile1": 4.11 ,"percentPercentile25": 4.13 ,"percen'
+OK     0.1s   62959 bytes https://www.federalreserve.gov/releases/h15/current/h15.htm | b'<h2 class="border">Current Release <a href="h15.pdf" class="pdfLink">(48 KB PDF)</a>\n</h2><div class="dates">Release Date: May 27, 2014</div><a name="'
+OK     0.0s  106624 bytes https://www.federalreserve.gov/monetarypolicy/openmarket.htm | b'\xef\xbb\xbf<!doctype html>\r\n<html lang="en" class="no-js">\r\n    <head>\r\n        <meta charset="utf-8">\r\n        <meta http-equiv="X-UA-Compatible" content="IE'
