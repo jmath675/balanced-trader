@@ -43,6 +43,14 @@ code; GitHub Actions does all heavy computing. Paper and live trading are never 
 - Read summaries (`verdict.txt`, `report.txt`), not `equity.csv` or `regimes.csv`.
 - Pushing a new branch can trigger the research job on the old queue: if the queue is not ready, cancel that run.
 - No polling loops or `sleep` waits inside a turn.
+- One long research thread beats many new ones: each new thread re-reads the repo and old PRs from scratch.
+- Batch every idea of a round into one preregistration, one worker spec and one GitHub job.
+- Near misses go to paper tracking, not another backtest round. If an idea misses for the same reason twice (usually too few
+  drawdowns or episodes), stop retesting it.
+- Run advocate/skeptic debate subagents only for lines that already pass the numbers.
+- Dry-run before the full job: a short window or one line through every step (data fetch, run, judge) catches rate limits, blocked
+  sources and scoring bugs before a long run.
+- Close finished threads, and don't ask for status checks: threads post when results land.
 
 ## Guard rails
 
