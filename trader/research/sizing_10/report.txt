@@ -1,0 +1,33 @@
+Addendum 40: sizing and partial trades vs the live core, 2017-11-30 -> 2026-11-20, halves split 2022-11-30, $10k each, ETFs loaded 40
+
+line                 ret%   half1%   half2%  sharpe   maxdd% aftertax% turnover/y    costs$
+core                593.3    115.1    222.2   0.939    -36.6     294.5      18.7x      2410
+z_score             607.1    114.3    230.0   0.946    -36.0     300.2      18.0x      2316
+z_rank              671.5    117.4    254.9   0.976    -34.8     327.3      18.4x      2430
+z_tilt              600.7    114.8    226.3   0.943    -36.3     297.6      18.2x      2343
+z_scorevol          508.5    110.7    188.8   0.958    -31.1     258.9      23.7x      2781
+o_invvol            499.2    114.7    179.1   0.972    -31.1     255.1      26.1x      3096
+x_half              509.1    107.0    194.3   0.889    -35.6     258.3      12.7x      1519
+x_third             474.5    100.4    186.7   0.865    -35.7     243.5      10.3x      1179
+x_scalein           558.6    112.1    210.5   0.915    -38.6     280.2      17.5x      2210
+x_scaleout          551.6    114.7    203.5   0.921    -34.9     276.0      13.7x      1724
+x_ride              511.6    105.5    197.6   0.885    -36.3     260.7      17.6x      2114
+x_band              565.8    109.6    217.7   0.924    -36.7     283.5      17.9x      2244
+spx                 161.0     54.1     69.4   0.658    -33.9      94.0                     
+
+Reproduction: core 593.3% vs committed fw_u500_etf 593.3% -> OK
+
+Placebos (20 random weightings of the core's names), return %: min 392.3 / median 522.6 / p95 573.3 / max 625.8
+
+Rule inside this window (both halves > core, Sharpe >= core, maxDD within 5 points): h1 h2 sharpe dd | beats placebo p95
+  z_score         N y y y | y  
+  z_rank          y y y y | y  pass
+  z_tilt          N y y y | y  
+  z_scorevol      N N y y | N  
+  x_half          N N N y | N  
+  x_third         N N N y | N  
+  x_scalein       N N N y | N  
+  x_scaleout      N N N y | N  
+  x_ride          N N N y | N  
+  x_band          N N N y | N  
+  o_invvol        N N y y | N  (reference only)
