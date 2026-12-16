@@ -107,3 +107,47 @@ class Combiner(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Round2(unittest.TestCase):
+    def test_effr_events_find_steps_once(self):
+        idx, _ = setup(); d = idx["d"]
+        effr = er.pit_daily([(t, 1.0 if i < 300 else (1.5 if i < 600 else 0.1)) for i, t in enumerate(d)])
+        ev = er.effr_events(d, effr)
+        self.assertEqual([x[1] for x in ev], [1, -1])
+        self.assertTrue(300 < ev[0][0] < 320 and 600 < ev[1][0] < 620)
+
+    def test_pivot_and_first_hike(self):
+        idx, funds = setup(1600); d = idx["d"]
+        lvl = lambda i: 2.0 if i < 400 else (2.5 if i < 700 else (2.0 if i < 1300 else 2.5))
+        F = er.flags_daily2(d, idx, {}, funds, {"EFFR": [(t, lvl(i)) for i, t in enumerate(d)]})
+        self.assertTrue(F["fed_first_hike"][420]); self.assertFalse(F["fed_pivot_cut"][420])
+        self.assertTrue(F["fed_pivot_cut"][720]); self.assertTrue(F["fed_first_hike"][1320])
+
+    def test_claims_yoy_and_sahm(self):
+        idx, funds = setup(1600); d = idx["d"]
+        weeks = [er.add_days(d[0], 7 * k) for k in range(len(d) // 5)]
+        claims = [(w, 300e3 * (1.5 if 160 <= k < 170 else 1.0)) for k, w in enumerate(weeks)]
+        ms = month_starts(d); un = [(m, 4.0 if j < 40 else 5.0) for j, m in enumerate(ms)]
+        F = er.flags_daily2(d, idx, {}, funds, {"CLAIMS_DOL": claims, "UNRATE_BLS": un})
+        on = [t for t, x in zip(d, F["claims_yoy"]) if x]
+        self.assertTrue(on and weeks[163] <= on[0] <= er.add_days(weeks[163], 20))
+        self.assertTrue(any(F["sahm"]))
+        first = [t for t, x in zip(d, F["sahm"]) if x][0]
+        self.assertGreaterEqual(first, ms[40][:8] + "12")
+
+    def test_round2_flags_ignore_data_after_t(self):
+        idx, funds = setup(1200); d = idx["d"]
+        ex = lambda s: {"d": d, "c": [s * (1 + 0.1 * ((i % 97) / 97)) for i in range(len(d))]}
+        yb = {"hyg": ex(80), "ief": ex(100), "vix": ex(20), "vix3m": ex(21), "dxy": ex(95), "cl": ex(60)}
+        fred = {"EFFR": [(t, 1 + (i // 200) % 3 * 0.5) for i, t in enumerate(d)], "CPI_BLS": [(m, 100 + j) for j, m in enumerate(month_starts(d))]}
+        F = er.flags_daily2(d, idx, yb, funds, fred)
+        k = 800; t = d[k]
+        idx2, f2, y2 = copy.deepcopy(idx), copy.deepcopy(funds), copy.deepcopy(yb)
+        for b in [idx2] + list(f2.values()) + list(y2.values()):
+            for j in range(k + 1, len(d)):
+                b["c"][j] *= 0.5
+        fr2 = {s: [(x, v * (3 if x > t else 1)) for x, v in o] for s, o in fred.items()}
+        F2 = er.flags_daily2(d, idx2, y2, f2, fr2)
+        for r in er.TILT2:
+            self.assertEqual(F[r][:k + 1], F2[r][:k + 1], r)

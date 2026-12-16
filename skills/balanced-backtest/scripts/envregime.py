@@ -19,7 +19,8 @@ import regime_sleeves as rs
 FUNDS = ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"]
 FUND_SECTOR = {"XLK": "Technology", "XLF": "Financials", "XLE": "Energy", "XLV": "Health Care", "XLI": "Industrials",
                "XLY": "Consumer Discretionary", "XLP": "Consumer Staples", "XLU": "Utilities", "XLB": "Materials"}
-YAHOO = ["%5EGSPC", "%5EVIX", "%5EVIX3M", "DX-Y.NYB", "%5ETNX", "%5EIRX", "CL=F"] + FUNDS
+YAHOO = ["%5EGSPC", "%5EVIX", "%5EVIX3M", "DX-Y.NYB", "%5ETNX", "%5EIRX", "CL=F", "HYG", "IEF"] + FUNDS
+MACRO2 = ["CPI_BLS", "UNRATE_BLS", "CLAIMS_DOL", "EFFR"]                       # round-2 sources (FRED unreachable from the runner)
 BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 FALLBACK = {"T10Y3M": "^TNX - ^IRX", "DGS10": "^TNX", "DCOILWTICO": "CL=F"}   # Yahoo stand-ins if FRED cannot be reached (deviation note)
 FRED = ["T10Y3M", "BAA10Y", "DGS10", "DCOILWTICO", "DFEDTAR", "DFEDTARU", "ICSA", "SAHMREALTIME", "CPIAUCNS"]
@@ -31,10 +32,12 @@ TILT = {"curve_inv": "DEF", "curve_steep": "CYC", "sahm": "DEF", "sahm_recover":
         "fed_tight": "DEFE", "oil_shock": "REAL", "dollar_surge": "DOLLAR", "vix_clear": "LOSER3", "extended": "DEF",
         "bubble_ride": "RIDE", "lead_disp": "LEAD2"}
 REGIMES = list(TILT)
+TILT1 = TILT
 CATEGORY = {"curve_inv": "recession", "curve_steep": "recession", "sahm": "recession", "sahm_recover": "recession", "claims": "recession",
             "credit_onset": "credit", "credit_ease": "credit", "infl_high": "inflation", "rate_shock": "inflation", "fed_ease": "inflation",
             "fed_ease_up": "inflation", "fed_tight": "inflation", "oil_shock": "commodity", "dollar_surge": "commodity",
             "vix_clear": "volatility", "extended": "volatility", "bubble_ride": "volatility", "lead_disp": "volatility"}
+CATEGORY1 = CATEGORY
 W, N_PLACEBO, SEED = 0.2, 500, 37
 
 
@@ -55,6 +58,53 @@ def fetch(a):
             obs = parse_fred(txt); print("%-12s %6d obs %s -> %s" % (s, len(obs), obs[0][0], obs[-1][0]))
         except Exception as e:
             print("%-12s FAILED: %s" % (s, e))
+    for name, fn in (("CPI_BLS", lambda: dbnomics(scan, "BLS/cu/CUUR0000SA0")), ("UNRATE_BLS", lambda: dbnomics(scan, "BLS/ln/LNS14000000")),
+                     ("CLAIMS_DOL", lambda: dol_claims(scan)), ("EFFR", lambda: nyfed_effr(scan))):
+        try:
+            obs = fn()
+            open(os.path.join(md, name + ".csv"), "w").write("date," + name + "\n" + "".join("%s,%s\n" % o for o in obs))
+            print("%-12s %6d obs %s -> %s" % (name, len(obs), obs[0][0], obs[-1][0]))
+        except Exception as e:
+            print("%-12s FAILED: %s" % (name, e))
+
+
+def dbnomics(scan, code):
+    doc = json.loads(scan.http_get("https://api.db.nomics.world/v22/series/%s?observations=1" % code, timeout=60))["series"]["docs"][0]
+    out = []
+    for per, v in zip(doc["period"], doc["value"]):
+        if isinstance(v, (int, float)) and len(per) == 7:
+            out.append((per + "-01", float(v)))
+    return out
+
+
+def us_date(x):
+    x = x.strip().strip('"')
+    if "/" in x:
+        m, d, y = x.split("/"); return "%04d-%02d-%02d" % (int(y), int(m), int(d))
+    return x[:10]
+
+
+def dol_claims(scan):
+    """National NSA initial claims per week: sum of ETA 539 column c3 over states, keyed by rptdate."""
+    rows = csv.reader(scan.http_get("https://oui.doleta.gov/unemploy/csv/ar539.csv", timeout=120).splitlines())
+    head = [h.strip().strip('"') for h in next(rows)]; di, ci = head.index("rptdate"), head.index("c3")
+    tot = {}
+    for r in rows:
+        try:
+            tot[us_date(r[di])] = tot.get(us_date(r[di]), 0.0) + float(r[ci])
+        except (ValueError, IndexError):
+            pass
+    return sorted(tot.items())
+
+
+def nyfed_effr(scan):
+    out = {}
+    for y in range(2000, 2027):
+        u = "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=%d-01-01&endDate=%d-12-31" % (y, y)
+        for r in json.loads(scan.http_get(u, timeout=60)).get("refRates", []):
+            if r.get("percentRate") is not None:
+                out[r["effectiveDate"]] = float(r["percentRate"])
+    return sorted(out.items())
 
 
 def fred_get(s):
@@ -139,7 +189,7 @@ def load_long(d):
     g = lambda s: json.load(open(os.path.join(cd, s + ".json"))) if os.path.exists(os.path.join(cd, s + ".json")) else None
     f = lambda s: parse_fred(open(os.path.join(md, s + ".csv")).read()) if os.path.exists(os.path.join(md, s + ".csv")) else []
     funds = {s: g(s) for s in FUNDS}
-    fred = {s: f(s) for s in FRED}
+    fred = {s: f(s) for s in FRED + MACRO2}
     tnx, irx, cl = g("%5ETNX"), g("%5EIRX"), g("CL=F")
     if not fred["T10Y3M"] and tnx and irx:
         im = dict(yahoo_obs(irx)); fred["T10Y3M"] = [(d, v - im[d]) for d, v in yahoo_obs(tnx) if d in im]; fred["_fallback_T10Y3M"] = True
@@ -147,7 +197,8 @@ def load_long(d):
         fred["DGS10"] = yahoo_obs(tnx); fred["_fallback_DGS10"] = True
     if not fred["DCOILWTICO"] and cl:
         fred["DCOILWTICO"] = yahoo_obs(cl); fred["_fallback_DCOILWTICO"] = True
-    return g("%5EGSPC"), {"vix": g("%5EVIX"), "vix3m": g("%5EVIX3M"), "dxy": g("DX-Y.NYB")}, {s: b for s, b in funds.items() if b}, fred
+    return g("%5EGSPC"), {"vix": g("%5EVIX"), "vix3m": g("%5EVIX3M"), "dxy": g("DX-Y.NYB"),
+                                    "hyg": g("HYG"), "ief": g("IEF"), "cl": g("CL=F")}, {s: b for s, b in funds.items() if b}, fred
 
 
 # ------------------------------------------------------------------ regime flags (one boolean per session of dates)
@@ -158,7 +209,7 @@ def sma(x, i, n):
 
 def flags_daily(dates, idx, yb, funds, fred):
     """{regime: [bool per date]}; each value uses only data available at that date's close."""
-    n = len(dates); F = {r: [False] * n for r in REGIMES}
+    n = len(dates); F = {r: [False] * n for r in TILT1}
     col = lambda p: [p.val(t) for t in dates]
     spx = col(bars_pit(idx))
     # --- recession / cycle
@@ -286,6 +337,199 @@ def ride_names(fc, i):
     return sorted(out)
 
 
+# ------------------------------------------------------------------ round 2 (Addendum 37 round 2)
+TILT2 = {"sahm": "DEF", "sahm_recover": "CYC", "claims_yoy": "DEF", "hyg_stress": "DEF", "credit_calm": "CYC3", "infl_high": "REAL",
+         "infl_fall": "CYC", "fed_pivot_cut": "CYC", "fed_first_hike": "DEFE", "oil_nopi": "DEFE", "dollar_surge": "DOLLAR",
+         "dollar_fall": "REAL", "vix_stress_turn": "LOSER3", "cyc_leadership": "CYC"}
+CATEGORY2 = {"sahm": "recession", "sahm_recover": "recession", "claims_yoy": "recession", "hyg_stress": "credit", "credit_calm": "credit",
+             "infl_high": "inflation", "infl_fall": "inflation", "fed_pivot_cut": "inflation", "fed_first_hike": "inflation",
+             "oil_nopi": "commodity", "dollar_surge": "commodity", "dollar_fall": "commodity", "vix_stress_turn": "volatility",
+             "cyc_leadership": "volatility"}
+N_TRIALS2 = 31
+
+
+def effr_events(dates, effr):
+    """[(session index, +1 hike / -1 cut)] from the effective rate known at each session (5-session median, 0.20 move over 10 sessions)."""
+    x = [effr.val(t) for t in dates]; m5 = [None] * len(dates)
+    for i in range(4, len(dates)):
+        w = x[i - 4:i + 1]
+        if None not in w:
+            m5[i] = sorted(w)[2]
+    ev, last = [], -10 ** 9
+    for i in range(10, len(dates)):
+        a, b = m5[i], m5[i - 10]
+        if a is None or b is None or i - last < 30 or max(a, b) < 0.30:
+            continue
+        if abs(a - b) >= 0.20:
+            ev.append((i, 1 if a > b else -1)); last = i
+    return ev
+
+
+def flags_daily2(dates, idx, yb, funds, fred):
+    R = list(TILT2); n = len(dates); F = {r: [False] * n for r in R}
+    col = lambda p: [p.val(t) for t in dates]
+    spx = col(bars_pit(idx))
+    # --- Sahm from the BLS unemployment rate
+    u = fred.get("UNRATE_BLS", []); sm = []
+    for j in range(14, len(u)):
+        m3 = lambda k: sum(v for _, v in u[k - 2:k + 1]) / 3
+        sm.append((u[j][0], m3(j) - min(m3(k) for k in range(j - 12, j))))
+    sahm = col(pit_monthly(sm, 12)); on, rec_until, fired = False, -1, False
+    for i, x in enumerate(sahm):
+        if x is not None:
+            if not on and x >= 0.5:
+                on, fired = True, False
+            elif on and x < 0.30:
+                on = False
+            if on and x < 0.5 and not fired:
+                rec_until, fired = i + 251, True
+        F["sahm"][i] = on; F["sahm_recover"][i] = i <= rec_until
+    # --- claims, NSA, year over year
+    c = fred.get("CLAIMS_DOL", []); m4 = [None] * len(c); st = False; cl = []
+    for j in range(3, len(c)):
+        m4[j] = sum(v for _, v in c[j - 3:j + 1]) / 4
+    for j in range(len(c)):
+        if j >= 104 and m4[j] and m4[j - 52] and m4[j - 104]:
+            r = m4[j] / m4[j - 52]
+            if not st and r >= 1.20 and m4[j] >= m4[j - 104]:
+                st = True
+            elif st and r < 1.10:
+                st = False
+        cl.append((add_days(c[j][0], 12), st))
+    F["claims_yoy"] = [bool(v) for v in col(PIT(cl))]
+    # --- credit from HYG / IEF
+    h, e = yb.get("hyg"), yb.get("ief")
+    if h and e:
+        em = dict(zip(e["d"], e["c"])); rat = col(PIT([(d, v / em[d]) for d, v in zip(h["d"], h["c"]) if d in em and em[d] > 0]))
+        st, armed, cnt, until = False, False, 0, -1
+        for i in range(n):
+            if rat[i] is None:
+                continue
+            if i >= 20 and rat[i - 20]:
+                ch = rat[i] / rat[i - 20] - 1
+                st = True if ch <= -0.02 else (False if ch > -0.01 else st)
+            F["hyg_stress"][i] = st
+            w = [v for v in rat[max(0, i - 59):i + 1] if v is not None]
+            if len(w) == 60 and rat[i] <= 0.95 * max(w):
+                armed, cnt, until = True, 0, -1
+            elif armed:
+                ma = sma(rat, i, 50)
+                cnt = cnt + 1 if ma is not None and rat[i] > ma else 0
+                if cnt >= 5:
+                    armed, until = False, i + 125
+            F["credit_calm"][i] = i <= until
+    # --- inflation from BLS CPI
+    cpi = fred.get("CPI_BLS", []); yoy = {}
+    for j in range(12, len(cpi)):
+        yoy[cpi[j][0]] = cpi[j][1] / cpi[j - 12][1] - 1
+    ks = sorted(yoy); st, inf, fall, prev = False, [], [], False
+    for j, k in enumerate(ks):
+        y = yoy[k]
+        if y >= 0.04 or (y >= 0.03 and j >= 12 and y - yoy[ks[j - 12]] >= 0.02):
+            st = True
+        elif y < 0.03 and j >= 3 and y < yoy[ks[j - 3]]:
+            st = False
+        inf.append((next_month_day(k, 20), st))
+        pk = max(yoy[x] for x in ks[max(0, j - 11):j + 1]); cond = pk >= 0.04 and y <= pk - 0.015
+        if cond and not prev:
+            fall.append(next_month_day(k, 20))
+        prev = cond
+    F["infl_high"] = [bool(v) for v in col(PIT(inf))]
+    until, fi = -1, 0
+    for i, t in enumerate(dates):
+        while fi < len(fall) and fall[fi] <= t:
+            until = i + 125; fi += 1
+        F["infl_fall"][i] = i <= until
+    # --- Fed cycle from the effective rate
+    ev = effr_events(dates, pit_daily(fred.get("EFFR", [])))
+    cut_until = hike_until = -1; last_dir, last_i, last_hike = 0, -10 ** 9, -10 ** 9; evd = dict(ev)
+    for i in range(n):
+        if i in evd:
+            d = evd[i]
+            if d < 0 and (last_dir > 0 or i - last_i >= 504):
+                cut_until = i + 251
+            if d > 0 and (last_dir < 0 or i - last_hike >= 504):
+                hike_until = i + 251
+            last_dir, last_i = d, i
+            if d > 0:
+                last_hike = i
+        F["fed_pivot_cut"][i] = i <= cut_until; F["fed_first_hike"][i] = i <= hike_until
+    # --- oil (Hamilton NOPI on CL=F month-ends) and the dollar
+    oil = col(bars_pit(yb.get("cl"))); me, st = [], False
+    for i in range(n):
+        if (i == n - 1 or dates[i + 1][:7] != dates[i][:7]) and oil[i] is not None and oil[i] > 0:
+            p = oil[i]
+            if len(me) >= 36 and p >= max(me[-36:]):
+                st = True
+            elif st and p < 0.9 * max(me[-11:] + [p]):
+                st = False
+            me.append(p)
+        F["oil_nopi"][i] = st
+    dxy = col(bars_pit(yb.get("dxy"))); up = dn = False
+    for i in range(n):
+        if i >= 126 and dxy[i] and dxy[i - 126]:
+            ch = dxy[i] / dxy[i - 126] - 1
+            up = True if ch >= 0.08 else (False if ch < 0.03 else up)
+            dn = True if ch <= -0.08 else (False if ch > -0.03 else dn)
+        F["dollar_surge"][i] = up; F["dollar_fall"][i] = dn
+    # --- volatility: VIX turn after a drawdown; cyclical leadership
+    vx, v3 = yb.get("vix"), yb.get("vix3m")
+    if vx and v3:
+        a, b = dict(zip(vx["d"], vx["c"])), dict(zip(v3["d"], v3["c"]))
+        last_panic, cnt, armed, until = -10 ** 9, 0, False, -1
+        for i, t in enumerate(dates):
+            if spx[i] is None:
+                continue
+            w = [x for x in spx[max(0, i - 251):i + 1] if x is not None]
+            dd10 = spx[i] <= 0.9 * max(w); newlow = len(w) >= 252 and spx[i] <= min(w)
+            r = a[t] / b[t] if t in a and t in b and b[t] > 0 else None
+            if r is not None and r > 1:
+                last_panic, cnt = i, 0
+                if dd10:
+                    armed, until = True, -1
+            elif r is not None:
+                cnt += 1
+            if newlow:
+                until = -1
+            if not armed and dd10 and i - last_panic < 20:
+                armed = True
+            if armed and cnt >= 3 and r is not None and r < 1:
+                armed, until = False, i + 62
+            F["vix_stress_turn"][i] = i <= until
+    cyc, dfn = ["XLY", "XLF", "XLI", "XLK"], ["XLP", "XLV", "XLU"]
+    fc = {s: col(bars_pit(funds[s])) for s in cyc + dfn if s in funds}
+    if len(fc) == 7:
+        import math
+        lr = []
+        for i in range(n):
+            if all(fc[s][i] for s in fc):
+                lr.append(sum(math.log(fc[s][i]) for s in cyc) / 4 - sum(math.log(fc[s][i]) for s in dfn) / 3)
+            else:
+                lr.append(None)
+        st, below = False, 0
+        for i in range(n):
+            ma = sma(lr, i, 200)
+            if ma is None or i < 126 or lr[i - 126] is None:
+                continue
+            below = below + 1 if lr[i] < ma else 0
+            if not st and lr[i] > ma and lr[i] > lr[i - 126]:
+                st = True
+            elif st and below >= 10:
+                st = False
+            F["cyc_leadership"][i] = st
+    return F
+
+
+def use_round(k):
+    """Switch the module's regime set (round 1 = Addendum 37, round 2 = Addendum 37 round 2)."""
+    global TILT, REGIMES, CATEGORY, FLAGS, NTRIALS
+    if k == 2:
+        TILT, CATEGORY, FLAGS, NTRIALS = TILT2, CATEGORY2, flags_daily2, N_TRIALS2
+    else:
+        TILT, CATEGORY, FLAGS, NTRIALS = TILT1, CATEGORY1, flags_daily, len(TILT1)
+    REGIMES = list(TILT)
+
+
 # ------------------------------------------------------------------ sleeve picks
 def fund_picks(funds, t, tilt):
     """Sector funds a tilt holds at the close of t (eligible = has a bar on t)."""
@@ -360,10 +604,11 @@ def placebo_pct(seg, on, w, real, n=N_PLACEBO, seed=SEED):
 
 # ------------------------------------------------------------------ test A
 def cmd_longrun(a):
+    use_round(a.round)
     idx, yb, funds, fred = load_long(a.dir)
     if idx is None or len(funds) < 9:
         raise SystemExit("need ^GSPC and 9 sector funds in %s/cache (run fetch)" % a.dir)
-    F = flags_daily(idx["d"], idx, yb, funds, fred)
+    F = FLAGS(idx["d"], idx, yb, funds, fred)
     cal = [d for d in idx["d"] if a.start <= d <= a.end]
     pos = {d: i for i, d in enumerate(idx["d"])}
     tilts = sorted(set(TILT.values())) + ["ALL"]
@@ -407,10 +652,10 @@ def cmd_longrun(a):
     sd = lambda x: (sum(x) / len(x)) / statistics.pstdev(x) if len(x) > 1 and statistics.pstdev(x) > 0 else 0.0
     trial = [sd(x) for x in ex.values()]
     for row in rows:
-        e = ex[row["line"]]; row["dsr"] = rs.deflated_sharpe(e, trial, len(REGIMES)) if any(e) else None
+        e = ex[row["line"]]; row["dsr"] = rs.deflated_sharpe(e, trial, NTRIALS) if any(e) else None
     write_rows(os.path.join(a.out, "summary.csv"), rows)
     L += ["", "Books: 80%% S&P + 20%% tilt when the regime is on.  Pass = h1 h2 Sharpe maxDD, beats the 9-fund mix with the same timing (all)",
-          "and the same tilt held always (alw). plc = placebo percentile (500 circular shifts); DSR with N=%d." % len(REGIMES),
+          "and the same tilt held always (alw). plc = placebo percentile (500 circular shifts); DSR with N=%d." % NTRIALS,
           "  %-13s %-6s %4s %8s %8s %8s %7s %7s  %-4s %-17s %8s %8s %5s %5s  %s" % (
               "regime", "tilt", "on%", "ret%", "half1%", "half2%", "sharpe", "maxdd%", "pass", "h1 h2 S D all alw", "all%", "alw%",
               "plc", "DSR", "weekly tilt-S&P when on: n mean% [95%]")]
@@ -423,11 +668,40 @@ def cmd_longrun(a):
             "%.2f" % row["dsr"] if row["dsr"] is not None else "-",
             "%d %+.2f [%+.2f, %+.2f]" % (row["on_weeks"], 100 * row["diag_mean"], 100 * row["diag_lo"], 100 * row["diag_hi"]) if row["diag_mean"] is not None else ""))
     P_ = [r["line"] for r in rows if r["pass"]]
-    L += ["", "PASSES (test A): " + (", ".join(P_) if P_ else "NONE"), "", "ON spells (first signal -> last signal, weeks):"]
+    L += ["", "PASSES (test A): " + (", ".join(P_) if P_ else "NONE")]
+    L += family_placebo(base, cv, sig, on)
+    L += data_checks(idx["d"], fred)
+    L += ["", "ON spells (first signal -> last signal, weeks):"]
     for r in REGIMES:
         L.append("  %-13s %s" % (r, spells([cal[k] for k in sig], on[r])))
     open(os.path.join(a.out, "report.txt"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
+
+
+def family_placebo(base, cv, sig, on, n=N_PLACEBO, seed=SEED):
+    """Mean over all regimes of (book final / S&P final - 1) vs joint circular shifts of every ON/OFF series by one offset."""
+    segs = {r: segments(base, cv[TILT[r]], sig) for r in REGIMES if any(on[r])}
+    if not segs:
+        return []
+    stat = lambda sh: sum(final_value(segs[r], on[r][sh:] + on[r][:sh], W) - 1 for r in segs) / len(segs)
+    real = stat(0); rnd = random.Random(seed); L = len(sig)
+    sims = [stat(rnd.randrange(52, L - 52)) for _ in range(n)]
+    pct = sum(x < real for x in sims) / n
+    b = base[-1] / base[0] - 1
+    return ["", "FAMILY placebo (%d regimes that were ever ON): mean book-minus-S&P %.1f points; joint-shift percentile %.3f (500 shifts)" % (
+        len(segs), 100 * (real - b), pct)]
+
+
+def data_checks(dates, fred):
+    L = []
+    c = fred.get("CLAIMS_DOL", [])
+    if c:
+        L += ["", "Claims sanity (national NSA initial claims, 2020-02-29 .. 2020-04-30): " +
+              ", ".join("%s %.0fk" % (d, v / 1e3) for d, v in c if "2020-02-29" <= d <= "2020-04-30")]
+    if fred.get("EFFR"):
+        ev = effr_events(dates, pit_daily(fred["EFFR"]))
+        L += ["", "Fed-rate changes detected from the effective rate: " + ", ".join("%s%s" % (dates[i], "+" if d > 0 else "-") for i, d in ev)]
+    return L
 
 
 def spells(days, on, cap=14):
@@ -492,12 +766,13 @@ def sim_core_sleeves(data, idx, funds, cal, sect, tilts):
 
 
 def cmd_corerun(a):
+    use_round(a.round)
     import dips
     data, idx = dips.load(a.out_dir)
     lidx, yb, lfunds, fred = load_long(a.long_dir)
     if lidx is None:
         raise SystemExit("need the long-history cache in %s (run fetch)" % a.long_dir)
-    F = flags_daily(lidx["d"], lidx, yb, lfunds, fred)
+    F = FLAGS(lidx["d"], lidx, yb, lfunds, fred)
     funds = {s: json.load(open(os.path.join(a.out_dir, "cache", s + ".json"))) for s in FUNDS
              if os.path.exists(os.path.join(a.out_dir, "cache", s + ".json"))}
     for s in FUNDS:
@@ -511,7 +786,7 @@ def cmd_corerun(a):
     flag_at = lambda r, t: F[r][bisect.bisect_right(lidx["d"], t) - 1]
     on = {r: [flag_at(r, cal[k]) for k in sig] for r in REGIMES}
     cs = {"full": rs.seg_stats(cal, core), "h1": rs.seg_stats(cal, core, None, a.half), "h2": rs.seg_stats(cal, core, a.half)}
-    od = os.path.join(a.out_dir, "env37"); os.makedirs(od, exist_ok=True)
+    od = os.path.join(a.out_dir, "env37" if a.round == 1 else "env37r2"); os.makedirs(od, exist_ok=True)
     L = ["Addendum 37 test B: %s -> %s, halves split %s; core %.1f%% (h1 %.1f, h2 %.1f) Sharpe %.3f maxDD %.1f%%; funds %d" % (
         cal[0], cal[-1], a.half, 100 * cs["full"]["ret"], 100 * cs["h1"]["ret"], 100 * cs["h2"]["ret"], cs["full"]["sharpe"],
         100 * cs["full"]["dd"], len(funds)), "", "Sleeves alone:"]
@@ -535,6 +810,7 @@ def cmd_corerun(a):
 
 
 def cmd_judge(a):
+    use_round(a.round)
     rs.cmd_judge(argparse.Namespace(ten=a.ten, five=a.five, out=a.out))
     surv = set()
     for line in open(os.path.join(a.out, "verdict.txt")).read().split("Survivors: ")[-1].split("\n")[0].split(", "):
@@ -559,12 +835,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch"); f.add_argument("--dir", default="trader_long")
-    l = sub.add_parser("longrun"); l.add_argument("--dir", default="trader_long"); l.add_argument("--start", default="1999-12-01")
+    l = sub.add_parser("longrun"); l.add_argument("--round", type=int, default=1); l.add_argument("--dir", default="trader_long"); l.add_argument("--start", default="1999-12-01")
     l.add_argument("--end", default="2026-11-20"); l.add_argument("--half", default="2013-01-01"); l.add_argument("--out", default="trader/research/env37_long")
-    c = sub.add_parser("corerun"); c.add_argument("--out-dir", default="trader10"); c.add_argument("--long-dir", default="trader_long")
+    c = sub.add_parser("corerun"); c.add_argument("--round", type=int, default=1); c.add_argument("--out-dir", default="trader10"); c.add_argument("--long-dir", default="trader_long")
     c.add_argument("--core", required=True); c.add_argument("--start", default="2017-11-30"); c.add_argument("--end", default="2026-11-20")
     c.add_argument("--half", default="2022-11-30"); c.add_argument("--sectors", default="trader/sectors.json")
-    j = sub.add_parser("judge"); j.add_argument("ten"); j.add_argument("five"); j.add_argument("--long", default="")
+    j = sub.add_parser("judge"); j.add_argument("--round", type=int, default=1); j.add_argument("ten"); j.add_argument("five"); j.add_argument("--long", default="")
     j.add_argument("--out", default="trader/research/env37")
     a = ap.parse_args(argv)
     {"fetch": fetch, "longrun": cmd_longrun, "corerun": cmd_corerun, "judge": cmd_judge}[a.cmd](a)

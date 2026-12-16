@@ -841,3 +841,5 @@ Round-2 regimes (13; tilts as in round 1):
 Pass rules unchanged (test A and test B as in round 1; headline = A pass and B survive). DSR now uses N = 31 (18 + 13 trials).
 Added, reported, not part of the pass: a FAMILY placebo for test A: the mean over the 13 regimes of (book return - S&P return), against 500
 joint circular shifts that move every regime's ON/OFF series by the same offset (seed 37); and test B ON-week diagnostics (already printed).
+Count note (before the run): the round-2 list has 14 lines = 13 new or rebuilt regimes + dollar_surge kept from round 1; the family placebo
+uses every line that is ever ON; the DSR trial count stays N = 31.
