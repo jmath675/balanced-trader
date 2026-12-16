@@ -798,6 +798,72 @@ only by owner decision; nothing changes paper or live trading.
 Round 2 (planned): one reviewer per category reads the results and may propose up to 2 changed or new regimes; they are written here
 before running and judged by the same rule, with the trial count raised accordingly.
 
+### Addendum 37 deviation recorded before the rerun (no rule or threshold changed)
+- First run (job 49635144072): every FRED download timed out from the GitHub runner, so all FRED-based regimes were never ON and
+  their rows are void (only dollar_surge, vix_clear, extended, bubble_ride and lead_disp were really tested). The fetch now tries curl and
+  urllib with browser headers, two URL forms and three rounds. If FRED still cannot be reached, Yahoo stand-ins are used and named in the
+  report: T10Y3M = ^TNX - ^IRX (13-week bill instead of the 3-month constant maturity), DGS10 = ^TNX, DCOILWTICO = CL=F (front-month
+  future). Same next-session lag. Sahm, claims, BAA10Y, CPI and the Fed target have no stand-in and stay untested if FRED fails.
+
+## Addendum 37 round 2 (2026-12-16), written before any round-2 run
+Round-1 summary (job 49642968858, details in the PR): FRED cannot be reached from the GitHub runner (probe: `trader/research/env37/probe.txt`), so
+only curve_inv, curve_steep, rate_shock (Yahoo stand-ins), oil_shock (never fired: broken threshold), dollar_surge, vix_clear, extended (never
+fired), bubble_ride and lead_disp were really tested. Only dollar_surge passed test A (placebo 0.96); no regime survived test B; no candidate.
+Three category reviewers read those results and proposed the set below (fixes of broken definitions are marked FIX; nothing was tuned to round-1
+numbers). Dropped as tested-and-failed or untestable: curve_inv, curve_steep, rate_shock, vix_clear, extended, bubble_ride, lead_disp; replaced:
+sahm/claims/credit/infl/fed/oil definitions that depended on FRED.
+
+New data (all reachable from the runner per the probe):
+- DBnomics BLS: CPI-U NSA `BLS/cu/CUUR0000SA0` (identical to CPIAUCNS, not revised; month M used from day 20 of M+1) and unemployment rate
+  `BLS/ln/LNS14000000` (latest vintage: revisions are a small look-ahead, labelled; month M used from day 12 of M+1).
+- US Dept of Labor `oui.doleta.gov/unemploy/csv/ar539.csv`: national NSA initial claims = sum of column c3 over states per rptdate; a week
+  is used from rptdate + 12 days (conservative). The report prints the 2020-03/04 weeks as a sanity check.
+- NY Fed effective fed funds rate (daily from 2000-07; value dated d used from the next session). Yahoo HYG (2007+), IEF.
+
+Round-2 regimes (13; tilts as in round 1):
+  Recession: sahm (FIX source: Sahm = 3-month mean unemployment minus the min of the 3-month means of the prior 12 months; ON >= 0.50, OFF < 0.30)
+             -> DEF; sahm_recover (same series, round-1 rule) -> CYC; claims_yoy (FIX for NSA data: 4-week mean / the same 4-week mean 52 weeks
+             earlier >= 1.20 ON, OFF < 1.10; cannot turn ON while the 4-week mean is below its level 104 weeks earlier) -> DEF
+  Credit:    hyg_stress (HYG/IEF close ratio 20-session change <= -2% ON, OFF > -1%; Addendum 35's flag) -> DEF;
+             credit_calm (stress = ratio <= 0.95 x its 60-session max; after stress, 5 consecutive closes above its 50-session mean start a
+             126-session ON spell; a new stress ends it) -> CYC3. Both exist only from 2007.
+  Inflation/Fed: infl_high (FIX source, round-1 rule) -> REAL; infl_fall (12-month peak of CPI YoY >= 4% and YoY <= peak - 1.5 points; ON 126
+             sessions from each new trigger) -> CYC; fed_pivot_cut / fed_first_hike from an EFFR change detector (5-session median m5,
+             change when |m5(t) - m5(t-10)| >= 0.20, 30-session refractory, ignored when both m5 values < 0.30): pivot_cut = a cut when the last
+             change was a hike or there was no change for 504 sessions, ON 252 sessions -> CYC; first_hike = a hike after a cut or after 504
+             sessions with no hike, ON 252 sessions -> DEFE
+  Commodity/dollar: oil_nopi (FIX: Hamilton NOPI without the 20% add-on: CL=F month-end >= max of the 36 previous month-ends; exit as round 1)
+             -> DEFE; dollar_surge (kept, round-1 rule) -> DOLLAR; dollar_fall (mirror: 126-session change <= -8% ON, > -3% OFF) -> REAL
+  Volatility: vix_stress_turn (armed when the S&P is 10%+ below its 252-session high and ^VIX/^VIX3M > 1 on any of the last 20 sessions;
+             3 consecutive closes with the ratio < 1 while armed start a 63-session spell; a new 252-session S&P low or a new armed panic ends it)
+             -> LOSER3 (stock sleeve lows52); cyc_leadership (geometric-mean price ratio of XLY XLF XLI XLK over XLP XLV XLU: ON when above its
+             200-session mean AND up over 126 sessions; OFF only after 10 consecutive closes below the mean) -> CYC
+Pass rules unchanged (test A and test B as in round 1; headline = A pass and B survive). DSR now uses N = 31 (18 + 13 trials).
+Added, reported, not part of the pass: a FAMILY placebo for test A: the mean over the 13 regimes of (book return - S&P return), against 500
+joint circular shifts that move every regime's ON/OFF series by the same offset (seed 37); and test B ON-week diagnostics (already printed).
+Count note (before the run): the round-2 list has 14 lines = 13 new or rebuilt regimes + dollar_surge kept from round 1; the family placebo
+uses every line that is ever ON; the DSR trial count stays N = 31.
+
+## Results of Addendum 37 (rounds 1 and 2; `trader/research/env37*`, `env37r2*`)
+Data: FRED was unreachable from the runner in every run, so round 1 tested only 9 of 18 regimes (Yahoo stand-ins for the curve, 10y yield and
+oil). Round 2 used BLS (via DBnomics), Labor Dept claims (sanity: 6.16M NSA initial claims in the week of 2020-04-04), NY Fed EFFR (detected
+changes match FOMC moves, e.g. cuts 2001-01, hikes 2004-07, 2015-12, 2022-03) and Yahoo HYG/IEF. A cancelled round-2 run (job 49687572054)
+already produced test A; the rerun (49701437888, same code apart from a faster FRED skip) reproduced it and added test B.
+VERDICT: NO CANDIDATE. No regime in either round passed test A AND survived test B.
+- Round 1, test A: only dollar_surge passed (placebo 0.96). Test B: no survivor.
+- Round 2, test A (S&P 1999-2026 +394.4%): PASS hyg_stress (DEF, +405.4%, plc 0.91, DSR(31) 0.08), infl_high (REAL, +434.3%, plc 0.91, DSR 0.31),
+  fed_first_hike (DEFE, +428.1%, plc 0.95, DSR 0.65, weekly +0.16% [-0.02, +0.34]), dollar_surge (DOLLAR, +434.7%, plc 0.96, DSR 0.28).
+  Family placebo (14 regimes shifted jointly): mean +8.4 points vs the S&P, 92nd percentile: suggestive, not significant.
+  Failed: sahm, sahm_recover, claims_yoy, credit_calm, infl_fall (failed only vs the CYC tilt held always; plc 0.97), fed_pivot_cut,
+  oil_nopi, dollar_fall, vix_stress_turn, cyc_leadership.
+- Round 2, test B (core 10y +601.7%, 5y +219.7%): nearest miss fed_first_hike.etf (XLP XLV XLE while ON): 10y +644.0%, Sharpe 0.976 vs 0.945,
+  maxDD -34.2% vs -35.9%; 5y +231.4%, Sharpe 1.310 vs 1.265, maxDD -20.7% vs -22.7%, but 5y first half 92.4% vs 93.7% (fails one of
+  eight checks). Its stock version fails (10y +596.5%). infl_high.etf: 10y +659.3% but 10y second half and the 5y window fail.
+  Recession signals hurt the core: sahm.etf 10y +497.1% (weekly -0.58% [-1.16, -0.02] while ON).
+Reading: the only consistent theme is "tightening/inflation environment -> staples, health care and energy funds" (fed_first_hike, infl_high,
+dollar_surge all point the same way). Recession and credit-stress signals arrive too late or too often; volatility/leadership gates mostly cut
+time in a tilt that works better held always. Nothing changes paper or live trading.
+
 ## Addendum 38 (2026-12-15): metric combinations, judged by condition, with a family-level placebo, EXPLORATORY (written before any run)
 Numbering: 36 = luck-check thread, 37 = market-environment thread (PR 14), so this round is 38. Question (owner): which COMBINATIONS of stock
 metrics show promise, so they can later be crossed with the market-environment regimes (Addendum 37) and sectors? Owner's position, tested
