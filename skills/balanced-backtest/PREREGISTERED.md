@@ -843,3 +843,23 @@ Added, reported, not part of the pass: a FAMILY placebo for test A: the mean ove
 joint circular shifts that move every regime's ON/OFF series by the same offset (seed 37); and test B ON-week diagnostics (already printed).
 Count note (before the run): the round-2 list has 14 lines = 13 new or rebuilt regimes + dollar_surge kept from round 1; the family placebo
 uses every line that is ever ON; the DSR trial count stays N = 31.
+
+## Results of Addendum 37 (rounds 1 and 2; `trader/research/env37*`, `env37r2*`)
+Data: FRED was unreachable from the runner in every run, so round 1 tested only 9 of 18 regimes (Yahoo stand-ins for the curve, 10y yield and
+oil). Round 2 used BLS (via DBnomics), Labor Dept claims (sanity: 6.16M NSA initial claims in the week of 2020-04-04), NY Fed EFFR (detected
+changes match FOMC moves, e.g. cuts 2001-01, hikes 2004-07, 2015-12, 2022-03) and Yahoo HYG/IEF. A cancelled round-2 run (job 49687572054)
+already produced test A; the rerun (49701437888, same code apart from a faster FRED skip) reproduced it and added test B.
+VERDICT: NO CANDIDATE. No regime in either round passed test A AND survived test B.
+- Round 1, test A: only dollar_surge passed (placebo 0.96). Test B: no survivor.
+- Round 2, test A (S&P 1999-2026 +394.4%): PASS hyg_stress (DEF, +405.4%, plc 0.91, DSR(31) 0.08), infl_high (REAL, +434.3%, plc 0.91, DSR 0.31),
+  fed_first_hike (DEFE, +428.1%, plc 0.95, DSR 0.65, weekly +0.16% [-0.02, +0.34]), dollar_surge (DOLLAR, +434.7%, plc 0.96, DSR 0.28).
+  Family placebo (14 regimes shifted jointly): mean +8.4 points vs the S&P, 92nd percentile: suggestive, not significant.
+  Failed: sahm, sahm_recover, claims_yoy, credit_calm, infl_fall (failed only vs the CYC tilt held always; plc 0.97), fed_pivot_cut,
+  oil_nopi, dollar_fall, vix_stress_turn, cyc_leadership.
+- Round 2, test B (core 10y +601.7%, 5y +219.7%): nearest miss fed_first_hike.etf (XLP XLV XLE while ON): 10y +644.0%, Sharpe 0.976 vs 0.945,
+  maxDD -34.2% vs -35.9%; 5y +231.4%, Sharpe 1.310 vs 1.265, maxDD -20.7% vs -22.7%, but 5y first half 92.4% vs 93.7% (fails one of
+  eight checks). Its stock version fails (10y +596.5%). infl_high.etf: 10y +659.3% but 10y second half and the 5y window fail.
+  Recession signals hurt the core: sahm.etf 10y +497.1% (weekly -0.58% [-1.16, -0.02] while ON).
+Reading: the only consistent theme is "tightening/inflation environment -> staples, health care and energy funds" (fed_first_hike, infl_high,
+dollar_surge all point the same way). Recession and credit-stress signals arrive too late or too often; volatility/leadership gates mostly cut
+time in a tilt that works better held always. Nothing changes paper or live trading.
