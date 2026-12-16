@@ -108,15 +108,15 @@ def nyfed_effr(scan):
 
 
 def fred_get(s):
-    """FRED CSV. The first run's plain urllib requests timed out from the GitHub runner, so try curl and urllib with browser headers,
-    two URL forms, three rounds."""
+    """FRED CSV via curl with browser headers. FRED is unreachable from the GitHub runner (probe 2026-12-16), so one quick try per URL;
+    the earlier three-round retry made the job spend hours waiting."""
     import subprocess, time, urllib.request
     urls = ["https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=1960-01-01" % s, "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + s]
     last = None
-    for rnd in range(3):
+    for rnd in range(1):
         for u in urls:
             try:
-                r = subprocess.run(["curl", "-sS", "-L", "--max-time", "90", "-A", BROWSER, "-H", "Accept: text/csv,text/plain,*/*", u],
+                r = subprocess.run(["curl", "-sS", "-L", "--max-time", "20", "-A", BROWSER, "-H", "Accept: text/csv,text/plain,*/*", u],
                                    capture_output=True, text=True, timeout=120)
                 if r.returncode == 0 and parse_fred(r.stdout):
                     return r.stdout
@@ -125,13 +125,12 @@ def fred_get(s):
                 last = "curl " + str(e)
             try:
                 req = urllib.request.Request(u, headers={"User-Agent": BROWSER, "Accept": "text/csv,*/*"})
-                txt = urllib.request.urlopen(req, timeout=90).read().decode("utf-8", "replace")
+                txt = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
                 if parse_fred(txt):
                     return txt
                 last = "urllib: no rows"
             except Exception as e:
                 last = "urllib " + str(e)
-        time.sleep(10 * (rnd + 1))
     raise RuntimeError(last)
 
 
