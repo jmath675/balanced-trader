@@ -603,3 +603,22 @@ core in both windows, and max drawdown no more than 5 points deeper in either wi
 the 20 placebo 10y returns. 10 candidate lines are tested, so a lucky pass is plausible. A pass earns a later forward paper track only
 and never changes paper, auto, orders or the live account. Also reported (not part of the rule): after-tax return (33% short-term),
 turnover/year and costs, since slicing mostly aims at fewer trades. Survivorship (today's list) flatters every line, the core included.
+
+## Results of Addendum 40 (`trader/research/sizing_10`, `sizing_5`; core reproduces grid2 on the same cache: 593.3% / 219.7%)
+NOTHING BEATS THE CORE UNDER THE RULE. Near miss: `z_rank`.
+- `z_rank` (linear rank weights, top pick 9.5% of the sleeve, 20th 0.5%): 10y +671.5% vs +593.3% (Sharpe 0.976 vs 0.939, maxDD -34.8%
+  vs -36.6%); 5y +243.9% vs +219.7% (Sharpe 1.309 vs 1.265, maxDD -21.1% vs -22.7%); beats placebo p95 in both windows (573.3 / 234.9).
+  It fails ONE check: 5y first half (2022-11 -> 2024-11) +86.3% vs +93.7%. Recorded as a failure, not re-tuned. Random weightings reach
+  625.8% / 259.0% at their best, so a ~10% edge from tilting weights is within reach of luck; only out-of-sample time can settle it.
+- Score-proportional weights (`z_score`, `z_tilt`) are within ~1-14 points of the core either way: residual scores of the top 20 are
+  too similar for proportional weighting to change much. `z_scorevol` and `o_invvol` again cut drawdown ~5 points but cost ~85 (10y)
+  and ~45 (5y) points.
+- Every slicing line LOSES return in both windows. Moving part way (`x_half` +509.1% / +188.9%, `x_third` +474.5% / +182.9%) cuts turnover
+  from 18.7x to 10-13x a year and saves ~$900-1,230 of costs over 10y, but gives up 84-119 points: momentum rewards acting on the new
+  ranking at once. Scaling in (+558.6% / +212.4%), scaling out through a top-40 buffer (+551.6% / +202.9%), letting winners run without
+  trimming back to equal (+511.6% / +196.6%) and a 25% rebalance band (+565.8% / +217.5%) all trail the core. Deviations noted in review,
+  not changed: `x_band` still makes small trades when the sleeve is renormalized; `x_half`, `x_third`, `x_scalein`, `x_band` are not
+  capped (they cannot exceed the cap by much from equal targets).
+Reading: equal slices with full weekly moves remain the best tested way to hold the core's picks. Nothing is adopted; paper, auto,
+orders and the live account are unchanged. If the owner wants to pursue `z_rank`, the honest next step is a new addendum that runs it as
+a forward paper strategy beside res_etf_w (no real money) and judges it on months that did not exist when this rule was written.

@@ -50,3 +50,10 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - `py skills\balanced-backtest\scripts\ghtraders.py --out-dir trader10 --etfs "..."` (or the research GitHub job) -> trader\research\ghtraders_10 / _5.
 - Clenow (Stocks on the Move, Trading Evolved) and je-suis-tm/quant-trading indicators (MACD, SAR, AO, RSI), standalone and as tweaks to the core.
 - Result: none beats the live core (10y +602.3%, 5y +219.7%). Inverse-volatility weights cut drawdown ~3-6 points but cost 46-100 points of return.
+
+## Research only: position sizing and partial trades (Addendum 40, 2026-12-16)
+- `py skills\balanced-backtest\scripts\sizing.py --out-dir trader10 ...` (or the research GitHub job) -> trader\research\sizing_10 / _5.
+- Live core holds 20 picks in equal slices (dial / 20), rest in VOO; weekly trades go straight back to equal.
+- Result: nothing passes. Near miss `z_rank` (rank-weighted, top pick ~9.5%): 10y +671.5% vs +593.3%, 5y +243.9% vs +219.7%, better
+  Sharpe and drawdown, but trails in the 5y first half. All slicing lines (part-way moves, scale-in, scale-out, let winners run,
+  rebalance band) lose 15-120 points; fewer trades save far less in costs than the slower moves give up.
