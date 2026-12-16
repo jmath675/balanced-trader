@@ -408,6 +408,21 @@ def judge_row(row):
             "dd": row["dd"] >= row["core_dd"] - 0.03}
 
 
+def judge_row_v2(row, min_on=8, tol=0.01):
+    """Pass rule v2 (Addendum 39): a half is active when the line was ON in >= min_on weekly signals of it (no on_hX columns = active).
+    Active half: return > core's. Inactive half: return >= core's - tol. Both halves inactive = "insufficient" (cannot survive)."""
+    act = {}
+    for h in ("h1", "h2"):
+        n = row.get("on_" + h)
+        act[h] = True if n in (None, "") else float(n) >= min_on
+    out = {}
+    for h in ("h1", "h2"):
+        out[h] = row[h] > row["core_" + h] if act[h] else row[h] >= row["core_" + h] - tol
+    out["sharpe"] = row["sharpe"] >= row["core_sharpe"]; out["dd"] = row["dd"] >= row["core_dd"] - 0.03
+    out["insufficient"] = not (act["h1"] or act["h2"])
+    return out
+
+
 def cmd_judge(a):
     def rd(p):
         out = {}
