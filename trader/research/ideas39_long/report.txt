@@ -1,0 +1,17 @@
+Addendum 39 long-history fund references: 1999-12-01 -> 2026-11-20, halves split 2013-01-01; book = 80% S&P + 20% funds when ON
+Baseline S&P: ret 394.4% half1 2.0% half2 384.5% sharpe 0.405 maxdd -56.8%
+
+  line           tilt    on%  onH1  onH2     ret%   half1%   half2%  sharpe  maxdd%    plc
+  worst_sectors  LOSER3  100   771   815    451.0     16.8    371.9   0.424   -57.2      -
+  tight          DEFE     29   271   196    476.6     12.2    413.8   0.440   -55.0   1.00
+  cushion        DEFE    100   771   815    420.3     16.8    345.5   0.427   -53.6      -
+  infl_fall      CYC       6    61    29    403.3      3.4    386.5   0.408   -57.2   0.97
+  tight_hike     DEFE     12    60   128    428.1      3.4    410.8   0.419   -56.8   0.97   (diagnostic, not judged)
+  tight_infl     DEFE     21   211   128    455.0     10.7    401.2   0.432   -55.0   0.99   (diagnostic, not judged)
+
+infl_fall ON spells (CYC funds minus S&P from the switch-in to the switch-out, no costs):
+  start        end          weeks   excess%  positive
+  2006-10-20   2007-04-20      31     -1.43  N
+  2008-11-21   2009-05-22      30     +9.33  y
+  2022-12-23   2023-06-16      29     +2.54  y
+  every spell positive: NO
