@@ -57,7 +57,10 @@ class RawWeights(unittest.TestCase):
         h = sz.slice_move(cur, self.eq, 0.5)
         self.assertAlmostEqual(h[self.ranked[0]], 0.025 / 1.0, places=9)   # new name: half way up, total stays 1
         self.assertAlmostEqual(sum(h.values()), 1.0)
-        self.assertEqual(self.rw("x_half"), self.eq)                       # empty book: first week lands on target
+        w0 = self.rw("x_half")                                               # empty book: first week lands on target
+        self.assertEqual(set(w0), set(self.eq))
+        for s in w0:
+            self.assertAlmostEqual(w0[s], self.eq[s], places=12)   # float sums depend on set order (hash seed)
 
     def test_scalein_half_slice_then_full(self):
         cur = {s: 1.0 / 19 for s in self.top[1:]}
