@@ -944,3 +944,36 @@ Same-cache core: 10y +558.6% (Sharpe 0.922, maxDD -36.3%); 5y +219.7% (1.265, -2
 - DSR (N = 144) for every PROMISING cell <= 0.02 (not a gate; Addendum 36).
 - Debate rulings: CROSS-READY = drawdown-conditioned rebound exposure (family) and C2.dd10 as its lead line; WATCH = C2.dd10_vixfall as a
   timing variant; DROP = credit-timed stock cells and multi-metric combinations as a search direction. Nothing changes paper or live trading.
+
+## Addendum 39 (2026-12-16): five follow-ups from Addenda 35B and 37, EXPLORATORY (written before any run)
+Research only: nothing here changes the scanner, paper or live trading. The live pack bans ETFs, so sector-fund (".etf") lines are reported
+as references only; only stock lines can become candidates. Windows, core and sleeve mechanics are those of Addendum 37 test B: core =
+grid2 equity, 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and 5y 2022-11-30 -> 2026-11-20 (split 2024-11-29); book = core +
+20% sleeve while ON, weekly signals, `rs.combine` costs. Long-history references (test A style, 80% S&P + 20% funds, 1999-12-01 -> 2026-11-20,
+split 2013-01-01) are printed for every idea that has a fund version.
+
+Stock versions (two, both from the monthly top-500 dollar-volume universe, equal weight, 20 names, rebalanced at the weekly signal):
+- stk_big: the wanted sectors' largest names by 63-session mean dollar volume, split as evenly as possible across the wanted sectors
+  (closest stock stand-in for the funds).
+- stk_mom: Addendum 37's stock_picks (top 20 by 126-session return inside the wanted sectors).
+Fund prices may be used as signals (not holdings) by stock lines.
+
+Ideas:
+1. worst_sectors (always ON): wanted sectors = the 3 funds with the worst 60-session return (Addendum 37 LOSER3 fund rule).
+2. tight (Fed first hike OR high inflation, round-2 flags fed_first_hike | infl_high): sectors staples, health care, energy (DEFE).
+   The two parts are printed separately as diagnostics, not judged.
+3. cushion (always ON): DEFE sectors. Judged by the cushion rule below, not the return rule.
+4. infl_fall (round-2 flag): cyclicals (XLY XLF XLI XLK sectors). Extra condition because it rests on few episodes: the long-history table
+   lists every ON spell (dates, CYC funds minus S&P during the spell); every spell must be positive.
+5. Pass rule v2 (the "both halves" flaw). A half is ACTIVE when the line was ON in at least 8 weekly signals of that half (always-ON lines
+   are always active). Active half: book return > core return (as v1). Inactive half: book return >= core return - 1.0 point (no damage).
+   A window with no active half gives "insufficient" and the line cannot survive. Sharpe >= core and maxDD within 3 points: unchanged.
+   v2 is applied to the new lines AND re-applied to the 28 Addendum 37 round-2 lines (corerun rerun only to record per-half ON weeks; the
+   numbers must match env37r2_10/_5). The report shows v1 and v2 verdicts side by side. Addenda 34/35/38 are not re-judged here.
+
+Verdicts:
+- Return lines (ideas 1, 2, 4): SURVIVES = v2 passes in both windows (idea 4 also needs every long-history spell positive).
+- Cushion (idea 3): PASSES when, in both windows, Sharpe >= core, maxDD at least 2.0 points shallower than the core, and full-window
+  return >= 90% of the core's return.
+- Luck check for every stock survivor: deflated Sharpe with N = 39 (31 earlier trials + 8 new stock lines); placebo percentile (500 circular
+  shifts, seed 39) for regime lines. DSR < 0.95 is reported as "could be luck". A survivor earns only a forward paper test in a later addendum.
