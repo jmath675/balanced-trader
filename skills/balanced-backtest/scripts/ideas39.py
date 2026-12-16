@@ -129,7 +129,12 @@ def write_rows(p, rows):
 
 
 def num(x):
-    return None if x in (None, "") else float(x)
+    if x in (None, ""):
+        return None
+    try:
+        return float(x)
+    except ValueError:
+        return x                                   # text columns such as tilt
 
 
 def read_rows(p):

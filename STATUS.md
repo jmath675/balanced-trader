@@ -62,3 +62,9 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
   average before buying beaten-down stocks/sectors. Sector-fund version passes over 27 years (in-regime interval above zero), stock versions pass
   10y and 5y; all fail the deflated-Sharpe luck check. Buying at the VIX spike itself hurt everywhere.
 - Iran news: no link to next-week energy volatility or returns (the move happens the same day); data gap 2025-06 -> 2026-11.
+
+## Research only: five regime follow-ups, Addendum 39 (2026-12-16)
+- `ideas39.py longrun/corerun/judge` (or the research GitHub job) -> trader\research\ideas39*, verdict in ideas39\verdict.txt. Pass rule v2 in `regime_sleeves.judge_row_v2`.
+- No candidate. Worst sectors held always hurts next to the core (10y ~+486-535% vs +601.7%). Defensive cushion cuts drawdown 3-4 points but costs ~22% of return.
+- Tightening tilt in stocks (staples/health/energy after a first Fed hike or high inflation): 10y +693.8% vs +601.7%, 5y +226.2% vs +219.7%, but misses the 5y first half (90.0% vs 93.7%) and DSR says it could be luck.
+- Cyclicals after inflation peaks pass the fixed rule but lose in one of the three long-history episodes. The pass rule fix changes only that verdict; dollar_surge still lacks 5y evidence.
