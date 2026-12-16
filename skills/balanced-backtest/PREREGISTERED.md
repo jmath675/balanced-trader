@@ -568,3 +568,38 @@ NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either windo
 Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
 open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
 remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.
+
+## Addendum 40 (2026-12-16): position sizing and partial trades vs the live core, EXPLORATORY (written before any run)
+Question from the owner: the live core holds its 20 picks in equal slices (each `dial / 20`, rest in the S&P fund) and every week
+trades each name straight back to that slice. Would sizing by conviction, momentum or risk, or trading slices of a position (scaling
+in, scaling out, partial moves, letting winners run) do better? Script: `scripts/sizing.py` (stdlib; reuses ghtraders' engine,
+`stats`, `judge`, `vol`, `at`). Everything else is the core exactly: weekly signal at the close, fill at the next open, 0.05% per side,
+residual 12-1 top 20 with the 41 ETFs competing, top-500 universe refreshed at month-end, 25% vol dial into the S&P computed from each
+line's own undialed sleeve curve (as ghtraders). Windows: 10y 2017-11-30 -> 2026-11-20 (split 2022-11-30) and 5y 2022-11-30 ->
+2026-11-20 (split 2024-11-29). Reproduction check: `core` within 1.0 point of grid2 `fw_u500_etf` on the same cache, else void.
+
+Sleeve weights below sum to 1 across stocks/ETFs; the dial multiplies them as for the core. Cap: no name above 10% of the sleeve
+(2x equal); excess is spread pro rata over the uncapped names (repeat until none exceeds). Scores = the residual scores that rank.
+Sizing lines (same 20 names as the core, weights change):
+- `z_score` weight proportional to residual score (floored at 0; all-zero -> equal).
+- `z_rank` linear rank weights 20, 19, ..., 1 (sum 210).
+- `z_tilt` half equal + half `z_score`.
+- `z_scorevol` proportional to score / 20-day volatility (conviction per unit of risk).
+- `o_invvol` reference only (Addendum 28 line, inverse 20-day volatility), already known to fail.
+Slicing lines (equal-weight targets; only how the book moves toward them changes; current sleeve weights = the undialed shadow book's):
+- `x_half` each week every name moves halfway from its current sleeve weight to target (dropped names halve each week; a name under
+  0.5% of the sleeve is sold fully); new weights renormalized to 1.
+- `x_third` the same, one third of the way.
+- `x_scalein` a new pick enters at half its slice and gets the full slice the next week if still in the top 20; trims and exits full.
+- `x_scaleout` a name leaving the top 20 but still in the top 40 is cut to half a slice; outside the top 40 it is sold. Buys full.
+  The sleeve is renormalized to 1 (so up to 40 names can be held).
+- `x_ride` let winners run: names staying in the top 20 keep their current weight (no trim back to equal), new picks get 1/20,
+  renormalize, then the 10% cap is the only trim.
+- `x_band` trade a held name only when its weight is more than 25% (relative) away from its slice; otherwise leave it.
+Luck check / placebo: `p_rand_1`..`p_rand_20`, the core's 20 names with random weights (uniform(0,1) normalized, then the cap;
+random.Random(seed k)). Not candidates.
+Rule (fixed now, same as Addendum 28): a line BEATS THE CORE only if it beats core's return in both halves of BOTH windows, has Sharpe >=
+core in both windows, and max drawdown no more than 5 points deeper in either window; AND its 10y return beats the 95th percentile of
+the 20 placebo 10y returns. 10 candidate lines are tested, so a lucky pass is plausible. A pass earns a later forward paper track only
+and never changes paper, auto, orders or the live account. Also reported (not part of the rule): after-tax return (33% short-term),
+turnover/year and costs, since slicing mostly aims at fewer trades. Survivorship (today's list) flatters every line, the core included.
