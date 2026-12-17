@@ -1,0 +1,138 @@
+seen,rating_date,symbol,firm,action,kind,from_grade,to_grade,pt_prior,pt,held_by
+2026-12-17,2026-11-06,AAOI,B. Riley Securities,main,pt_cut,Neutral,Neutral,92.0,45.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-06,AAOI,Rosenblatt,main,pt_cut,Buy,Buy,220.0,115.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-06,AAOI,Needham,main,pt_cut,Buy,Buy,170.0,100.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,ALAB,BMO Capital,init,init_bull,,Outperform,0.0,375.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,UBS,main,pt_cut,Neutral,Neutral,300.0,290.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,TD Cowen,main,pt_cut,Hold,Hold,300.0,225.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,Morgan Stanley,main,pt_raise,Overweight,Overweight,382.0,389.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,RBC Capital,main,pt_cut,Outperform,Outperform,500.0,400.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,Evercore ISI Group,main,pt_cut,Outperform,Outperform,452.0,311.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,Susquehanna,main,pt_cut,Neutral,Neutral,310.0,258.0,l500_combo40
+2026-12-17,2026-11-04,ALAB,Needham,main,pt_cut,Buy,Buy,425.0,300.0,l500_combo40
+2026-12-17,2026-11-12,AMD,B of A Securities,main,pt_raise,Buy,Buy,650.0,700.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-12,AMD,RBC Capital,reit,,Sector Perform,Sector Perform,540.0,540.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-12,AMD,William Blair,up,up,Market Perform,Outperform,0.0,0.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-09,AMD,Oppenheimer,up,up,Perform,Outperform,0.0,600.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,UBS,main,pt_cut,Buy,Buy,730.0,700.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,JP Morgan,main,pt_raise,Neutral,Neutral,550.0,575.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Morgan Stanley,main,pt_raise,Equal-Weight,Equal-Weight,510.0,550.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Piper Sandler,main,pt_raise,Overweight,Overweight,600.0,650.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Wells Fargo,main,pt_cut,Overweight,Overweight,700.0,650.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,RBC Capital,reit,,Sector Perform,Sector Perform,540.0,540.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Truist Securities,main,pt_raise,Buy,Buy,594.0,605.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Wedbush,reit,,Outperform,Outperform,600.0,600.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,StoneX,reit,,Buy,Buy,685.0,685.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,DA Davidson,main,pt_raise,Buy,Buy,550.0,600.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Keybanc,reit,,Overweight,Overweight,725.0,725.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Rosenblatt,main,,Buy,Buy,700.0,700.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Mizuho,main,pt_cut,Outperform,Outperform,705.0,610.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Cantor Fitzgerald,reit,,Overweight,Overweight,700.0,700.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,Stifel,main,pt_raise,Buy,Buy,700.0,725.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,AMD,B of A Securities,main,pt_cut,Buy,Buy,720.0,650.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-02,AMD,Morgan Stanley,main,pt_raise,Equal-Weight,Equal-Weight,465.0,510.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-12,APA,Bernstein,main,pt_raise,Market Perform,Market Perform,37.0,41.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-09,APA,Truist Securities,main,pt_raise,Hold,Hold,45.0,50.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,APA,Barclays,main,pt_raise,Equal-Weight,Equal-Weight,40.0,44.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,APA,Stephens & Co.,main,pt_raise,Equal-Weight,Equal-Weight,49.0,51.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,APA,Evercore ISI Group,main,pt_raise,In-Line,In-Line,40.0,53.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-09,BE,RBC Capital,reit,,Outperform,Outperform,335.0,335.0,l500_combo40
+2026-12-17,2026-11-03,BE,Barclays,up,up,Equal-Weight,Overweight,316.0,289.0,l500_combo40
+2026-12-17,2026-11-12,COP,Bernstein,down,down,Outperform,Market Perform,129.0,122.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-11,COP,Freedom Broker,down,down,Buy,Hold,132.0,138.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-09,COP,Truist Securities,main,pt_raise,Hold,Hold,136.0,142.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-06,COP,Wells Fargo,main,pt_cut,Overweight,Overweight,189.0,185.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-06,CRL,UBS,main,pt_raise,Buy,Buy,357.0,387.0,l500_combo40
+2026-12-17,2026-11-05,CRL,RBC Capital,main,pt_raise,Outperform,Outperform,322.0,352.0,l500_combo40
+2026-12-17,2026-11-05,CRL,Barclays,main,pt_raise,Overweight,Overweight,330.0,375.0,l500_combo40
+2026-12-17,2026-11-05,CRL,Evercore ISI Group,main,pt_raise,Outperform,Outperform,330.0,400.0,l500_combo40
+2026-12-17,2026-11-09,CRWD,Bernstein,main,pt_raise,Market Perform,Market Perform,132.0,177.0,l500_combo40
+2026-12-17,2026-11-02,CRWD,Deutsche Bank,up,up,Hold,Buy,240.0,300.0,l500_combo40
+2026-12-17,2026-11-12,CVX,Bernstein,main,pt_cut,Market Perform,Market Perform,248.0,233.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-06,CVX,Freedom Broker,up,up,Sell,Hold,0.0,218.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,CVX,UBS,main,pt_raise,Buy,Buy,235.0,265.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,CVX,Barclays,main,pt_raise,Equal-Weight,Equal-Weight,208.0,244.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,CVX,Morgan Stanley,main,pt_raise,Overweight,Overweight,226.0,230.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,CVX,Evercore ISI Group,main,pt_raise,Outperform,Outperform,225.0,250.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,CVX,Wells Fargo,main,pt_raise,Overweight,Overweight,230.0,268.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,DOCN,Goldman Sachs,main,pt_cut,Buy,Buy,178.0,156.0,l500_combo40
+2026-12-17,2026-11-04,DOCN,Canaccord Genuity,main,pt_cut,Buy,Buy,200.0,180.0,l500_combo40
+2026-12-17,2026-11-04,DOCN,UBS,main,pt_cut,Neutral,Neutral,105.0,100.0,l500_combo40
+2026-12-17,2026-11-04,DOCN,Citigroup,main,pt_cut,Buy,Buy,190.0,160.0,l500_combo40
+2026-12-17,2026-11-04,DOCN,Barclays,main,pt_cut,Overweight,Overweight,161.0,140.0,l500_combo40
+2026-12-17,2026-11-04,DOCN,Morgan Stanley,main,pt_cut,Overweight,Overweight,175.0,150.0,l500_combo40
+2026-12-17,2026-11-06,ED,Barclays,main,pt_raise,Underweight,Underweight,106.0,108.0,live+res_etf_w
+2026-12-17,2026-11-06,ED,Wells Fargo,main,pt_raise,Overweight,Overweight,118.0,134.0,live+res_etf_w
+2026-12-17,2026-11-10,EOG,Susquehanna,main,pt_raise,Positive,Positive,187.0,196.0,res_spx+res_spx_h
+2026-12-17,2026-11-09,EOG,UBS,main,pt_raise,Buy,Buy,186.0,190.0,res_spx+res_spx_h
+2026-12-17,2026-11-09,EOG,Truist Securities,main,pt_raise,Hold,Hold,160.0,166.0,res_spx+res_spx_h
+2026-12-17,2026-11-06,EOG,Barclays,main,pt_raise,Equal-Weight,Equal-Weight,147.0,155.0,res_spx+res_spx_h
+2026-12-17,2026-11-02,ILMN,Citigroup,main,pt_raise,Sell,Sell,113.0,210.0,l500_combo+l500_combo40+l500_spx+l500_vol+res_spx+res_spx_h
+2026-12-17,2026-11-12,INTC,B of A Securities,main,pt_cut,Neutral,Neutral,100.0,80.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-10,LITE,UBS,main,pt_cut,Neutral,Neutral,960.0,686.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-10,LITE,Bernstein,main,pt_raise,Outperform,Outperform,635.0,700.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,LITE,B. Riley Securities,down,down,Buy,Neutral,1142.0,770.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,LITE,TD Cowen,main,pt_cut,Hold,Hold,820.0,685.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,LITE,Susquehanna,main,pt_cut,Positive,Positive,1100.0,950.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,LITE,Rosenblatt,main,pt_cut,Buy,Buy,1300.0,900.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,LITE,Needham,main,pt_cut,Buy,Buy,1040.0,800.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,LNG,Scotiabank,main,pt_raise,Sector Outperform,Sector Outperform,311.0,327.0,res_spx+res_spx_h
+2026-12-17,2026-11-03,LNG,TD Cowen,main,pt_raise,Buy,Buy,325.0,352.0,res_spx+res_spx_h
+2026-12-17,2026-11-05,MPC,Piper Sandler,main,pt_raise,Overweight,Overweight,462.0,466.0,l500_combo+l500_combo40+l500_spx+l500_vol+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-04,MPC,Wells Fargo,main,pt_raise,Overweight,Overweight,560.0,564.0,l500_combo+l500_combo40+l500_spx+l500_vol+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-04,MPC,Morgan Stanley,main,pt_raise,Overweight,Overweight,453.0,458.0,l500_combo+l500_combo40+l500_spx+l500_vol+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-09,MRNA,Goldman Sachs,main,pt_raise,Neutral,Neutral,137.0,195.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-09,MRNA,Piper Sandler,reit,pt_raise,Overweight,Overweight,230.0,305.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-09,MRVL,B. Riley Securities,main,pt_cut,Buy,Buy,275.0,250.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,B. Riley Securities,main,pt_cut,Buy,Buy,365.0,275.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,Wells Fargo,main,pt_cut,Overweight,Overweight,365.0,285.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,TD Cowen,down,down,Buy,Hold,350.0,175.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,RBC Capital,main,pt_cut,Outperform,Outperform,425.0,250.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,Susquehanna,main,pt_cut,Positive,Positive,340.0,300.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,Rosenblatt,main,,Buy,Buy,300.0,300.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,Cantor Fitzgerald,main,pt_cut,Neutral,Neutral,350.0,225.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,Needham,main,pt_cut,Buy,Buy,400.0,300.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-03,MRVL,B of A Securities,down,down,Buy,Neutral,400.0,225.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-04,NBIS,Citigroup,main,pt_cut,Buy,Buy,324.0,265.0,l500_combo40
+2026-12-17,2026-11-09,NTRA,Baird,main,pt_cut,Outperform,Outperform,458.0,403.0,l500_combo40
+2026-12-17,2026-11-06,NTRA,JP Morgan,main,pt_cut,Overweight,Overweight,460.0,405.0,l500_combo40
+2026-12-17,2026-11-06,NTRA,Evercore ISI Group,main,pt_cut,Outperform,Outperform,468.0,400.0,l500_combo40
+2026-12-17,2026-11-11,OXY,Wells Fargo,main,pt_cut,Overweight,Overweight,82.0,76.0,res_spx+res_spx_h
+2026-12-17,2026-11-12,PANW,Jefferies,main,pt_cut,Buy,Buy,450.0,400.0,l500_combo40
+2026-12-17,2026-11-04,PSX,Citigroup,main,pt_raise,Neutral,Neutral,297.0,302.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,PSX,Morgan Stanley,main,pt_raise,Overweight,Overweight,284.0,290.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,RPRX,Citigroup,main,pt_raise,Buy,Buy,70.0,78.0,live+res_etf_w+res_spx
+2026-12-17,2026-11-06,RVMD,HC Wainwright & Co.,main,pt_raise,Buy,Buy,280.0,350.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,RVMD,TD Cowen,main,pt_raise,Buy,Buy,250.0,270.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,RVMD,RBC Capital,main,pt_raise,Outperform,Outperform,260.0,321.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,RVMD,Piper Sandler,main,pt_raise,Overweight,Overweight,210.0,222.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,RVMD,Truist Securities,reit,pt_raise,Buy,Buy,241.0,261.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,RVMD,Guggenheim,main,pt_raise,Buy,Buy,275.0,298.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-05,RVMD,Evercore ISI Group,main,pt_raise,Outperform,Outperform,320.0,340.0,l500_combo+l500_combo40+l500_spx+l500_vol
+2026-12-17,2026-11-09,SMTC,B. Riley Securities,main,pt_cut,Buy,Buy,210.0,190.0,l500_combo40
+2026-12-17,2026-11-09,SN,Guggenheim,main,pt_raise,Buy,Buy,210.0,250.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,SN,JP Morgan,main,pt_raise,Overweight,Overweight,223.0,243.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-05,SN,BTIG,main,pt_raise,Buy,Buy,245.0,250.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,SN,BTIG,init,init_bull,,Buy,0.0,245.0,l500_combo40+live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-02,SNDK,Fox Advisors,down,down,Overweight,Equal-Weight,0.0,0.0,l500_combo+l500_combo40+l500_spx+l500_vol+live+res_etf_w+res_spx_h
+2026-12-17,2026-11-12,TGT,UBS,main,pt_raise,Buy,Buy,185.0,205.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-12,TGT,Guggenheim,reit,,Buy,Buy,175.0,175.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-09,TGT,JP Morgan,main,pt_raise,Neutral,Neutral,157.0,163.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-10,TRGP,Morgan Stanley,main,pt_raise,Overweight,Overweight,359.0,362.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-10,TRGP,Scotiabank,main,pt_raise,Sector Outperform,Sector Outperform,319.0,325.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-09,TRGP,Wells Fargo,main,pt_raise,Overweight,Overweight,324.0,330.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-07,TRGP,Jefferies,main,pt_cut,Buy,Buy,326.0,311.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-06,TRGP,Citigroup,main,pt_raise,Buy,Buy,325.0,338.0,live+res_etf_w+res_spx+res_spx_h
+2026-12-17,2026-11-03,TSEM,Wedbush,main,pt_cut,Neutral,Neutral,300.0,190.0,l500_combo40
+2026-12-17,2026-11-03,TSEM,Susquehanna,main,pt_cut,Positive,Positive,355.0,305.0,l500_combo40
+2026-12-17,2026-11-03,TSEM,Stifel,main,pt_cut,Buy,Buy,270.0,235.0,l500_combo40
+2026-12-17,2026-11-05,TWLO,Tigress Financial,main,pt_raise,Buy,Buy,255.0,320.0,l500_combo40
+2026-12-17,2026-11-03,TWLO,HSBC,up,up,Reduce,Hold,211.0,215.0,l500_combo40
+2026-12-17,2026-11-12,XOM,Bernstein,main,pt_cut,Outperform,Outperform,193.0,186.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-07,XOM,Freedom Broker,main,pt_raise,Hold,Hold,142.0,162.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-04,XOM,Citigroup,main,pt_raise,Neutral,Neutral,155.0,175.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-04,XOM,TD Cowen,main,pt_raise,Buy,Buy,180.0,193.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-02,XOM,UBS,main,pt_raise,Buy,Buy,199.0,213.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-02,XOM,Morgan Stanley,main,pt_raise,Overweight,Overweight,185.0,187.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-02,XOM,Evercore ISI Group,main,pt_raise,Outperform,Outperform,185.0,200.0,live+res_etf_w+res_spx_h
+2026-12-17,2026-11-02,XOM,Wells Fargo,main,pt_raise,Equal-Weight,Equal-Weight,182.0,189.0,live+res_etf_w+res_spx_h
