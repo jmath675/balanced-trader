@@ -1,0 +1,40 @@
+Q4 placebo timing: trader/research/luck36/r35_10, 1000 shifts of non-'always' regime flags (offset 1..n-1, one per regime per shift), seed 36, half 2022-11-30
+trials 32 (always-regime trials unshiftable, left out); rule = both halves beat baseline, Sharpe >= baseline, maxDD within 3 points
+real trials passing the rule: 12
+FAMILY false-positive rate (share of shifts where ANY trial passes the rule): 0.982
+mean per-trial placebo pass rate: 0.149, max 0.220
+trials with placebo p <= 0.05: 8 of 32 (about 1.6 expected by chance)
+
+trial                  real_exc%  pass       p  plc_pass
+rev20.breadth30            65.22     1   0.004     0.220
+rev20.dd10_vixfall         85.69     1   0.005     0.174
+rev20.dji10                70.00     0   0.015     0.165
+beta.dji10                104.37     1   0.019     0.209
+lows52.dd10_vixfall        51.88     1   0.026     0.112
+lows52.breadth30           53.00     1   0.027     0.132
+rev20.dd10_turn            45.17     1   0.034     0.180
+beta.dd10_vixfall          76.28     1   0.039     0.202
+lows52.credit              53.87     1   0.053     0.106
+rev20.dd10                 47.36     1   0.062     0.154
+beta.dd10                  62.41     1   0.081     0.175
+beta.dd10_turn             48.42     0   0.108     0.188
+beta.breadth30             45.96     1   0.109     0.206
+rev20.credit               38.25     1   0.117     0.157
+lows52.dd10                19.09     0   0.146     0.113
+sect3.dd10_turn             6.01     0   0.193     0.100
+lows52.dd10_turn           13.35     0   0.194     0.117
+sect3.dd10_vixfall          5.09     0   0.245     0.108
+beta.credit                18.86     0   0.271     0.155
+lows52.dji10               -4.41     0   0.277     0.113
+sect3.dd10                 -9.44     0   0.361     0.072
+lows52.lows10             -13.33     0   0.395     0.126
+sect3.credit              -13.79     0   0.416     0.087
+sect3.breadth30            -7.35     0   0.478     0.164
+sect3.lows10              -17.94     0   0.548     0.123
+sect3.dji10               -26.91     0   0.611     0.101
+beta.lows10               -45.43     0   0.717     0.164
+rev20.lows10              -43.50     0   0.767     0.162
+beta.vixspike             -43.30     0   0.883     0.184
+lows52.vixspike           -41.95     0   0.927     0.168
+sect3.vixspike            -32.71     0   0.956     0.132
+rev20.vixspike            -68.04     0   0.988     0.186

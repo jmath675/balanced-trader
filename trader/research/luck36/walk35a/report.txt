@@ -1,0 +1,28 @@
+Q6 walk-forward: trader/research/luck36/r35_10, 32 trials, yearly re-selection from 2020-11-30, 6 out-of-sample years (2020-11-30 -> 2026-11-20), seed 36
+in-sample rule uses the in-sample midpoint as half split; DSR N = 32; Holm 5% on stationary-bootstrap (block 20, 500 resamples) p-values of all trials; equal weight across chosen books; baseline when none chosen; P5 = best in-sample return, no rule
+periods shorter than 200 sessions are dropped; the combined books are the full-sample curves (combiner is causal)
+
+pol  OOS ret%  Sharpe   maxDD% worst12m%  years
+P0      249.6    0.92    -36.2     -32.5   0/6
+P1      230.7    0.87    -39.7     -36.2   6/6
+P2      249.6    0.92    -36.2     -32.5   0/6
+P3      227.3    0.87    -39.7     -36.2   2/6
+P4      249.6    0.92    -36.2     -32.5   0/6
+P5      238.6    0.89    -39.0     -35.5   6/6
+
+yearly return difference, mean [95% bootstrap over 6 years], percentage points
+  P1 - P0: -0.68 [-2.79, +0.78]
+  P2 - P0: +0.00 [+0.00, +0.00]
+  P3 - P0: -0.93 [-2.78, +0.00]
+  P4 - P0: +0.00 [+0.00, +0.00]
+  P5 - P0: -0.25 [-2.10, +1.73]
+  P1 - P2: -0.68 [-2.78, +0.78]
+mechanical verdict rule: NOT DECISIVE (P1 maxDD -39.7%, P2 maxDD -36.2%)
+
+per year: cutoff, trials chosen P1/P2/P3/P4, returns P0 P1 P2 P5 (%)
+  2020-11-30  2/ 0/ 2/ 0    24.6   24.6   24.6   24.6
+  2021-11-30  2/ 0/ 2/ 0   -12.7  -18.3  -12.7  -16.2
+  2022-11-30  8/ 0/ 0/ 0    10.1   10.0   10.1    8.0
+  2023-11-30  8/ 0/ 0/ 0    73.9   73.9   73.9   73.9
+  2024-12-02  8/ 0/ 0/ 0    41.5   43.1   41.5   45.6
+  2025-12-01 10/ 0/ 0/ 0    18.6   18.6   18.6   18.6

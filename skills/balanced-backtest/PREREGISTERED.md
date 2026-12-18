@@ -989,3 +989,70 @@ VERDICT: NO CANDIDATE. No regime in either round passed test A AND survived test
 Reading: the only consistent theme is "tightening/inflation environment -> staples, health care and energy funds" (fed_first_hike, infl_high,
 dollar_surge all point the same way). Recession and credit-stress signals arrive too late or too often; volatility/leadership gates mostly cut
 time in a tilt that works better held always. Nothing changes paper or live trading.
+## Addendum 36 (2026-12-15): challenge the luck check (deflated Sharpe), EXPLORATORY, research only (written before any run)
+Owner's question: is the luck check (deflated Sharpe ratio, DSR, Bailey & Lopez de Prado 2014, used as a "could be luck" label since Addendum 34)
+keeping us from return, or is it limiting losses? Every recent survivor failed it (DSR 0.04-0.56). Nothing here changes paper, auto, orders or the
+live account, and no rule from Addenda 34-35 is re-judged: this addendum judges the CHECK, not the sleeves.
+Data: the daily curves of the 36 (Addendum 34) + 32 (35A) sleeve x regime trials next to the live core (10y and 5y windows) and the 18 (35B) sector
+trials next to the S&P (1999-12 -> 2026-11), all at w = 20% with the existing combiner (`regime_sleeves.combine`). 35A and 35B curves are
+re-dumped by the research job from the same scripts and parameters (a `--dump` flag only; no rule or parameter changes). Scripts:
+`scripts/luckcheck.py` (methods), `scripts/luck_sim.py` (placebo, power, walk-forward). Stdlib only. Seeds 36.
+Questions and tests (fixed now):
+- Q1 Is the deflation what fails them? Report, for every rule survivor, the plain probabilistic Sharpe (PSR vs 0, no multiple-testing
+  penalty, N = 1), DSR at N = 1, 2, 5, 10, N_eff and the N used before, and the minimum track record length (years of data needed for PSR >= 0.95
+  at the observed information ratio). If PSR (N = 1) is already below 0.95, the multiple-testing penalty is NOT what fails them.
+- Q2 Is N too big? Effective number of independent trials N_eff from the eigenvalues of the correlation matrix of the trials' daily excess
+  returns (participation ratio (sum l)^2 / sum l^2, and the count of eigenvalues needed for 95% of variance); DSR recomputed with N_eff.
+  Also report the implementation check: the trial-Sharpe variance used by the DSR comes from the window's own trials while N may count
+  earlier addenda; we report DSR with variance and N from the same set.
+- Q3 Other luck checks on the same trials: stationary-bootstrap (mean block 20 sessions, 2,000 resamples) p-value of mean daily excess > 0 per
+  trial; Holm and Benjamini-Hochberg at 5%; White's Reality Check and Hansen's SPA for "best trial beats the core"; probability of backtest
+  overfitting (PBO) by CSCV with 16 blocks (Bailey et al. 2017). Reported side by side with the DSR.
+- Q4 Placebo timing (calibration, the most direct luck test for regime sleeves): shift each trial's weekly regime-on series by a random
+  circular offset (keeps the share and clustering of on-weeks, breaks the link to real market drops), 1,000 shifts. Report, per trial, where
+  the real result ranks among its shifts (one-sided p), and for the family the share of shifts in which ANY trial passes the Addendum 34 rule
+  (false-positive rate of the rule alone). If the rule alone already passes placebo trials rarely (<= 5%), the DSR adds little protection; if
+  often, the DSR (or a stand-in) is needed.
+- Q5 Power: synthetic worlds where the sleeve's true in-regime edge equals the observed mean (weekly stationary bootstrap of on-weeks with that
+  mean kept) vs zero edge. Share of worlds where DSR >= 0.95 (N used before and N_eff), PSR >= 0.95, and the Addendum 34 rule passes, for
+  9 years and for 27 years of data. A check with power < 20% at the observed edge cannot tell a real edge from luck; it is not protecting
+  money, it is just silent.
+- Q6 Out of sample (what would actually have happened): walk-forward with yearly re-selection on (a) the 35B sector trials (select on data up to
+  each Nov 30 from 2005, hold the next 12 months, 21 out-of-sample years) and (b) the Addendum 34 + 35A trials (select from 2020-11-30, 6 years,
+  descriptive only). Selection policies: P0 baseline only; P1 every trial that passes the in-sample rule (beats baseline in both in-sample
+  halves, Sharpe >= baseline, maxDD within 3 points), equal weight across chosen trials' combined books; P2 = P1 AND DSR >= 0.95; P3 = P1 AND
+  PSR >= 0.95; P4 = P1 AND Holm-significant; P5 the single best in-sample trial by return. Report out-of-sample return, Sharpe, maxDD and
+  worst 12-month period vs P0, and how often each policy holds anything.
+Verdict rule (fixed now): the DSR is COSTING RETURN if P1 beats P2 out of sample in the 21-year walk-forward by more than its 95% bootstrap
+interval of yearly differences (excludes zero) without a deeper maxDD than 3 points; it is LIMITING LOSSES if P2 beats P1 the same way; otherwise
+it is NOT DECISIVE and the reading falls to Q4/Q5 (calibration and power). Any proposed replacement check earns a new preregistration only.
+Caveats fixed now: the 10y window has 4-5 drawdown episodes, so Q6(b) is anecdote; 35B sector funds are survivorship-free but price-only; all
+trials share the core or the S&P as baseline, so they are positively correlated, which is exactly what N_eff measures.
+
+## Results of Addendum 36 (`trader/research/luck36/`; research job 2026-12-15 20:0x UTC, run 49635015637)
+VERDICT BY THE RULE: NOT DECISIVE. The deflated Sharpe neither cost return nor saved money out of sample, because the trials it rejected made
+almost no difference either way. Reading falls to Q4/Q5: the DSR has close to zero power for 20% regime sleeves, and the Addendum 34 rule alone
+passes random timing most of the time.
+- Q1 (penalty?): with NO multiple-testing penalty (PSR, N = 1) the survivors still mostly fail 0.95: Addendum 34 rev20.dd10 0.815, beta.dd10
+  0.780; 35A 0.75-0.947 (best rev20.dd10_vixfall 0.947); 35B sec_loser3.dd10_turn 0.952 (the only one >= 0.95). Minimum track record at the
+  observed edge: 9-52 years (35A), 30-41 (34), 26-510 (35B). The deflation is not what fails them; the sample is too short for the size of edge.
+- Q2 (N too big?): N_eff (participation ratio) 6.5 of 36 (34), 4.6 of 32 (35A), 6.3 of 18 (35B). DSR at N_eff: 0.30-0.76; no line reaches 0.95.
+  N = 136/168 overstated the penalty, but fixing it does not change any label.
+- Q3 (other checks): bootstrap Holm and BH reject nothing in any set. White RC p 0.65 / 0.32 / 0.12, Hansen SPA 0.61 / 0.58 / 0.39, PBO 0.54 /
+  0.58 / 0.30 (34 / 35A / 35B). No set-level evidence of an edge; 35B is the closest.
+- Q4 (placebo timing, 1,000 circular shifts): the Addendum 34 rule passes AT LEAST ONE random-timed trial in 95% (34), 98% (35A) and 83% (35B) of
+  shifts; mean per-trial placebo pass rate 11-15%. The rule alone does not filter luck. Real timing does beat random timing more often than
+  chance: trials with placebo p <= 0.05: 2 of 27 (34; ~1.4 expected), 8 of 32 (35A; ~1.6 expected), 3 of 18 (35B; ~0.9 expected). Only
+  sec_loser3.dd10_turn (35B, p 0.002) survives Holm across its family (0.002 x 18 = 0.036). Buying at VIX spikes is the worst timing in every set.
+- Q5 (power, weekly approximation): at the observed edge the DSR flags a real edge in a median 0-1% of synthetic worlds (9-10y) and 1-4% (27y,
+  3x tiling); PSR 12-25% (1x) and 20-48% (3x). Under zero edge PSR's false-positive rate is 3-5% (calibrated), the DSR's ~0%. Best case
+  sec_loser3.dd10_turn: DSR power 26% on 27 years, 86% on 81. The DSR as used is not protecting money; it is silent.
+- Q6 (walk-forward, yearly re-selection): 35B 21 years 2005-2026: P0 S&P +453.1%, P1 every in-sample rule passer +452.1%, P2 (DSR gate) never
+  holds anything = P0, P3 +450.3%, P5 best backtest +456.7%; P1 - P2 -0.00 points a year [-0.09, +0.08]; maxDD -57.0% vs -56.8%. Stock sleeves
+  (6 years, descriptive): 34 P1 +251.8% vs P0 +262.9% (maxDD -38.0 vs -37.0); 35A P1 +230.7% vs +249.6% (maxDD -39.7 vs -36.2), P5 +238.6%.
+  So taking rule winners would have cost 11-19 points over 2020-2026 with a deeper drawdown; the DSR's "no" happened to avoid that, but by
+  saying no to everything, not by telling good from bad.
+Reading: the luck check is not costing ROI. It is also not a working filter: it rejects every regime sleeve regardless of merit. What has
+limited losses is the policy around it (paper track only, nothing adopted). A better-matched check for regime sleeves is the placebo-timing test
+with a family correction, which has a calibrated false-positive rate and some power; adopting it would need a new preregistration. Nothing in
+paper, auto, orders or the live account changes.

@@ -1,0 +1,14 @@
+Q5 power: trader/research/sleeves34_10, 1000 worlds per cell, seed 36, half 2022-11-30. WEEKLY approximation: combined weekly excess = 20% x (sleeve - baseline weekly) on on-weeks, 0 off-weeks
+(no move cost, week = signal-to-signal). Stationary bootstrap of on-weeks (mean block 4). H1 keeps the observed mean, H0 demeans. 1x = 526 weeks, 3x = tiled x3 (cross-trial Sharpe variance for the DSR divided by 3).
+DSR cutoff: N = 36 trials in the set and N = 136; trial-Sharpe variance from the real weekly series of all trials. Trials with real in-regime mean > 0: 20 of 36.
+
+len  hyp PSR>=.95   DSR(N) DSR(136)  halves+ PSR&half   (median share of worlds over trials)
+1x   H1     0.122    0.000    0.000    0.413    0.105
+1x   H0     0.040    0.000    0.000    0.248    0.033
+3x   H1     0.196    0.002    0.000    0.552    0.168
+3x   H0     0.034    0.000    0.000    0.247    0.031
+
+largest real edge: beta.dd10 mean weekly excess 0.6744%, on-weeks 89
+  1x H1: PSR 0.194 DSR(N) 0.000 DSR(136) 0.000 halves+ 0.549 | H0: PSR 0.048 DSR(N) 0.000 halves+ 0.257
+  3x H1: PSR 0.412 DSR(N) 0.003 DSR(136) 0.000 halves+ 0.709 | H0: PSR 0.034 DSR(N) 0.000 halves+ 0.263
+trials with H1 DSR(N) power < 20% at 1x: 20 of 20; at 3x: 20 of 20

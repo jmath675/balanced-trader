@@ -110,6 +110,11 @@ def cmd_run(a):
     cv2, flags = simulate(data, idx, cal, etfs, vix, dji, hyg, ief)
     cv = {**cv1, **cv2}
     od = os.path.join(a.out_dir, "regime35"); os.makedirs(od, exist_ok=True)
+    if a.dump:
+        with open(os.path.join(od, "equity.csv"), "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["date", "core"] + SLEEVES)
+            for i, d in enumerate(cal):
+                w.writerow([d, round(core[i], 2)] + [round(cv[s][i], 2) for s in SLEEVES])
     with open(os.path.join(od, "regimes.csv"), "w", newline="") as fh:
         w = csv.writer(fh); w.writerow(["date"] + REGIMES)
         for j, k in enumerate(sig):
@@ -170,6 +175,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run"); r.add_argument("--out-dir", default="trader10"); r.add_argument("--start", default="2017-11-30")
     r.add_argument("--end", default="2026-11-20"); r.add_argument("--half", default="2022-11-30"); r.add_argument("--core", required=True)
+    r.add_argument("--dump", action="store_true", help="also write regime35/equity.csv (date, core, sleeves)")
     j = sub.add_parser("judge"); j.add_argument("ten"); j.add_argument("five"); j.add_argument("--out", default="trader/research/regime35")
     a = ap.parse_args(argv)
     (cmd_run if a.cmd == "run" else cmd_judge)(a)

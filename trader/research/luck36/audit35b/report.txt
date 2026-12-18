@@ -1,0 +1,16 @@
+Luck-check audit: trader/research/luck36/long, w=20%, 18 trials (18 non-zero)
+N_eff participation ratio 6.25, eigenvalues for 95% variance 12
+Trial-Sharpe variance (per day) 9.804e-05, sd 0.0099
+SR0 (per day) N=1 0.0000, N=2 0.0051, N=5 0.0118, N=10 0.0156, N=6.3 0.0131, N=18 0.0184, N=18 0.0184
+White RC p 0.116, Hansen SPA p 0.389, PBO 0.301
+Bootstrap p<=0.05: 2 trials; Holm rejects 0, BH rejects 0
+DSR columns: 1 2 5 10 neff ntr nprev
+
+Rule survivors: sec_loser3.dd20, sec_loser3.dd10_turn, sec_loser3.dd10_vixfall, sec_all.dd10_vixfall
+sec_loser3.dd20 ret 408%  PSR 0.756  DSR 1=0.756 2=0.606 5=0.389 10=0.276 neff=0.348 ntr=0.205 nprev=0.205  MinTRL 151.5y  boot p 0.208  Holm n BH n
+sec_loser3.dd10_turn ret 431%  PSR 0.952  DSR 1=0.952 2=0.892 5=0.754 10=0.646 neff=0.719 ntr=0.558 nprev=0.558  MinTRL 26.3y  boot p 0.045  Holm n BH n
+sec_loser3.dd10_vixfall ret 401%  PSR 0.647  DSR 1=0.647 2=0.482 5=0.277 10=0.183 neff=0.242 ntr=0.129 nprev=0.129  MinTRL 509.9y  boot p 0.343  Holm n BH n
+sec_all.dd10_vixfall ret 398%  PSR 0.669  DSR 1=0.669 2=0.505 5=0.296 10=0.199 neff=0.261 ntr=0.142 nprev=0.142  MinTRL 382.0y  boot p 0.249  Holm n BH n
+
+Lowest bootstrap p: sec_loser3.dd10_turn 0.045, sec_loser3.dd10 0.046, sec_beta3.dji10 0.089, sec_loser3.dji10 0.177, sec_beta3.dd20 0.197
+Runtime 8 s

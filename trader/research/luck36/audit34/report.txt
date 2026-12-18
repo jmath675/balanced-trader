@@ -1,0 +1,14 @@
+Luck-check audit: trader/research/sleeves34_10 + trader/research/sleeves34_5, w=20%, 36 trials (36 non-zero)
+N_eff participation ratio 6.48, eigenvalues for 95% variance 22
+Trial-Sharpe variance (per day) 4.129e-04, sd 0.0203
+SR0 (per day) N=1 0.0000, N=2 0.0106, N=5 0.0242, N=10 0.0320, N=6.5 0.0273, N=36 0.0436, N=136 0.0536
+White RC p 0.652, Hansen SPA p 0.610, PBO 0.536
+Bootstrap p<=0.05: 0 trials; Holm rejects 0, BH rejects 0
+DSR columns: 1 2 5 10 neff ntr nprev
+
+Rule survivors: rev20.dd10, beta.dd10
+rev20.dd10 ret 669%  PSR 0.815  DSR 1=0.815 2=0.651 5=0.393 10=0.260 neff=0.338 ntr=0.114 nprev=0.046  MinTRL 30.2y  boot p 0.182  Holm n BH n
+beta.dd10 ret 676%  PSR 0.780  DSR 1=0.780 2=0.605 5=0.348 10=0.223 neff=0.296 ntr=0.094 nprev=0.036  MinTRL 40.7y  boot p 0.204  Holm n BH n
+
+Lowest bootstrap p: mom10.always 0.067, mom10.bear200 0.120, mega.dd10 0.148, mom10.vix25 0.155, mega.vix25 0.166
+Runtime 5 s

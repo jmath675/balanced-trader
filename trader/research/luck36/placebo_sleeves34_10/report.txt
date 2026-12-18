@@ -1,0 +1,35 @@
+Q4 placebo timing: trader/research/sleeves34_10, 1000 shifts of non-'always' regime flags (offset 1..n-1, one per regime per shift), seed 36, half 2022-11-30
+trials 27 (always-regime trials unshiftable, left out); rule = both halves beat baseline, Sharpe >= baseline, maxDD within 3 points
+real trials passing the rule: 8
+FAMILY false-positive rate (share of shifts where ANY trial passes the rule): 0.953
+mean per-trial placebo pass rate: 0.118, max 0.342
+trials with placebo p <= 0.05: 2 of 27 (about 1.4 expected by chance)
+
+trial                  real_exc%  pass       p  plc_pass
+rev20.dd10                 60.55     1   0.020     0.116
+ipo.dd10                   29.56     1   0.043     0.030
+beta.dd10                  67.37     1   0.059     0.164
+ipo.bear200                -6.59     0   0.107     0.013
+crashdip.dd10              23.32     1   0.123     0.092
+newsgap.dd10              -10.60     0   0.167     0.020
+mega.vix25                 22.29     1   0.176     0.176
+crashdip.bear200            1.81     0   0.243     0.118
+mom10.vix25                27.73     1   0.245     0.280
+rev20.vix25                14.79     0   0.246     0.132
+crashdip.vix25              8.26     0   0.247     0.120
+rev20.bear200               2.32     0   0.259     0.099
+mega.dd10                  18.98     1   0.268     0.231
+beta.vix25                 16.31     0   0.296     0.171
+mega.bear200               14.06     1   0.309     0.194
+ipo.vix25                 -30.91     0   0.333     0.032
+preearn.dd10              -24.28     0   0.342     0.013
+beta.bear200                6.53     0   0.347     0.127
+preearn.vix25             -31.62     0   0.413     0.016
+mom10.bear200              18.22     0   0.432     0.342
+small.vix25                -8.23     0   0.458     0.114
+small.dd10                -14.41     0   0.525     0.115
+newsgap.vix25             -38.09     0   0.564     0.051
+newsgap.bear200           -45.95     0   0.566     0.030
+mom10.dd10                  2.10     0   0.602     0.288
+preearn.bear200           -56.83     0   0.694     0.000
+small.bear200             -28.96     0   0.694     0.108
