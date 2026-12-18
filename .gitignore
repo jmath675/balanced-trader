@@ -18,3 +18,4 @@ trader/events8k.json
 trader/xbrl_eps.json
 trader/xbrl_shares.json
 trader/events/events.csv
+trader/recovery/data/

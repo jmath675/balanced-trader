@@ -50,3 +50,11 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - `py skills\balanced-backtest\scripts\ghtraders.py --out-dir trader10 --etfs "..."` (or the research GitHub job) -> trader\research\ghtraders_10 / _5.
 - Clenow (Stocks on the Move, Trading Evolved) and je-suis-tm/quant-trading indicators (MACD, SAR, AO, RSI), standalone and as tweaks to the core.
 - Result: none beats the live core (10y +602.3%, 5y +219.7%). Inverse-volatility weights cut drawdown ~3-6 points but cost 46-100 points of return.
+
+## Research only: recessions, crashes and calling the upturn (Addendum 29, 2026-12-18)
+- `py skills\balanced-backtest\scripts\recovery.py` (downloads ^GSPC daily since 1927 and FRED series once to trader\recovery\data)
+  -> trader\recovery\report.txt, bears.csv, drawdowns.csv, recessions.csv, signals.csv.
+- Averages: post-war bear -28.5%, ~12 months down, ~15 months back to the old peak; recessions median 10 months. Stocks bottom a
+  median 5 months before the recession ends; claims peak ~1 month before; unemployment peaks ~3 months after.
+- Calling the swing: nothing passes. Every signal pays 15-33% over the exact low. A trend turn (close > 200-day, or month-end >
+  10-month average) pays about the same as blind buying at -20% but with ~-6% further loss instead of ~-17%. Nothing adopted.
