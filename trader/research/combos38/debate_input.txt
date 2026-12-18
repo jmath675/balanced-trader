@@ -1,0 +1,86 @@
+Addendum 38 verdict (cells at w = 20%; 126 non-always cells in both windows)
+
+F1 FAMILY TIMING: statistic 1 = non-always cells passing RULE34 in BOTH windows; statistic 2 = mean 10y in-condition weekly t-stat.
+  Null: 200 joint circular shifts, seed 38. One shift per window per draw (the windows have different lengths, so s10 in [52, L10-52] and
+  s5 in [52, L5-52] are drawn from the same RNG, in that order), applied to all conditions at once in that window.
+  The observed count is recomputed at WEEKLY granularity (same footing as the shifted null); the p-value uses that count.
+  count: observed weekly 23 (daily-based 22), null mean 1.44, max 14, p = 0.000
+  mean t: observed -0.330, null mean -0.670, p = 0.030
+  F1: SUPPORTED
+
+F2 COMBINATION VALUE: combination beats all its parents (daily combined-book return, same condition), 80 cells.
+  10y 16 (coin-flip expectation 40, P(>=) 1.000); 5y 16 (40, 1.000); both 11 (20, 0.995)  [binomial; cells correlated: indicative]
+
+RULE34 in both windows (daily): 22 cells; PROMISING (RULE34 both + placebo >= 0.90 + F2 both for combinations): 13
+  PROMISING cells
+    BETA.dd10            placebo 0.92 F2 1/1 DSR144 0.002052
+    BETA.dd10_vixfall    placebo 0.956 F2 1/1 DSR144 0.006163
+    LOW.dd10             placebo 0.998 F2 1/1 DSR144 0.004532
+    LOW.dd10_turn        placebo 0.982 F2 1/1 DSR144 0.007255
+    LOW.dd10_vixfall     placebo 1.0 F2 1/1 DSR144 0.019381
+    DD.dd10_vixfall      placebo 0.982 F2 1/1 DSR144 0.002417
+    REV.dd10             placebo 0.966 F2 1/1 DSR144 0.002648
+    REV.dd10_turn        placebo 0.96 F2 1/1 DSR144 0.008059
+    REV.dd10_vixfall     placebo 1.0 F2 1/1 DSR144 0.018579
+    REV.credit           placebo 0.92 F2 1/1 DSR144 0.002308
+    C2.dd10              placebo 0.992 F2 1/1 DSR144 0.006556
+    C2.dd10_turn         placebo 0.978 F2 1/1 DSR144 0.013131
+    C2.dd10_vixfall      placebo 1.0 F2 1/1 DSR144 0.021801
+
+WALK-FORWARD (descriptive, 10y weekly books): year, best-to-date cell, its return, core, #trailing-RULE34 cells, their equal-weight return
+  2020 REV.calm               +63.7% core   +70.5%    8 cells   +72.9%
+  2021 DD.dd10_vixfall        +13.7% core   +13.7%   15 cells   +13.6%
+  2022 DD.dd10_vixfall        -15.2% core   -11.6%   15 cells   -13.5%
+  2023 C1.dd10_vixfall        +20.3% core   +20.4%   13 cells   +21.7%
+  2024 C1.dd10_vixfall        +40.2% core   +40.2%   23 cells   +40.2%
+  2025 C1.dd10_vixfall        +60.3% core   +58.2%   24 cells   +59.5%
+  2026 C1.dd10_vixfall        +15.7% core   +15.7%   26 cells   +15.5%
+core 10y +558.6% Sharpe 0.922 maxDD -36.3% | 5y +219.7% Sharpe 1.265 maxDD -22.7%
+BETA.credit 10y +574.3 h1 129.6 h2 193.7 sh 0.908 dd -34.8 on 60 wk 0.39 [-0.92,1.87] t 0.53 plc 0.73 | 5y +218.4 sh 1.233 dd -24.1 on 12
+BETA.dd10 10y +618.5 h1 130.0 h2 212.4 sh 0.929 dd -37.2 on 89 wk 0.66 [-1.09,2.48] t 0.74 plc 0.92 | 5y +242.6 sh 1.315 dd -22.7 on 26
+BETA.dd10_turn 10y +605.5 h1 120.8 h2 219.6 sh 0.939 dd -40.4 on 45 wk 0.98 [-1.52,3.63] t 0.75 plc 0.912 | 5y +245.2 sh 1.333 dd -22.7 on 15
+BETA.dd10_vixfall 10y +631.3 h1 140.9 h2 203.6 sh 0.950 dd -39.1 on 39 wk 1.54 [-1.10,4.34] t 1.07 plc 0.956 | 5y +228.8 sh 1.290 dd -22.7 on 6
+C1.credit 10y +578.5 h1 119.3 h2 209.4 sh 0.920 dd -36.1 on 60 wk 0.43 [-0.96,1.88] t 0.57 plc 0.828 | 5y +235.2 sh 1.298 dd -21.3 on 12
+C1.dd10 10y +632.4 h1 134.7 h2 212.0 sh 0.945 dd -36.1 on 89 wk 0.74 [-0.58,2.11] t 1.05 plc 0.984 | 5y +237.3 sh 1.306 dd -22.7 on 26
+C1.dd10_turn 10y +632.9 h1 129.8 h2 219.0 sh 0.962 dd -37.6 on 45 wk 1.33 [-0.26,3.19] t 1.55 plc 1.0 | 5y +241.6 sh 1.327 dd -22.7 on 15
+C1.dd10_vixfall 10y +667.4 h1 154.7 h2 201.3 sh 0.978 dd -37.0 on 39 wk 2.11 [0.00,4.30] t 1.90 plc 1.0 | 5y +224.0 sh 1.278 dd -22.7 on 6
+C2.credit 10y +596.6 h1 124.2 h2 210.8 sh 0.922 dd -37.3 on 60 wk 0.70 [-0.84,2.28] t 0.83 plc 0.828 | 5y +236.9 sh 1.291 dd -22.2 on 12
+C2.dd10 10y +655.7 h1 135.9 h2 220.4 sh 0.951 dd -37.3 on 89 wk 0.96 [-0.65,2.65] t 1.14 plc 0.992 | 5y +253.8 sh 1.349 dd -22.7 on 26
+C2.dd10_turn 10y +633.3 h1 127.6 h2 222.2 sh 0.960 dd -38.0 on 45 wk 1.36 [-0.60,3.44] t 1.33 plc 0.978 | 5y +248.4 sh 1.346 dd -22.7 on 15
+C2.dd10_vixfall 10y +663.3 h1 151.0 h2 204.0 sh 0.971 dd -37.4 on 39 wk 2.09 [-0.35,4.49] t 1.63 plc 1.0 | 5y +229.1 sh 1.292 dd -22.7 on 6
+C8.credit 10y +587.7 h1 124.6 h2 206.1 sh 0.945 dd -33.0 on 60 wk 0.39 [-0.63,1.52] t 0.71 plc 0.952 | 5y +231.6 sh 1.312 dd -21.8 on 12
+C8.dd10 10y +601.3 h1 134.1 h2 199.5 sh 0.949 dd -34.9 on 89 wk 0.37 [-0.46,1.18] t 0.91 plc 0.984 | 5y +222.5 sh 1.276 dd -22.7 on 26
+C8.dd10_turn 10y +589.6 h1 126.0 h2 205.2 sh 0.942 dd -36.2 on 45 wk 0.58 [-0.11,1.31] t 1.65 plc 0.958 | 5y +230.3 sh 1.298 dd -22.7 on 15
+C8.dd10_vixfall 10y +622.1 h1 143.8 h2 196.2 sh 0.959 dd -36.3 on 39 wk 1.26 [-0.03,2.59] t 1.88 plc 0.998 | 5y +220.9 sh 1.270 dd -22.7 on 6
+DD.credit 10y +526.1 h1 107.9 h2 201.2 sh 0.883 dd -37.0 on 60 wk -0.26 [-1.88,1.44] t -0.31 plc 0.476 | 5y +226.8 sh 1.271 dd -21.8 on 12
+DD.dd10 10y +577.0 h1 125.4 h2 200.4 sh 0.906 dd -37.0 on 89 wk 0.32 [-1.58,2.36] t 0.32 plc 0.916 | 5y +228.1 sh 1.278 dd -22.7 on 26
+DD.dd10_turn 10y +593.8 h1 121.7 h2 212.9 sh 0.933 dd -40.4 on 45 wk 0.79 [-2.01,3.91] t 0.53 plc 0.92 | 5y +237.5 sh 1.312 dd -22.7 on 15
+DD.dd10_vixfall 10y +617.1 h1 141.2 h2 197.3 sh 0.942 dd -39.2 on 39 wk 1.26 [-1.72,4.53] t 0.75 plc 0.982 | 5y +221.4 sh 1.270 dd -22.7 on 6
+LOW.credit 10y +587.8 h1 121.8 h2 210.0 sh 0.939 dd -33.5 on 60 wk 0.44 [-0.56,1.57] t 0.78 plc 0.958 | 5y +235.9 sh 1.315 dd -21.3 on 12
+LOW.dd10 10y +609.5 h1 135.7 h2 201.1 sh 0.950 dd -34.5 on 89 wk 0.47 [-0.44,1.35] t 1.06 plc 0.998 | 5y +226.4 sh 1.285 dd -22.7 on 26
+LOW.dd10_turn 10y +591.2 h1 124.6 h2 207.7 sh 0.943 dd -36.8 on 45 wk 0.62 [-0.18,1.54] t 1.42 plc 0.982 | 5y +231.2 sh 1.301 dd -22.7 on 15
+LOW.dd10_vixfall 10y +619.9 h1 140.4 h2 199.4 sh 0.959 dd -36.8 on 39 wk 1.22 [-0.20,2.68] t 1.72 plc 1.0 | 5y +223.1 sh 1.276 dd -22.7 on 6
+MOM.credit 10y +536.4 h1 121.0 h2 187.9 sh 0.903 dd -36.6 on 60 wk -0.17 [-0.50,0.12] t -1.05 plc 0.074 | 5y +211.3 sh 1.233 dd -23.8 on 12
+MOM.dd10 10y +552.5 h1 120.9 h2 195.4 sh 0.914 dd -36.4 on 89 wk -0.00 [-0.20,0.19] t -0.04 plc 0.26 | 5y +218.0 sh 1.260 dd -22.7 on 26
+MOM.dd10_turn 10y +554.8 h1 122.1 h2 194.8 sh 0.919 dd -36.4 on 45 wk 0.01 [-0.24,0.23] t 0.07 plc 0.418 | 5y +219.2 sh 1.264 dd -22.7 on 15
+MOM.dd10_vixfall 10y +557.6 h1 122.8 h2 195.1 sh 0.919 dd -36.3 on 39 wk 0.05 [-0.30,0.39] t 0.26 plc 0.448 | 5y +219.6 sh 1.265 dd -22.7 on 6
+REV.credit 10y +601.3 h1 125.8 h2 210.5 sh 0.930 dd -37.5 on 60 wk 0.75 [-0.80,2.33] t 0.90 plc 0.92 | 5y +236.3 sh 1.302 dd -21.7 on 12
+REV.dd10 10y +610.3 h1 130.3 h2 208.4 sh 0.932 dd -37.5 on 89 wk 0.58 [-0.77,1.85] t 0.86 plc 0.966 | 5y +237.2 sh 1.307 dd -22.7 on 26
+REV.dd10_turn 10y +601.8 h1 129.2 h2 206.2 sh 0.947 dd -37.6 on 45 wk 0.81 [-0.27,1.92] t 1.49 plc 0.96 | 5y +232.1 sh 1.302 dd -22.7 on 15
+REV.dd10_vixfall 10y +643.4 h1 147.8 h2 200.0 sh 0.964 dd -37.4 on 39 wk 1.72 [-0.09,3.55] t 1.88 plc 1.0 | 5y +226.1 sh 1.285 dd -22.7 on 6
+Per-episode sum of weekly sleeve-minus-core while ON (10y), by half-year of the ON weeks; n ON weeks in brackets
+ C2.dd10           2018b +9.0(6)  2019a +1.0(2)  2020a +18.4(18)  2022a +19.0(13)  2022b -14.7(30)  2023a +35.6(15)  2023b -1.5(1)  2025a +18.7(4)  mean/wk 0.96
+ C2.dd10_vixfall   2018b +5.2(2)  2019a +1.0(2)  2020a +58.7(14)  2022a -6.7(3)  2022b +8.4(14)  2023a +2.1(1)  2025a +12.8(3)  mean/wk 2.09
+ REV.dd10_vixfall  2018b -2.7(2)  2019a -0.1(2)  2020a +60.2(14)  2022a -5.9(3)  2022b +6.2(14)  2023a +3.2(1)  2025a +6.1(3)  mean/wk 1.72
+ LOW.dd10_vixfall  2018b +1.4(2)  2019a -0.8(2)  2020a +34.1(14)  2022a -3.1(3)  2022b +11.9(14)  2023a +3.7(1)  2025a +0.6(3)  mean/wk 1.22
+ BETA.dd10         2018b +5.1(6)  2019a +1.9(2)  2020a +36.6(18)  2022a +3.0(13)  2022b -27.3(30)  2023a +24.6(15)  2023b -0.3(1)  2025a +15.0(4)  mean/wk 0.66
+ C1.dd10_vixfall   2018b +3.4(2)  2019a -0.3(2)  2020a +57.4(14)  2022a -4.7(3)  2022b +19.6(14)  2023a -0.0(1)  2025a +7.0(3)  mean/wk 2.11
+ REV.credit        2018a -0.1(1)  2018b +1.4(10)  2019a -0.1(6)  2019b -12.6(4)  2020a -0.9(12)  2020b -9.1(2)  2021b +5.1(4)  2022a +36.6(6)  2022b -0.6(3)  2023a +10.1(5)  2024b -4.5(1)  2025a +4.7(2)  2026a +9.1(1)  2026b +5.5(3)  mean/wk 0.75
+ LOW.credit        2018a +3.0(1)  2018b -9.0(10)  2019a -4.9(6)  2019b -16.2(4)  2020a +9.9(12)  2020b -6.0(2)  2021b +14.6(4)  2022a +14.5(6)  2022b -3.1(3)  2023a +6.7(5)  2024b -5.2(1)  2025a -1.2(2)  2026a +9.7(1)  2026b +13.5(3)  mean/wk 0.44
+
+Notes from the coordinator:
+- F2's preregistered "coin-flip expectation 40" is wrong: a combination must beat ALL its parents, so under exchangeability P = 1/3 for a pair (combo vs 2 parents), 1/4 for a triple. Corrected expectation ~ 8 pairs*8 conds/3 + 2*8/4 = 25 cells per window. Observed 16 per window: still below chance. Combinations do not add over their best parent, as a family.
+- Of the 23 F1 passes, 19 are S&P-drawdown conditions (dd10, dd10_turn, dd10_vixfall). The joint shift preserves their correlation, so p accounts for overlap, but this is essentially ONE conditional finding: "when the S&P is 10%+ off its high, rebound-type stocks (short-term losers, high beta, near lows) beat the momentum core."
+- Mechanism candidate: the core is residual momentum; momentum crashes in rebounds after drawdowns (Daniel-Moskowitz 2016). MOM's own dd10 cells are flat (as they must be: MOM sleeve ~ core).
+- dd10 episodes in 10y: 2018Q4, 2020, 2022 (long), 2023-10, 2025-04 (~5 independent). 5y window has only 6 dd10_vixfall ON weeks.
+- Walk-forward (best-to-date cell held each year 2020-26) chained +393.7% vs core +429.5%; equal weight of trailing-RULE34 cells +434.0% vs core +429.5% (2021-26: +208.9% vs +210.5%).
