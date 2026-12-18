@@ -4,18 +4,18 @@ Built from data/ by `marketdata.py summary`. Not advice. FRED values are today's
 
 ## S&P 500 as of 2026-12-18
 
-- Close 7301.47, -6.6% from the all-time closing high (7818.93 on 2026-10-06).
-- 200-day average 7379.42: index is below it (-1.1%).
+- Close 7293.17, -6.7% from the all-time closing high (7818.93 on 2026-10-06).
+- 200-day average 7379.37: index is below it (-1.2%).
 
 | Period | Price return (^GSPC) | Total return (^SP500TR) |
 |---|---|---|
-| 1 month | -0.3% | -0.2% |
-| 3 months | -4.6% | -4.3% |
-| Year to date | +6.7% | +7.9% |
-| 1 year | +7.8% | +9.0% |
-| 3 years | +53.1% | +59.1% |
-| 5 years | +58.0% | +69.7% |
-| 10 years | +223.4% | +280.7% |
+| 1 month | -0.4% | -0.3% |
+| 3 months | -4.7% | -4.4% |
+| Year to date | +6.5% | +7.8% |
+| 1 year | +7.7% | +8.9% |
+| 3 years | +52.9% | +58.9% |
+| 5 years | +57.8% | +69.5% |
+| 10 years | +223.0% | +280.3% |
 
 ## Indicators (latest value)
 
@@ -39,4 +39,4 @@ Built from data/ by `marketdata.py summary`. Not advice. FRED values are today's
 
 ## Cache health
 
-89 series in data/MANIFEST.csv; all fetched on the last run.
+93 series in data/MANIFEST.csv; stale (kept from an earlier run): CLAIMS_DOL.
