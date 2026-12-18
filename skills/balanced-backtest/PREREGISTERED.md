@@ -695,3 +695,164 @@ NOTHING BEATS THE CORE. Note: this job's 10-year cache gives core +638.9% (vs +6
   tries. DSR 0.09 / 0.16: NOT significant (even at N = 25: 0.27 / 0.35). After this many variants, the core's lead over the S&P in
   backtests cannot be told apart from the best of many lucky tries; the forward paper/live record is the evidence that counts.
 Nothing is adopted; paper, auto, orders and the live account are unchanged.
+## Addendum 34 (2026-12-15): sub-strategies as sleeves next to the live core, always or only in a market regime, EXPLORATORY (written before any run)
+Numbering: open PR 4 uses 29-33 and open PR 12 uses 29, so this round is 34. Question (owner): can any earlier sub-plan, or a new idea
+(market-cap tilt, earnings reactions and pre-earnings drift, IPOs, buying dips, companies with notable news), run ALONGSIDE the live core
+(res_etf_w = grid2 `fw_u500_etf`) to raise return, either all the time or only in certain market conditions? Script: `scripts/regime_sleeves.py`
+(stdlib). Parameters come from the published rules (Lehmann 1990 / Nagel 2012 reversal; Frazzini & Lamont 2007 earnings-announcement
+premium; Gervais, Kaniel & Mingelgrin 2001 volume shocks; Daniel & Moskowitz 2016 rebounds; PR 4's Addendum 32 crash-dip selection;
+Addendum 24/25's c10_w), not from our data. Nothing here touches paper.py, auto.py, orders.py or the live account.
+
+Engine for every sleeve: $10k, signal at the close of t, fill at the next open, 0.05% per side, today's stock list. Universe = top 500
+stocks by 50-day dollar volume (momentum.py filters; ETFs excluded), refreshed at month-end. "Weekly" = each ISO week's last session.
+Sleeves (each a standalone book; parameters fixed now):
+- `mom10`  weekly residual-momentum (Addendum 8 score) top 10, equal weight. The Addendum 25 near miss (c10_w).
+- `rev20`  weekly: the 20 stocks with the lowest 5-session return minus the S&P's 5-session return, equal weight (buy the week's losers).
+- `crashdip` daily: close <= 75% of the close 3 sessions earlier -> buy next open, sell at the open 40 sessions after entry; 10 slots of
+           10% of the sleeve's value; deepest drops first when oversubscribed; one event per stock per 40 sessions; idle money in the S&P.
+- `preearn` past announcement days detected from volume: day D with volume >= 3x its prior 50-day average and the highest volume within
+           30 sessions either side. Predicted next report P = D + 364 calendar days (Frazzini & Lamont's one-year-earlier rule; only D at
+           least 330 days before the signal are used). Signal at close t when P is 5-9 calendar days after t; sell at the open of the second
+           session after P. 20 slots of 5%; one trade per stock per 40 sessions; idle money in the S&P.
+- `newsgap` daily: volume >= 3x prior 50-day average AND the day's return minus the S&P's >= +5% (an earnings beat, product launch or other
+           notable news, without needing a news feed) -> buy next open, sell at the open 20 sessions later; 20 slots of 5%, biggest
+           abnormal move first; one event per stock per 20 sessions; idle money in the S&P.
+- `ipo`    weekly: stocks whose first cached bar is 30+ days after the cache's first S&P bar (a listing; also catches spin-offs and ticker
+           changes), aged 21-252 sessions, close >= $5, average dollar volume since listing (up to 50 sessions) >= $15M; the 20 most traded,
+           equal weight; S&P if none.
+- `small`  weekly residual-momentum top 20 among dollar-volume ranks 501-1500 (market-cap tilt down; dollar volume stands in for size,
+           we have no point-in-time market caps).
+- `mega`   weekly residual-momentum top 10 among the 100 most traded stocks (market-cap tilt up).
+- `beta`   weekly: the 20 highest 252-session betas vs the S&P in the universe, equal weight (the momentum-crash "rebound" side).
+Regimes, read at each weekly signal close: `always`; `vix25` = VIX close > 25; `dd10` = S&P close at least 10% below its 252-session high;
+`bear200` = S&P close below its 200-day average.
+Combined book: at each weekly signal the money is reset to (1 - w) core + w sleeve when the regime is on, 100% core when off; buckets drift
+between signals; money moved between buckets costs 0.1% of the amount (sell + buy). Core = grid2 `fw_u500_etf` from the same job and cache.
+PRIMARY weight w = 20% (10% and 30% are reported, not the test). 9 sleeves x 4 regimes = 36 primary trials.
+Windows: 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and 5y 2022-11-30 -> 2026-11-20 (split 2024-11-29).
+Rule (fixed now). A sleeve x regime SURVIVES only if, at w = 20%, the combined book beats the core in both halves of BOTH windows, has Sharpe
+>= core in both windows, and max drawdown no more than 3 points deeper in either window. For any survivor we also report the deflated Sharpe
+ratio (Bailey & Lopez de Prado 2014) of its daily return over the core, with N = 36 and N = 136 (about 100 earlier tries in this repo); a
+survivor whose DSR is below 0.95 is labelled "could be luck". A survivor earns a forward paper track only, never a live change.
+Diagnostic (no pass/fail): for each sleeve and regime, mean weekly sleeve return minus core return in regime-on weeks, with a 95% bootstrap
+interval (2,000 resamples of weeks, seed 34), so "does it beat the core in those conditions?" is answered even when the full rule fails.
+Caveats fixed now: today's stock list flatters crashdip (failed companies vanish), ipo (failed listings vanish) and small most of all; a pass
+in those is an upper bound. Volume-detected report dates are approximate. Few independent regime episodes exist in 10 years (2018 Q4,
+2020, 2022, 2025, 2026), so regime results rest on a handful of events.
+
+## Results of Addendum 34 (`trader/research/sleeves34_10`, `sleeves34_5`, verdict in `sleeves34/verdict.txt`; run 2026-12-15 in the research job)
+Same-cache core (fw_u500_etf): 10y +608.9% (halves 126.1 / 213.6, Sharpe 0.949, maxDD -37.0%); 5y +219.7% (93.7 / 65.1, 1.265, -22.7%).
+The 10y figure is 6.6 points above Addendum 28's +602.3% because the cache was refreshed; every line here uses the same cache.
+TWO SURVIVORS BY THE RULE, BOTH "COULD BE LUCK" BY THE DEFLATED SHARPE:
+- `rev20.dd10` (20% in the week's 20 biggest losers while the S&P is 10%+ below its 52-week high): 10y +669.4% (136.6 / 225.2, Sharpe 0.961,
+  maxDD -39.5%); 5y +235.3% (99.7 / 67.9, 1.302, -22.7%). DSR 0.11 (N=36), 0.05 (N=136).
+- `beta.dd10` (20% in the 20 highest-beta stocks in the same regime): 10y +676.3% (134.1 / 231.6, 0.957, -37.6%); 5y +240.5% (100.1 / 70.1,
+  1.309, -22.7%). DSR 0.09 / 0.04.
+- Where the gain comes from (combined minus core per dd10 episode, 10y): 2020-02 -> 2020-05 +4.2 / +8.5 points; 2022-03 (one week) +4.3 / +4.8;
+  2025-04 +1.9 / +3.2; the long 2022-04 -> 2023-03 grind +0.6 / -5.2 (the beta sleeve lost 38.9% there). Three V-shaped rebounds carry the
+  result, as Daniel & Moskowitz (2016) and Nagel (2012) predict, and a grinding bear costs it. The two survivors are the same bet (high-beta
+  names after a sell-off), not two independent findings, and the 5y window overlaps the 10y window, so "both windows" is weaker than it looks.
+  Weekly sleeve-minus-core in dd10 weeks: rev20 +0.61% [-0.74, +1.86] (10y, n=89), beta +0.67% [-1.04, +2.49]: intervals span zero.
+- The dd10 regime helped most sleeves over 10y (crashdip, ipo and mega also passed the 10y half of the rule), which supports "add risk after a
+  10% market drop" as a theme, but none of those passed 5y.
+Always-on sleeves: none survives. mom10 (Addendum 25's c10_w) again passes 10y (+686.3%, Sharpe 0.949 vs 0.949) and fails 5y Sharpe (1.259 vs 1.265).
+Owner's new ideas, one line each (sleeve alone, 10y / 5y):
+- Pre-earnings drift (`preearn`): +29.8% / +12.8%, Sharpe 0.24, 79x turnover. Hurts the core in every regime. Not worth it with volume-detected dates.
+- Earnings reaction / notable news (`newsgap`, +5% on 3x volume, hold 20): +63.0% / +40.2%. Hurts the core in every regime.
+- IPOs (`ipo`, 1-12 months after listing): -32.6% / -15.5% even with failed IPOs missing from the data (an upper bound). Worst sleeve tested.
+- Market cap: small (ranks 501-1500) +346.6% / +100.2%, below the core and hurts it in every regime; mega (top 100) +685.3% / +251.0% alone but
+  lower Sharpe; mega.vix25 passes 10y and fails 5y half 1 (93.0% vs 93.7%). No size tilt survives.
+- Buying dips: crashdip (25% in 3 days) always-on hurts (-105 points over 10y at 20%); only inside dd10 does it help, and not in 5y.
+Reading: no sub-strategy raises return reliably all the time. The only pattern with support in both windows is a regime switch: when the S&P is
+10%+ off its high, a 20% sleeve of high-beta or just-sold-off stocks has added about +60 points over 10 years and +16-21 over 5. It rests on three
+rebounds (2020, 2022-03, 2025-04), fails the deflated-Sharpe check, and lost 5 points in the 2022 grind. It earns a forward paper track only
+(a shadow line, rules unchanged) if the owner wants one; paper, auto, orders and the live account are unchanged.
+
+## Addendum 35 (2026-12-15, overnight): what else pairs with the S&P-drop regime, EXPLORATORY (written before any run)
+Follow-up to Addendum 34, whose only survivors (`beta.dd10`, `rev20.dd10`) could be luck. Owner's questions: (1) which sectors move more when the
+S&P is 10%+ off its high; (2) do other market indicators work as well or better than the S&P drop; (3) in crashes, can buying dips and timing the
+upturn (S&P or Dow moves, stocks at or below 52-week lows) add profit, using as much history as possible; (4) does news about the Iran war line up
+with energy-stock volatility. Research only; paper, auto, orders and the live account are unchanged.
+
+### 35A: stock sleeves x new regime indicators (10y and 5y, same engine, combiner, windows and rule as Addendum 34; script `scripts/regime35.py`)
+New sleeves (weekly, top-500 universe, equal weight): `lows52` = the 20 highest-beta stocks whose close is within 2% of (or below) their
+252-session low close; `sect3` = the 3 Select Sector SPDRs (XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC; only those with 253+ bars) with the
+highest 252-session beta vs the S&P. Old sleeves reused: `beta`, `rev20`.
+Regimes (read at the weekly signal close): `dd10` (reference, as in 34); `dji10` = Dow (^DJI) 10%+ below its 252-session high; `vixspike` = VIX
+close >= 1.5x its 50-session average; `breadth30` = under 30% of the top-500 stocks close above their 200-day average; `lows10` = 10%+ of the
+top 500 close within 2% of their 252-session low; `dd10_turn` = dd10 AND the S&P closes above its 10-day average (timing the upturn);
+`dd10_vixfall` = dd10 AND VIX at or below 80% of its 20-session high (fear fading); `credit` = HYG/IEF price ratio down 2%+ over 20 sessions.
+4 sleeves x 8 regimes = 32 trials at w = 20%. SURVIVES = Addendum 34's rule (both halves of both windows beat the core, Sharpe >= core in both,
+maxDD within 3 points). A survivor counts as AN IMPROVEMENT on Addendum 34 only if it also beats the same sleeve's dd10 version over the full
+10y AND 5y windows. Deflated Sharpe reported with N = 32 and N = 168 (36 + 32 + ~100 earlier).
+
+### 35B: long history with index funds and sector funds only (script `scripts/longhist.py`)
+Data: Yahoo daily bars, range=max, for ^GSPC, ^DJI, ^VIX and the 9 original Select Sector SPDRs (XLK XLF XLE XLV XLI XLY XLP XLU XLB; from
+1998-12). Window 1999-12-01 -> 2026-11-20 (crashes 2000-02, 2008-09, 2011, 2015-16, 2018, 2020, 2022, 2025). Baseline = 100% S&P (price index;
+dividends ignored on both sides). Book = 80% S&P + 20% sleeve when the regime is on, else 100% S&P; weekly decisions applied one session
+later, 0.1% on money moved (same combiner as 34). Sleeves: `sec_beta3` = 3 sector funds with the highest 252-session beta; `sec_loser3` = 3 with
+the worst 20-session return; `sec_all` = equal weight in all 9 (control: is it the sectors or just more equity?). Regimes: dd10, dd20 (20%+ off
+the high), dji10, vixspike, dd10_turn, dd10_vixfall. 3 x 6 = 18 trials. Halves split 2013-01-01. PASS = beats the S&P in both halves with
+Sharpe >= S&P and maxDD no more than 3 points deeper, AND beats the `sec_all` sleeve in the same regime over the full window.
+Descriptive (no pass/fail): for each sector fund, mean weekly return minus the S&P in dd10 weeks, in the 8 weeks after a dd10 spell ends, and
+otherwise, with 95% bootstrap intervals; and the same by crash episode. Note: leverage is not used; the 20% sleeve is extra equity beta, not cash.
+
+### 35C: Iran-conflict news vs energy volatility (script `scripts/news_vol.py`)
+News series: GDELT 2.0 DOC API, `timelinevolraw`-style daily article counts for the query `(Iran AND (war OR strike OR attack OR missile OR
+Israel OR "Strait of Hormuz"))`, English-language sources, 2017-01-01 -> 2026-11-20, normalized by the day's total article count (share).
+Market series: XLE and XOP daily absolute return minus the S&P's absolute return, 5-session realized volatility, and ^OVX (oil VIX) where available.
+Tests (fixed now): T1 contemporaneous: Spearman correlation of weekly news share with weekly XLE realized volatility; T2 leading: news-share
+spike days (top 5% of days by share, or share >= 3x its 60-day median) vs the next 5 sessions' XLE realized volatility and XLE minus S&P return,
+compared with all other days (difference and 95% bootstrap interval, resampling by month). A LEAD exists only if T2's volatility difference has an
+interval above zero; a TRADEABLE lead also needs the XLE-minus-S&P return interval to exclude zero with the same sign in both halves (split
+2022-01-01). Anything less is described as "news coincides with energy volatility" (T1) or "no link". Caveats: GDELT coverage changes over time,
+keyword queries catch unrelated articles, and news is often published after prices move (same-day news cannot be traded at that day's open).
+
+## Results of Addendum 35A (`trader/research/regime35_10`, `regime35_5`, `regime35/verdict.txt`; research job 2026-12-15 09:18 UTC)
+Same-cache core: 10y +602.3% (120.0 / 219.2, Sharpe 0.945, maxDD -35.9%); 5y +219.7% (93.7 / 65.1, 1.265, -22.7%). (Addendum 34's 10y run had
++608.9% on an earlier cache refresh, so beta.dd10 and rev20.dd10 read 664.9% / 650.1% here vs 676.3% / 669.4% there.)
+Note: the verdict file's DSR labels say "N=36 / N=136" (printed by regime_sleeves' judge); for 35A the values are N = 32 / N = 168.
+- 9 lines SURVIVE Addendum 34's rule: beta.dd10, beta.dd10_vixfall, rev20.dd10, rev20.dd10_turn, rev20.dd10_vixfall, rev20.credit,
+  lows52.dd10_vixfall, lows52.credit, sect3.dd10_vixfall. Every one is "could be luck": DSR (N=168) 0.04-0.32 (best rev20.dd10_vixfall 0.32).
+- IMPROVEMENT on Addendum 34 by the rule (also beats its own dd10 version in both windows): only `lows52.credit` (20% in the 20 highest-beta
+  stocks near their 52-week low while HYG/IEF has fallen 2%+ in 20 sessions): 10y +648.9% (120.6 / 239.5, Sharpe 0.960, maxDD -35.0%);
+  5y +240.1% (94.2 / 75.1, 1.318, -21.4%); weekly sleeve-minus-core when on +0.70% [-0.71, +2.20] (10y, n=60), +2.58% [+0.15, +5.24] (5y, n=12).
+  The 52-week-low sleeve alone made +3.0% in 10 years: it only works as a short, credit-stress-timed position.
+- Timing the upturn: waiting for fear to fade (dd10 AND VIX at or below 80% of its 20-day high) gave the best 10y Sharpes (rev20 0.983,
+  beta 0.974 vs core 0.945) but did not beat plain dd10 over 5y. Waiting for the S&P to close above its 10-day average (dd10_turn) helped
+  rev20/beta Sharpe slightly; neither beat plain dd10 in both windows.
+- Indicators that HURT: VIX spike (VIX >= 1.5x its 50-day average; beta.vixspike 10y +561.4%, rev20 +535.6%), and 10%+ of stocks at 52-week
+  lows (beta.lows10 +557.1%). Buying at the moment of peak panic was worse than waiting. Dow 10% off its high (dji10) did best for beta over 10y
+  (+707.3%, Sharpe 0.976) but fails the 5y window. Breadth < 30% helped drawdown (beta -32.9%) but not the 5y window.
+- Sectors: the 3 highest-beta sector SPDRs (sect3) add little: best sect3.dd10_vixfall +609.3% vs +602.3% (10y).
+
+### Addendum 35 deviations recorded before the rerun of 35B and 35C (no parameter or rule changed)
+- 35B: Yahoo's chart endpoint silently returns MONTHLY bars for range=max (first run: episodes dated on the 1st of months, S&P "Sharpe" 4.05,
+  no sector fund reached 252 bars for beta). Results of that run are void. Fetch changed to daily bars via period1/period2 (from 1993), with a
+  check that fails if bars are not daily.
+- 35C: GDELT rejected the query ("Parentheses may only be used around OR'd statements") and rate-limited (HTTP 429). Query rewritten to the
+  equivalent `Iran (war OR strike OR attack OR missile OR Israel OR "Strait of Hormuz") sourcelang:english`; pause 12 s, back-off 30 s x try.
+
+## Results of Addendum 35B (`trader/research/longhist35`; daily bars, separate job 2026-12-15 11:10 UTC)
+Window 1999-12-01 -> 2026-11-20, S&P price index +394.4% (1999-2012 +2.0%, 2013-2026 +384.5%), Sharpe 0.405, maxDD -56.8%.
+- PASSES (rule incl. beating sec_all in the same regime): `sec_loser3.dd10_turn` (+431.4%, halves 8.6 / 389.2, Sharpe 0.420, maxDD -56.5%;
+  weekly sleeve-minus-S&P when on +0.30% [+0.07, +0.54], n=169; DSR N=18 0.56), `sec_loser3.dd20` (+408.3%, DSR 0.20) and
+  `sec_loser3.dd10_vixfall` (+400.7%, DSR 0.13). All "could be luck" by DSR < 0.95, but dd10_turn is the first line in this repo whose
+  in-regime weekly interval excludes zero over 27 years. Reading: once the S&P is 10%+ off its high AND closes back above its 10-day average,
+  20% in the 3 sector funds that fell most over the last 20 sessions added about +37 points over 27 years (+1.4 points a year at most).
+- Highest-beta sectors (sec_beta3) did not help; buying at a VIX spike hurt every sleeve (sec_loser3.vixspike +371.9%, sec_all +387.8%).
+- Sectors in dd10 weeks (mean weekly return minus S&P): consumer discretionary XLY +0.23% [+0.04, +0.43] (the only interval above zero),
+  utilities XLU -0.15% [-0.42, +0.11]; in the 8 weeks after a spell ends, tech XLK +0.20% [-0.11, +0.52], energy XLE -0.28%. No sector is a
+  reliable "drawdown mover" on its own; which sector leads changes by episode (2000-03 tech -26.8 points; 2008-09 financials -16.2, energy
+  -14.3; 2020 tech +6.6, energy -9.1; 2022 energy +15.4, discretionary -13.7; 2025-04 tech +5.4, energy -7.5). That is why the "worst 3
+  sectors after the turn" rule works better than any fixed sector.
+
+## Results of Addendum 35C (`trader/research/news35`; two passes because GDELT rate-limited the GitHub runner)
+Coverage: 1,257 news days (2017-01 -> 2018-06 and 2022-06 -> 2025-06-14); 2018-07 -> 2022-05 and 2025-06-15 -> 2026-11 could not be
+downloaded (HTTP 429 / time budget), so the most recent conflict period is NOT covered. Verdict on what exists: NO LINK.
+- T1: weekly Iran-conflict news share vs XLE realized volatility, Spearman -0.18 [-0.33, -0.03] (negative: heavy-news weeks were, if anything,
+  calmer for energy); XOP -0.15 [-0.32, +0.03].
+- T2: 55 spike days vs 808 others: next-5-session XLE volatility -2.6 points [-6.6, +1.0]; XLE minus S&P over the next 5 sessions -0.02%
+  [-0.98, +0.92]; the halves disagree in sign (before 2022 +1.22%, after -0.54%). No lead, nothing tradeable.
+- Same-day: XLE was up on 11 of the 15 biggest news days (e.g. 2023-10-09 +3.3%, 2024-10-01 +2.3%, 2025-06-13 +1.7%), i.e. the market reprices
+  energy the same day the news breaks, before a next-open trade could act; the following 5 sessions average out.

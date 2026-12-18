@@ -1,0 +1,76 @@
+Addendum 34 verdict at w = 20%: SURVIVES = both halves of both windows beat the core, Sharpe >= core in both, maxDD within 3 points
+
+  sleeve.regime          10y h1 h2 S D 5y h1 h2 S D verdict
+  beta.dd10              y y y y      y y y y      SURVIVES
+  beta.dji10             y y y y      N y N y      
+  beta.vixspike          N N N y      N N N y      
+  beta.breadth30         y y y y      N y N y      
+  beta.lows10            N N N y      N N N y      
+  beta.dd10_turn         N y y N      y y y y      
+  beta.dd10_vixfall      y y y y      y y y y      SURVIVES
+  beta.credit            y N N y      N N N y      
+  rev20.dd10             y y y y      y y y y      SURVIVES
+  rev20.dji10            y N y y      N y N y      
+  rev20.vixspike         N N N y      N N N y      
+  rev20.breadth30        y y y y      N y N y      
+  rev20.lows10           N N N y      N N N y      
+  rev20.dd10_turn        y y y y      y y y y      SURVIVES
+  rev20.dd10_vixfall     y y y y      y y y y      SURVIVES
+  rev20.credit           y y y y      y y y y      SURVIVES
+  lows52.dd10            N y N y      y y y y      
+  lows52.dji10           N N N y      N N N y      
+  lows52.vixspike        N N N y      N y N y      
+  lows52.breadth30       y N y y      N y N y      
+  lows52.lows10          N N N y      N y N y      
+  lows52.dd10_turn       N y N y      y y y y      
+  lows52.dd10_vixfall    y y y y      y y y y      SURVIVES
+  lows52.credit          y y y y      y y y y      SURVIVES
+  sect3.dd10             N y N y      y y y y      
+  sect3.dji10            N N N y      N y N y      
+  sect3.vixspike         N N N y      N N N y      
+  sect3.breadth30        N N N y      N y N y      
+  sect3.lows10           N N N y      N N N y      
+  sect3.dd10_turn        N y y y      y y y y      
+  sect3.dd10_vixfall     y y y y      y y y y      SURVIVES
+  sect3.credit           N y N y      y y y y      
+
+Survivors: beta.dd10, beta.dd10_vixfall, rev20.dd10, rev20.dd10_turn, rev20.dd10_vixfall, rev20.credit, lows52.dd10_vixfall, lows52.credit, sect3.dd10_vixfall
+  beta.dd10 10y DSR N=36 0.209196, N=136 0.104976 -> could be luck
+  beta.dd10_vixfall 10y DSR N=36 0.35245, N=136 0.203257 -> could be luck
+  rev20.dd10 10y DSR N=36 0.213697, N=136 0.107743 -> could be luck
+  rev20.dd10_turn 10y DSR N=36 0.376147, N=136 0.22013 -> could be luck
+  rev20.dd10_vixfall 10y DSR N=36 0.504183, N=136 0.324755 -> could be luck
+  rev20.credit 10y DSR N=36 0.210574, N=136 0.105856 -> could be luck
+  lows52.dd10_vixfall 10y DSR N=36 0.171237, N=136 0.083299 -> could be luck
+  lows52.credit 10y DSR N=36 0.242039, N=136 0.126403 -> could be luck
+  sect3.dd10_vixfall 10y DSR N=36 0.103079, N=136 0.043963 -> could be luck
+
+Improvement on Addendum 34 (also beats the same sleeve's dd10 version over full 10y AND 5y); DSR columns are N=32 / N=168:
+  beta.dji10           
+  beta.vixspike        
+  beta.breadth30       
+  beta.lows10          
+  beta.dd10_turn       
+  beta.dd10_vixfall    
+  beta.credit          
+  rev20.dji10          
+  rev20.vixspike       
+  rev20.breadth30      
+  rev20.lows10         
+  rev20.dd10_turn      
+  rev20.dd10_vixfall   
+  rev20.credit         
+  lows52.dji10         
+  lows52.vixspike      
+  lows52.breadth30     
+  lows52.lows10        
+  lows52.dd10_turn     
+  lows52.dd10_vixfall  
+  lows52.credit        beats dd10
+  sect3.dji10          
+  sect3.vixspike       
+  sect3.breadth30      
+  sect3.lows10         
+  sect3.dd10_turn      beats dd10
+  sect3.dd10_vixfall   
+  sect3.credit         

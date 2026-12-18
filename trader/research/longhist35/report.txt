@@ -1,0 +1,33 @@
+Addendum 35B: long history, index + sector funds, 1999-12-01 -> 2026-11-20, halves split 2013-01-01, DJI loaded, VIX loaded, 9 sector funds
+
+Regime-on share of weekly signals: dd10 23%, dd20 9%, dji10 20%, vixspike 3%, dd10_turn 11%, dd10_vixfall 8%
+
+Baseline S&P: ret 394.4% half1 2.0% half2 384.5% sharpe 0.405 maxdd -56.8%
+
+Sleeves alone      ret%   half1%   half2%  sharpe  maxdd%
+  sec_beta3       339.7      5.2    317.9   0.347   -62.8
+  sec_loser3      335.4     34.4    224.0   0.360   -59.8
+  sec_all         485.1     45.9    300.9   0.453   -54.3
+
+Books: 80% S&P + 20% sleeve when regime on (w=20%)
+  sleeve.regime              ret%   half1%   half2%  sharpe  maxdd%  pass  h1 h2 S D vsAll  DSR(18)  weekly sleeve-S&P when on: n mean% [95%]
+  sec_beta3.dd10            399.1      3.9    380.4   0.401   -57.9        y N N y N  0.19  372 +0.07 [-0.09, +0.23]
+  sec_beta3.dd20            402.7      2.7    389.5   0.405   -58.1        y y N y y  0.21  145 +0.14 [-0.14, +0.45]
+  sec_beta3.dji10           415.1      6.8    382.3   0.407   -57.8        y N y y y  0.34  315 +0.14 [-0.05, +0.33]
+  sec_beta3.vixspike        376.9      0.2    375.9   0.397   -57.2        N N N y N  0.01  43 -0.20 [-0.97, +0.55]
+  sec_beta3.dd10_turn       388.2     -1.2    394.3   0.401   -57.7        N y N y N  0.06  169 +0.08 [-0.15, +0.31]
+  sec_beta3.dd10_vixfall    393.6      0.5    391.3   0.403   -57.8        N y N y N  0.10  126 +0.11 [-0.19, +0.39]
+  sec_loser3.dd10           438.2     13.0    376.5   0.419   -57.2        y N y y y  0.47  372 +0.15 [-0.03, +0.33]
+  sec_loser3.dd20           408.3      3.3    392.3   0.409   -57.6  PASS  y y y y y  0.20  145 +0.15 [-0.21, +0.50]
+  sec_loser3.dji10          412.1      8.2    373.3   0.410   -57.4        y N y y y  0.21  315 +0.11 [-0.10, +0.31]
+  sec_loser3.vixspike       371.9      0.5    369.5   0.395   -57.0        N N N y N  0.00  43 -0.32 [-1.09, +0.42]
+  sec_loser3.dd10_turn      431.4      8.6    389.2   0.420   -56.5  PASS  y y y y y  0.56  169 +0.30 [+0.07, +0.54]
+  sec_loser3.dd10_vixfall    400.7      2.3    389.4   0.407   -57.6  PASS  y y y y y  0.13  126 +0.15 [-0.19, +0.47]
+  sec_all.dd10              405.3      5.9    377.2   0.411   -56.6  ctrl  y N y y y  0.16  372 +0.04 [-0.02, +0.11]
+  sec_all.dd20              392.5      1.3    386.2   0.405   -56.9  ctrl  N y N y y  0.03  145 +0.01 [-0.09, +0.10]
+  sec_all.dji10             389.8      2.7    376.7   0.405   -56.5  ctrl  y N N y y  0.02  315 +0.01 [-0.07, +0.09]
+  sec_all.vixspike          387.8      1.9    378.9   0.403   -56.8  ctrl  N N N y y  0.00  43 -0.04 [-0.27, +0.18]
+  sec_all.dd10_turn         394.9      1.6    386.9   0.406   -56.9  ctrl  N y y y y  0.05  169 +0.08 [-0.01, +0.17]
+  sec_all.dd10_vixfall      398.4      2.4    386.7   0.407   -56.8  ctrl  y y y y y  0.14  126 +0.10 [-0.03, +0.21]
+
+PASSES: sec_loser3.dd20, sec_loser3.dd10_turn, sec_loser3.dd10_vixfall  (baseline S&P price index; dividends ignored on both sides)
