@@ -1,0 +1,84 @@
+Addendum 41: recessions, crashes and what calls the upturn (RESEARCH ONLY)
+S&P 500 price index (no dividends) 1927-12-30 -> 2026-12-18, 24860 sessions. FRED values are revised, not as first published.
+
+PART A1. Bear markets (20%+ down from the high since the last bear's trough; trough confirmed by a 20% rally)
+peak        bear-state  trough        depth   fall,d recover,d   total,d
+1929-09-16  1929-10-28  1929-11-13   -44.6%       58      9079      9137
+1930-04-10  1930-06-16  1930-12-16   -44.3%      250      8029      8279
+1931-02-24  1931-04-29  1931-06-02   -32.9%       98      2080      2178
+1931-06-26  1931-09-14  1931-10-05   -42.5%      101      1645      1746
+1931-11-09  1931-12-02  1932-06-01   -61.8%      205       397       602
+1932-09-07  1932-09-14  1933-02-27   -40.6%      173        88       261
+1933-07-18  1933-07-21  1933-10-19   -29.4%       93       733       826
+1934-02-06  1934-05-14  1935-03-14   -31.8%      401       180       581
+1937-03-10  1937-09-07  1938-03-31   -54.5%      386      2861      3247
+1938-10-10  1939-03-31  1939-04-11   -25.1%      183      2136      2319
+1939-10-25  1940-05-14  1940-06-10   -31.9%      229      1491      1720
+1940-11-07  1941-12-01  1942-04-28   -34.4%      537       335       872
+1946-05-29  1946-09-03  1947-05-19   -28.5%      355      1117      1472
+1948-06-15  1949-06-13  1949-06-13   -20.6%      363       210       573
+1956-08-02  1957-10-21  1957-10-22   -21.5%      446       337       783
+1961-12-12  1962-05-28  1962-06-26   -28.0%      196       434       630
+1966-02-09  1966-08-29  1966-10-07   -22.2%      240       209       449
+1968-11-29  1970-01-29  1970-05-26   -36.1%      543       650      1193
+1973-01-11  1973-11-27  1974-10-03   -48.2%      630      2114      2744
+1980-11-28  1982-02-22  1982-08-12   -27.1%      622        83       705
+1987-08-25  1987-10-19  1987-12-04   -33.5%      101       600       701
+2000-03-24  2001-03-12  2001-09-21   -36.8%      546      2077      2623
+2002-01-04  2002-07-10  2002-07-23   -32.0%      200       842      1042
+2007-10-09  2008-07-09  2008-11-20   -51.9%      408      1589      1997
+2009-01-06  2009-02-23  2009-03-09   -27.6%       62        84       146
+2020-02-19  2020-03-12  2020-03-23   -33.9%       33       148       181
+2022-01-03  2022-06-13  2022-10-12   -25.4%      282       464       746
+27 confirmed bears: median depth -32.9%, mean -35.1%; peak->trough median 240 days (mean 286); trough->old peak median 650 days (mean 1481).
+Post-war only (peak 1945 on, 15 bears): median depth -28.5%; peak->trough median 355 days; trough->old peak median 464 days.
+
+PART A2. Declines of 10%+ from a record close, until the record is regained (drawdowns.csv)
+depth       n median depth  high->low, days low->record, days
+10-20%     15      -12.1%               87               89
+20-30%      5      -25.4%              282              337
+30-50%      5      -36.1%              543              650
+50%+        2      -71.5%              753             4814
+
+PART A3. NBER recessions since 1929 (months). lead = months the indicator turned BEFORE the NBER trough (negative = after)
+15 recessions: median length 10 months, mean 12.5; the S&P's high before its recession low came a median 8 months before the NBER peak.
+indicator turn           n  median lead  mean lead turned before trough
+S&P monthly low         15          5.0        6.5            14 of 15
+claims 4wk peak          8          1.0        1.0             6 of 8
+unemployment peak       12         -3.0       -5.7             0 of 12
+ind. production low     15          0.0        1.2             4 of 15
+permits low              8          2.5        3.6             5 of 8
+sentiment low            6          3.5       -1.7             4 of 6
+BAA-10y spread peak     10          1.5       -0.9             6 of 10
+10y-3m curve low        10         14.5       11.6             9 of 10
+fed funds peak          10         15.0        9.0             8 of 10
+
+PART B. Calling the swing: one entry per bear for cash waiting (signals.csv). premium = price paid over the exact bottom
+Rule: >= 8 bears, median premium below BOTH b_down20 and b_dca12 on the same bears, median pain >= -10%, win in both halves (split 1980-01-01).
+signal            n miss   premium vs down20  vs dca12     pain  lag,sess     fwd12 halves      verdict
+m_indpro         27    0    +15.1%    +19.5%    +18.7%   -11.9%        67    +14.7% lose/win    fail
+p_10m            27    1    +18.4%    +19.5%    +18.7%    -5.4%        84    +18.0% lose/lose   fail
+p_200d           27    0    +18.4%    +19.5%    +18.7%    -7.5%        69    +18.0% lose/lose   fail
+b_dca12          27    0    +18.7%    +19.5%    +18.7%   -16.4%       -61     +8.0% lose/lose   baseline
+p_cross          27    0    +18.8%    +19.5%    +18.7%    -6.8%        82    +18.0% lose/lose   fail
+m_permit         12    0    +19.2%    +15.3%    +19.4%    -4.6%        90    +18.9% lose/lose   fail
+b_down20         27    0    +19.5%    +19.5%    +18.7%   -17.3%       -61     +2.7% lose/lose   baseline
+p_up20           27    0    +20.7%    +19.5%    +18.7%   -11.0%        42    +16.7% lose/lose   fail
+m_claims         10    0    +22.5%    +18.7%    +19.6%    -0.7%        78    +20.3% -/lose      fail
+b_down30         27    8    +24.4%    +19.5%    +18.7%    -9.9%        -1     +6.2% lose/lose   fail
+m_sent            8    0    +25.8%    +15.3%    +19.4%    -3.3%        98    +16.6% -/lose      fail
+m_curve          13    2    +28.1%    +14.3%    +19.2%    -6.0%        90    +12.7% lose/lose   fail
+m_fed            13    4    +30.5%    +14.3%    +19.2%   -13.4%        90     +8.2% lose/lose   fail
+c_trend_credit   13    1    +32.4%    +14.3%    +19.2%    -2.6%       168    +16.3% lose/lose   fail
+m_spread         13    1    +32.7%    +14.3%    +19.2%    -4.0%       153    +22.0% lose/lose   fail
+m_unrate         14    1    +33.2%    +12.6%    +19.4%    -0.9%       246    +19.3% lose/lose   fail
+
+NOW (2026-12-18): S&P 7304, -6.6% from its record close (2026-10-06).
+Open bear market: no
+  USREC     latest 2026-11-01 = 0.00
+  UNRATE    latest 2026-11-01 = 4.00
+  ICSA4     latest 2026-12-12 = 187000.00
+  SPREAD    latest 2026-11-01 = 1.54
+  CURVE     latest 2026-11-01 = 0.85
+  FEDFUNDS  latest 2026-11-01 = 3.88
+  UMCSENT   latest 2026-11-01 = 51.50
