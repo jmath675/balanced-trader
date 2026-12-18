@@ -1,0 +1,64 @@
+Addendum 34 verdict at w = 20%: SURVIVES = both halves of both windows beat the core, Sharpe >= core in both, maxDD within 3 points
+
+  sleeve.regime          10y h1 h2 S D 5y h1 h2 S D verdict
+  curve_inv.etf          y N N y      N y N y      
+  curve_inv.stk          N N N y      N y N y      
+  curve_steep.etf        N N N y      N N N y      
+  curve_steep.stk        N y N y      N y N y      
+  sahm.etf               N N y y      N N y y      
+  sahm.stk               N N y y      N N y y      
+  sahm_recover.etf       N N y y      N N y y      
+  sahm_recover.stk       N N y y      N N y y      
+  claims.etf             N N y y      N N y y      
+  claims.stk             N N y y      N N y y      
+  credit_onset.etf       N N y y      N N y y      
+  credit_onset.stk       N N y y      N N y y      
+  credit_ease.etf        N N y y      N N y y      
+  credit_ease.stk        N N y y      N N y y      
+  infl_high.etf          N N y y      N N y y      
+  infl_high.stk          N N y y      N N y y      
+  rate_shock.etf         y N y y      N y y y      
+  rate_shock.stk         N N N y      N y N y      
+  fed_ease.etf           N N y y      N N y y      
+  fed_ease.stk           N N y y      N N y y      
+  fed_ease_up.etf        N N y y      N N y y      
+  fed_ease_up.stk        N N y y      N N y y      
+  fed_tight.etf          N N y y      N N y y      
+  fed_tight.stk          N N y y      N N y y      
+  oil_shock.etf          N N y y      N N y y      
+  oil_shock.stk          N N y y      N N y y      
+  dollar_surge.etf       y N y y      N N y y      
+  dollar_surge.stk       y N y y      N N y y      
+  vix_clear.etf          y N y y      N N y y      
+  vix_clear.stk          y N y y      y N N y      
+  extended.etf           N N y y      N N y y      
+  extended.stk           N N y y      N N y y      
+  bubble_ride.etf        N N N y      y N y y      
+  bubble_ride.stk        y N N y      y N y y      
+  lead_disp.etf          N N N y      N N N y      
+  lead_disp.stk          y N N y      N N N N      
+
+Survivors: NONE
+
+HEADLINE (Addendum 37): candidate = passes test A AND one sleeve survives test B
+  regime        category   A      B       plc     
+  curve_inv     recession  -      -       0.132   
+  curve_steep   recession  -      -       0.07    
+  sahm          recession  -      -       -       
+  sahm_recover  recession  -      -       -       
+  claims        recession  -      -       -       
+  credit_onset  credit     -      -       -       
+  credit_ease   credit     -      -       -       
+  infl_high     inflation  -      -       -       
+  rate_shock    inflation  -      -       0.558   
+  fed_ease      inflation  -      -       -       
+  fed_ease_up   inflation  -      -       -       
+  fed_tight     inflation  -      -       -       
+  oil_shock     commodity  -      -       -       
+  dollar_surge  commodity  PASS   -       0.964   
+  vix_clear     volatility -      -       0.328   
+  extended      volatility -      -       -       
+  bubble_ride   volatility -      -       0.016   
+  lead_disp     volatility -      -       0.13    
+
+Candidates: NONE

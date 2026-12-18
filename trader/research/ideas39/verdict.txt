@@ -1,0 +1,62 @@
+Addendum 39 verdict at w = 20%. v1 = both halves beat the core; v2 = a half with < 8 ON weeks only needs return >= core - 1.0 point,
+no active half = insufficient. Both: Sharpe >= core, maxDD within 3 points. Columns: h1 h2 Sharpe DD (y/N) and ON weeks per half.
+
+(a) The 28 Addendum 37 round-2 lines, v1 vs v2
+
+  line                 10y v1    5y v1     10y v2         5y v2               ON wks 10y/5y  v1 / v2
+  sahm.etf             NNNy      NNyy      NNNy           NNyy                57/132 17/115  - / -
+  sahm.stk             NNNy      NNyy      NNNy           NNyy                57/132 17/115  - / -
+  sahm_recover.etf     NNNy      NNNy      yNNy           yNNy                0/58 2/56      - / -
+  sahm_recover.stk     NyNy      yNNy      yyNy           yNNy                0/58 2/56      - / -
+  claims_yoy.etf       NNNy      NNyy      NyNy           yyyyinsuf           58/0 0/0       - / -
+  claims_yoy.stk       NNNy      NNyy      NyNy           yyyyinsuf           58/0 0/0       - / -
+  hyg_stress.etf       Nyyy      Nyyy      Nyyy           Nyyy                57/20 9/11     - / -
+  hyg_stress.stk       Nyyy      Nyyy      Nyyy           Nyyy                57/20 9/11     - / -
+  credit_calm.etf      NNNy      NNNy      NNNy           NNNy                109/100 53/47  - / -
+  credit_calm.stk      yNNy      yNNy      yNNy           yNNy                109/100 53/47  - / -
+  infl_high.etf        yNyy      NNNy      yNyy           NyNy                91/37 37/0     - / -
+  infl_high.stk        yNyy      NNNy      yNyy           NyNy                91/37 37/0     - / -
+  infl_fall.etf        Nyyy      yNyy      yyyy           yyyy                0/29 29/0      - / SURV
+  infl_fall.stk        Nyyy      yNyy      yyyy           yyyy                0/29 29/0      - / SURV
+  fed_pivot_cut.etf    NNNy      NNNy      NNNy           NNNy                58/59 11/48    - / -
+  fed_pivot_cut.stk    yyyy      yNyy      yyyy           yNyy                58/59 11/48    - / -
+  fed_first_hike.etf   yyyy      Nyyy      yyyy           Nyyy                41/28 19/9     - / -
+  fed_first_hike.stk   NyNy      Nyyy      NyNy           Nyyy                41/28 19/9     - / -
+  oil_nopi.etf         yNyy      NNNy      yNyy           yNNy                99/10 0/10     - / -
+  oil_nopi.stk         yNNy      NNNy      yNNy           yNNy                99/10 0/10     - / -
+  dollar_surge.etf     yNyy      NNyy      yyyy           yyyyinsuf           46/0 0/0       - / -
+  dollar_surge.stk     yNyy      NNyy      yyyy           yyyyinsuf           46/0 0/0       - / -
+  dollar_fall.etf      NNNy      NNNy      NNNy           NNNy                24/26 7/19     - / -
+  dollar_fall.stk      NNNy      NNNy      NNNy           NNNy                24/26 7/19     - / -
+  vix_stress_turn.etf  NNNy      NNNy      NNNy           NNNy                88/30 12/18    - / -
+  vix_stress_turn.stk  yNNy      yNNy      yNNy           yNNy                88/30 12/18    - / -
+  cyc_leadership.etf   NNNy      NNNy      NNNy           NNNy                197/198 100/98 - / -
+  cyc_leadership.stk   NNNN      yNNN      NNNN           yNNN                197/198 100/98 - / -
+
+Lines whose verdict differs between v1 and v2: infl_fall.etf, infl_fall.stk
+
+(b) The 12 Addendum 39 lines (ETF lines are reference-only: the live pack bans ETFs)
+
+  line                     10y v1   5y v1    10y v2          5y v2           cushion   DSR    verdict
+  worst_sectors.etf        NNNy     NNyy     NNNy            NNyy            -         -      
+  worst_sectors.stk_big    NNNy     NNNy     NNNy            NNNy            -         0.00/0.00 
+  worst_sectors.stk_mom    NNNy     NNNy     NNNy            NNNy            -         0.00/0.00 
+  tight.etf                yyyy     Nyyy     yyyy            Nyyy            -         -      
+  tight.stk_big            yyyy     Nyyy     yyyy            Nyyy            -         0.03/0.00 
+  tight.stk_mom            yNyy     NyNy     yNyy            NyNy            -         0.00/0.00 
+  cushion.etf              NNNy     NNyy     NNNy            NNyy            no        -      
+  cushion.stk_big          NNNy     NNyy     NNNy            NNyy            no        0.00/0.00 
+  cushion.stk_mom          NNNy     NNNy     NNNy            NNNy            no        0.00/0.00 
+  infl_fall.etf            Nyyy     yNyy     yyyy            yyyy            -         -      
+  infl_fall.stk_big        Nyyy     yNyy     yyyy            yyyy            -         0.02/0.05 
+  infl_fall.stk_mom        Nyyy     yNyy     yyyy            yyyy            -         0.01/0.05 
+
+Idea 4 (infl_fall) spell condition (long history, CYC funds minus S&P per ON spell): NOT every spell positive
+  2006-10-20 .. 2007-04-20  -1.43%  N
+  2008-11-21 .. 2009-05-22  +9.33%  y
+  2022-12-23 .. 2023-06-16  +2.54%  y
+
+Reference-only (ETF) lines that pass: NONE
+Survivors (stock lines): NONE
+
+Candidates (stock survivors; a candidate earns only a forward paper test in a later addendum): NONE

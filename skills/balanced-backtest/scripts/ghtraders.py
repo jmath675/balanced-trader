@@ -280,8 +280,10 @@ def judge(S, line, ref="core"):
             "dd": p["maxdd"] >= c["maxdd"] - 0.05}
 
 
-def simulate(data, idx, cal, etfs, lines=LINES):
-    """Daily loop for every line. Returns {line: equity list aligned to cal}, {line: Port}."""
+def simulate(data, idx, cal, etfs, lines=LINES, pick=None):
+    """Daily loop for every line. Returns {line: equity list aligned to cal}, {line: Port}.
+    pick(line, ranked, ind, data, t, clen) builds an o_* line's raw weights (default overlay_pick; academic.py passes its own)."""
+    pick = pick or overlay_pick
     ind = Ind(data)
     P = {x: mo.Port(E, SLIP) for x in lines}
     U = {x: mo.Port(E, SLIP) for x in lines if x == "core" or x.startswith("o_")}
@@ -323,7 +325,7 @@ def simulate(data, idx, cal, etfs, lines=LINES):
                     clen[s] = sc
         for x in lines:
             if x in U:
-                raw = {s: 1.0 / len(ranked[:TOP]) for s in ranked[:TOP]} if x == "core" else overlay_pick(x, ranked, ind, data, t, clen)
+                raw = {s: 1.0 / len(ranked[:TOP]) for s in ranked[:TOP]} if x == "core" else pick(x, ranked, ind, data, t, clen)
                 sc = mo.vol_scale([E] + cu[x]); tf = {s: sc * w for s, w in raw.items()}
                 if sc < 1:
                     tf[mo.SPX] = tf.get(mo.SPX, 0) + 1 - sc

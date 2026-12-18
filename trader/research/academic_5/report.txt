@@ -1,0 +1,27 @@
+Addendum 29: university research ideas vs the live core, 2022-11-30 -> 2026-11-20, halves split 2024-11-29, $10k each, ETFs loaded 40
+
+line          ret%   half1%   half2%  sharpe   maxdd% aftertax% turnover/y
+core         219.7     93.7     65.1   1.265    -22.7     127.6      18.1x
+o_hi52        -1.0     11.4    -11.2   0.090    -32.8      -8.4      78.7x
+o_fip        187.1     86.6     53.9   1.251    -24.2     109.3      20.8x
+spx           69.4     47.8     14.6   0.959    -18.9      43.8           
+
+Rule inside this window (both halves > core, Sharpe >= core, maxDD within 5 points): h1 h2 sharpe dd
+  o_hi52   N N N N  
+  o_fip    N N N y  
+
+FACTOR REGRESSION (daily excess return; Newey-West 5 lags; alpha in %/yr)
+  core     CAPM     alpha +16.17 (t +1.87)  Mkt-RF +1.19(+16.1)  R2 0.51  n 982 (2022-12-01..2026-10-30)
+  core     FF5+Mom  alpha +13.82 (t +2.00)  Mkt-RF +1.00(+26.7) SMB +0.19(+3.6) HML +0.06(+1.0) RMW -0.39(-6.6) CMA -0.10(-1.2) Mom +0.65(+20.9)  R2 0.72  n 982 (2022-12-01..2026-10-30)
+  o_hi52   CAPM     alpha  -9.42 (t -1.12)  Mkt-RF +0.69(+7.7)  R2 0.27  n 982 (2022-12-01..2026-10-30)
+  o_hi52   FF5+Mom  alpha -10.55 (t -1.32)  Mkt-RF +0.59(+8.5) SMB +0.20(+2.8) HML +0.17(+2.3) RMW -0.22(-2.5) CMA -0.10(-1.0) Mom +0.35(+6.5)  R2 0.37  n 982 (2022-12-01..2026-10-30)
+  o_fip    CAPM     alpha +14.67 (t +1.95)  Mkt-RF +1.05(+13.0)  R2 0.48  n 982 (2022-12-01..2026-10-30)
+  o_fip    FF5+Mom  alpha +11.68 (t +1.94)  Mkt-RF +0.90(+21.8) SMB +0.13(+2.7) HML +0.15(+2.7) RMW -0.36(-6.9) CMA -0.06(-0.8) Mom +0.66(+19.1)  R2 0.73  n 982 (2022-12-01..2026-10-30)
+  spx      CAPM     alpha  -0.85 (t -1.39)  Mkt-RF +0.96(+199.1)  R2 0.99  n 982 (2022-12-01..2026-10-30)
+  spx      FF5+Mom  alpha  -1.30 (t -3.60)  Mkt-RF +0.98(+566.9) SMB -0.08(-25.9) HML -0.00(-0.8) RMW +0.04(+10.9) CMA +0.02(+5.4) Mom -0.00(-1.6)  R2 1.00  n 982 (2022-12-01..2026-10-30)
+
+DEFLATED SHARPE of core's daily return over the S&P 500 (Bailey & Lopez de Prado)
+  trial set: 17 lines (variance of their daily active Sharpe 0.00136); annualized active Sharpe of core 0.981
+  N=25   luck hurdle (annualized) 1.171  core 0.981  DSR 0.353  not significant
+  N=100  luck hurdle (annualized) 1.484  core 0.981  DSR 0.160  not significant  <- headline
+  N=400  luck hurdle (annualized) 1.750  core 0.981  DSR 0.064  not significant

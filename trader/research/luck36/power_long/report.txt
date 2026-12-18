@@ -1,0 +1,14 @@
+Q5 power: trader/research/luck36/long, 1000 worlds per cell, seed 36, half 2013-01-01. WEEKLY approximation: combined weekly excess = 20% x (sleeve - baseline weekly) on on-weeks, 0 off-weeks
+(no move cost, week = signal-to-signal). Stationary bootstrap of on-weeks (mean block 4). H1 keeps the observed mean, H0 demeans. 1x = 1585 weeks, 3x = tiled x3 (cross-trial Sharpe variance for the DSR divided by 3).
+DSR cutoff: N = 18 trials in the set and N = 136; trial-Sharpe variance from the real weekly series of all trials. Trials with real in-regime mean > 0: 15 of 18.
+
+len  hyp PSR>=.95   DSR(N) DSR(136)  halves+ PSR&half   (median share of worlds over trials)
+1x   H1     0.221    0.011    0.002    0.551    0.201
+1x   H0     0.036    0.000    0.000    0.251    0.032
+3x   H1     0.481    0.041    0.009    0.716    0.415
+3x   H0     0.034    0.000    0.000    0.259    0.030
+
+largest real edge: sec_loser3.dd10_turn mean weekly excess 0.2987%, on-weeks 169
+  1x H1: PSR 0.788 DSR(N) 0.264 DSR(136) 0.115 halves+ 0.878 | H0: PSR 0.059 DSR(N) 0.002 halves+ 0.251
+  3x H1: PSR 0.995 DSR(N) 0.863 DSR(136) 0.672 halves+ 0.987 | H0: PSR 0.046 DSR(N) 0.002 halves+ 0.230
+trials with H1 DSR(N) power < 20% at 1x: 14 of 15; at 3x: 10 of 15

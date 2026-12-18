@@ -5,6 +5,10 @@
   py dips.py scan                  # today: log new dips + their latest headlines -> trader/dips/log.csv (run after scan.py)
   py dips.py review                # forward score of everything logged so far (20-session return vs the S&P)
 
+Crash-dip paper log (Addendum 33, forward test of the dipsweep.py winner): `scan` also logs any top-500 stock whose close fell 25%+
+over the last 3 sessions to trader/dips/crash_log.csv (one per stock per 40 sessions); `review` scores each after 40 sessions vs
+the S&P (time exit, and the sell-on-recovery-to-the-pre-dip-close variant).
+
 Event at a close t (top 500 stocks by 50-day dollar volume, price >= $5): the stock fell 10%+ over the last 5 sessions.
   dip_leader: ... and it ranks in the top 100 of those 500 on residual momentum at the last month-end (a leader that dipped);
   dip_any:    ... any of the 500 (control: does the momentum filter matter?).
@@ -21,6 +25,55 @@ import momentum as mo
 
 DROP, LOOK, HOLD, SLOTS, LEADERS = -0.10, 5, 20, 10, 100
 RSS = "https://feeds.finance.yahoo.com/rss/2.0/headline?s={t}&region=US&lang=en-US"
+
+
+CRASH_DROP, CRASH_LOOK, CRASH_HOLD = -0.25, 3, 40
+
+
+def ret_n(b, t, n):
+    """Close-to-close return over the last n sessions ending at t (None if t is not a bar or history is short)."""
+    end = bisect.bisect_right(b["d"], t)
+    if end < n + 1 or b["d"][end - 1] != t:
+        return None
+    return b["c"][end - 1] / b["c"][end - 1 - n] - 1
+
+
+def crash_events(data, t, names, cal, recent):
+    """[(symbol, 3-session return, pre-dip close)] for closes 25%+ below 3 sessions earlier; skips stocks logged in the last 40 sessions.
+    recent = {symbol: last logged date}."""
+    out, k = [], bisect.bisect_right(cal, t)
+    for s in names:
+        r = ret_n(data[s], t, CRASH_LOOK)
+        if r is None or r > CRASH_DROP:
+            continue
+        last = recent.get(s)
+        if last and k - bisect.bisect_right(cal, last) < CRASH_HOLD:
+            continue
+        b = data[s]
+        out.append((s, r, b["c"][bisect.bisect_right(b["d"], t) - 1 - CRASH_LOOK]))
+    return out
+
+
+def crash_score(b, idx, cal, date, pre):
+    """(time-exit excess, recover-exit excess) vs the S&P for a crash dip logged at `date`; None until 40 sessions have passed."""
+    k = bisect.bisect_right(cal, date)
+    if k + CRASH_HOLD - 1 >= len(cal):
+        return None
+    o, io = mo.px_open(b, cal[k]), mo.px_open(idx, cal[k])
+    if not o or not io:
+        return None
+    days = cal[k:k + CRASH_HOLD]
+    ex = days[-1]
+    for d in days:
+        c = mo.px_close(b, d)
+        if c is not None and c >= pre:
+            ex = d
+            break
+    xs = []
+    for e in (days[-1], ex):
+        c, ic = mo.px_close(b, e), mo.px_close(idx, e)
+        xs.append((c / o - 1) - (ic / io - 1))
+    return tuple(xs)
 
 
 def ret5(b, t):
@@ -165,6 +218,19 @@ def cmd_scan(a):
         for s, r, l in sorted(new, key=lambda x: x[1]):
             w.writerow([t, s, round(r, 4), "yes" if l else "no", mo.SECTORS.get(s, ""), headlines(s)])
     print("%s: %d new dips logged (%d leaders) -> %s" % (t, len(new), sum(1 for x in new if x[2]), lp))
+    cp = os.path.join(od, "crash_log.csv")
+    recent, have = {}, os.path.exists(cp)
+    if have:
+        for r in csv.DictReader(open(cp)):
+            recent[r["ticker"]] = max(recent.get(r["ticker"], ""), r["date"])
+    crash = [x for x in crash_events(data, t, names, cal, recent) if recent.get(x[0]) != t]
+    with open(cp, "a", newline="") as f:
+        w = csv.writer(f)
+        if not have:
+            w.writerow(["date", "ticker", "drop_3d", "pre_dip_close", "leader", "sector", "headlines"])
+        for s, r, pre in sorted(crash, key=lambda x: x[1]):
+            w.writerow([t, s, round(r, 4), round(pre, 4), "yes" if s in lead else "no", mo.SECTORS.get(s, ""), headlines(s)])
+    print("%s: %d crash dips (25%%+ in 3 sessions) logged -> %s" % (t, len(crash), cp))
     for s, r, l in sorted(new, key=lambda x: x[1])[:10]:
         print("  %-6s %+.1f%% %s" % (s, 100 * r, "LEADER" if l else ""))
 
@@ -187,6 +253,21 @@ def cmd_review(a):
         print("%-7s %3d dips scored: avg 20-session excess vs S&P %+.2f%%, beat the S&P %d%%" % (g, len(xs), 100 * S.mean(xs), 100 * sum(x > 0 for x in xs) / len(xs)))
     if not res:
         print("no logged dip has 20 sessions of prices yet")
+    cp = os.path.join(a.out_dir, "dips", "crash_log.csv")
+    rows = list(csv.DictReader(open(cp))) if os.path.exists(cp) else []
+    sc = [(r["date"], crash_score(data[r["ticker"]], idx, cal, r["date"], float(r["pre_dip_close"]))) for r in rows if r["ticker"] in data]
+    sc = [(d, x) for d, x in sc if x]
+    print("crash dips logged: %d, scored after 40 sessions: %d" % (len(rows), len(sc)))
+    if sc:
+        for i, lab in enumerate(("hold 40", "sell on recovery")):
+            xs = [x[i] for _, x in sc]
+            months = {}
+            for d, x in sc:
+                months.setdefault(d[:7], []).append(x[i])
+            ci = mo.mx.boot_mean(xs, 2000, 1, list(months.values()))
+            print("  %-16s avg excess vs S&P %+.2f%%, 95%% interval [%+.2f%%, %+.2f%%], beat the S&P %d%%" % (
+                lab, 100 * S.mean(xs), 100 * ci["lo"], 100 * ci["hi"], 100 * sum(x > 0 for x in xs) / len(xs)))
+        print("  Addendum 33 verdict needs 30+ scored dips: %s" % ("ready" if len(sc) >= 30 else "not yet (%d)" % len(sc)))
 
 
 def main(argv=None):

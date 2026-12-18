@@ -1,0 +1,37 @@
+Addendum 35C: Iran-conflict news share vs energy volatility (GDELT, English, 2017-01-01 -> 2025-06-14)
+News days: 1257. Caveats: GDELT coverage changes, keyword matches include unrelated articles, same-day news cannot be traded at that day's open.
+
+== XLE (2511 sessions, 181 weeks with news)
+T1 Spearman(weekly news share, weekly realized vol): -0.1838, 95% CI (month bootstrap) [-0.3258, -0.0259]
+T2 spike days 55, other days 808 (spike = top 5% share OR >= 3x trailing 60-day median)
+   next-5-session realized vol, spike minus other (annualized): -0.0255 [-0.0660, 0.0098]
+   next-5-session XLE minus S&P return, spike minus other: -0.0002 [-0.0098, 0.0092]
+   by half (split 2022-01-01): before 0.0122 [-0.0029, 0.0214] | from -0.0054 [-0.0212, 0.0039]
+VERDICT XLE: no link
+
+15 biggest news-share days (XLE same-day return, next-5-session return; spike flag)
+  2025-06-13 share 0.03073  same-day 0.0174  next5 -0.0235  spike
+  2024-10-02 share 0.02343  same-day 0.0102  next5 0.0099  spike
+  2024-04-15 share 0.01900  same-day -0.0094  next5 0.0038  spike
+  2024-04-19 share 0.01810  same-day 0.0120  next5 0.0081  spike
+  2018-05-09 share 0.01531  same-day 0.0204  next5 0.0197  spike
+  2024-04-16 share 0.01427  same-day -0.0087  next5 0.0182  spike
+  2024-10-07 share 0.01415  same-day 0.0035  next5 -0.0079  spike
+  2018-05-08 share 0.01381  same-day 0.0078  next5 0.0369  spike
+  2024-10-01 share 0.01380  same-day 0.0228  next5 0.0141  spike
+  2023-10-09 share 0.01378  same-day 0.0334  next5 0.0181  spike
+  2024-10-04 share 0.01339  same-day 0.0093  next5 -0.0040  spike
+  2017-04-07 share 0.01322  same-day -0.0038  next5 -0.0128  spike
+  2017-01-30 share 0.01278  same-day -0.0183  next5 -0.0012  spike
+  2023-10-10 share 0.01246  same-day 0.0012  next5 0.0274  spike
+  2024-10-03 share 0.01243  same-day 0.0176  next5 -0.0009  spike
+
+== XOP (2511 sessions, 181 weeks with news)
+T1 Spearman(weekly news share, weekly realized vol): -0.1532, 95% CI (month bootstrap) [-0.3151, 0.0287]
+T2 spike days 55, other days 808 (spike = top 5% share OR >= 3x trailing 60-day median)
+   next-5-session realized vol, spike minus other (annualized): -0.0595 [-0.1107, 0.0062]
+   next-5-session XOP minus S&P return, spike minus other: 0.0006 [-0.0160, 0.0132]
+   by half (split 2022-01-01): before 0.0174 [-0.0069, 0.0322] | from -0.0066 [-0.0319, 0.0057]
+VERDICT XOP: no link
+
+OVX level on spike days: 37.03 (n=55) vs other days: 34.15 (n=808)

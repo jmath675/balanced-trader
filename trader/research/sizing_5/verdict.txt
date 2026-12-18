@@ -1,0 +1,10 @@
+z_score pass-in-window N
+z_rank pass-in-window N
+z_tilt pass-in-window N
+z_scorevol pass-in-window N
+x_half pass-in-window N
+x_third pass-in-window N
+x_scalein pass-in-window N
+x_scaleout pass-in-window N
+x_ride pass-in-window N
+x_band pass-in-window N
