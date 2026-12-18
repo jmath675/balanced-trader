@@ -1,0 +1,52 @@
+Addendum 34 verdict at w = 20%: SURVIVES = both halves of both windows beat the core, Sharpe >= core in both, maxDD within 3 points
+
+  sleeve.regime          10y h1 h2 S D 5y h1 h2 S D verdict
+  sahm.etf               N N N y      N N y y      
+  sahm.stk               N N N y      N N y y      
+  sahm_recover.etf       N N N y      N N N y      
+  sahm_recover.stk       N y N y      y N N y      
+  claims_yoy.etf         N N N y      N N y y      
+  claims_yoy.stk         N N N y      N N y y      
+  hyg_stress.etf         N y y y      N y y y      
+  hyg_stress.stk         N y y y      N y y y      
+  credit_calm.etf        N N N y      N N N y      
+  credit_calm.stk        y N N y      y N N y      
+  infl_high.etf          y N y y      N N N y      
+  infl_high.stk          y N y y      N N N y      
+  infl_fall.etf          N y y y      y N y y      
+  infl_fall.stk          N y y y      y N y y      
+  fed_pivot_cut.etf      N N N y      N N N y      
+  fed_pivot_cut.stk      y y y y      y N y y      
+  fed_first_hike.etf     y y y y      N y y y      
+  fed_first_hike.stk     N y N y      N y y y      
+  oil_nopi.etf           y N y y      N N N y      
+  oil_nopi.stk           y N N y      N N N y      
+  dollar_surge.etf       y N y y      N N y y      
+  dollar_surge.stk       y N y y      N N y y      
+  dollar_fall.etf        N N N y      N N N y      
+  dollar_fall.stk        N N N y      N N N y      
+  vix_stress_turn.etf    N N N y      N N N y      
+  vix_stress_turn.stk    y N N y      y N N y      
+  cyc_leadership.etf     N N N y      N N N y      
+  cyc_leadership.stk     N N N N      y N N N      
+
+Survivors: NONE
+
+HEADLINE (Addendum 37): candidate = passes test A AND one sleeve survives test B
+  regime        category   A      B       plc     
+  sahm          recession  -      -       0.31    
+  sahm_recover  recession  -      -       0.512   
+  claims_yoy    recession  -      -       0.494   
+  hyg_stress    credit     PASS   -       0.908   
+  credit_calm   credit     -      -       0.286   
+  infl_high     inflation  PASS   -       0.914   
+  infl_fall     inflation  -      -       0.97    
+  fed_pivot_cut inflation  -      -       0.218   
+  fed_first_hike inflation  PASS   -       0.948   
+  oil_nopi      commodity  -      -       0.694   
+  dollar_surge  commodity  PASS   -       0.964   
+  dollar_fall   commodity  -      -       0.59    
+  vix_stress_turn volatility -      -       0.396   
+  cyc_leadership volatility -      -       0.146   
+
+Candidates: NONE
