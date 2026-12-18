@@ -41,7 +41,7 @@ More names, a bigger satellite sleeve, higher risk per trade and shorter time st
 Run balanced-trend first (or ask for the current regime). CAUTION: only Tier A and the cleanest Tier B. RISK-OFF: Tier A watchlist only, new buys paused by the dial. Print regime and dial at the top of the results.
 
 ## Reading the output
-Take the JSON/CSV the script wrote (or have the user paste it). Show at most 8 names overall, mixing sleeves sensibly. For each: symbol, setup, sleeve/tier, as-of date, close, trigger, suggested ATR stop and swing low, RS, volume ratio, distance from the 52-week high, and watch-outs. The script does not know earnings dates: look each name up and flag any report inside the holding window. Mention sector concentration if several names share one. If nothing qualifies, say so; an empty list beats a forced pick.
+Take the JSON/CSV the script wrote (or have the user paste it). Show at most 8 names overall, mixing sleeves sensibly. For each: symbol, setup, sleeve/tier, as-of date, close, trigger, suggested ATR stop and swing low, RS, volume ratio, distance from the 52-week high, and watch-outs. The script does not know earnings dates: look each name up and flag any report inside the holding window. Mention sector concentration if several names share one; `trader/sectors.json` also tags Cybersecurity and Biotech names under "industry" (run `sectors.py --industries-only` to refresh it offline), so call out a cluster of either theme too. If nothing qualifies, say so; an empty list beats a forced pick.
 
 ## Boundaries
 Not financial advice; most active traders underperform. Single stocks are riskier than index funds and can gap past stops.
