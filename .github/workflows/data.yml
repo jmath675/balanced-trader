@@ -1,7 +1,7 @@
 name: market data
 # Nightly refresh of the committed market-data cache in data/ (Yahoo indexes and ETFs, FRED macro series, Labor Dept / BLS / NY Fed copies)
 # and the one-page snapshot data/SUMMARY.md. Research and reporting only: never touches trader/paper, trader/live or orders.
-# FRED needs the repository secret FRED_API_KEY (free key from fred.stlouisfed.org); without it FRED series stay as last committed.
+# FRED: public CSV download. Optional repository secret FRED_API_KEY switches to the official API if FRED ever blocks the runners again.
 on:
   schedule:
     - cron: "30 23 * * *"     # 23:30 UTC = 6:30 pm ET (EST), after the close and after the daily paper run starts

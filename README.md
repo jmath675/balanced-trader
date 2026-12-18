@@ -62,8 +62,8 @@ price cache: d/o/h/l/c/v) or `md.fred("ICSA")` ([(date, value), ...]). `py skill
 copies the Yahoo series into a script's JSON price cache; `marketdata.py show ICSA` prints one series' range; `marketdata.py update` refreshes
 by hand. `longhist.py` and `envregime.py fetch` read the cache first, and `scan.py` falls back to it when Yahoo cannot be reached.
 Single stocks are not in `data/` (thousands of files): they stay in the Actions price cache owned by the daily job.
-FRED from GitHub's runners needs a free API key saved as the repository secret `FRED_API_KEY` (Settings > Secrets and variables > Actions);
-without it the job keeps the last committed FRED files and marks them stale in the manifest.
+FRED's public download works from GitHub's runners (first run 2026-12-18). If FRED blocks the runners again, the job keeps the last
+committed FRED files and marks them stale in the manifest; a free API key saved as the repository secret `FRED_API_KEY` fixes that.
 
 ## Dashboard
 `py skills\balanced-backtest\scripts\dashboard.py` builds `docs\index.html`, one page with charts of every result in `trader\`

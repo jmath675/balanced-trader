@@ -43,7 +43,7 @@ code; GitHub Actions does all heavy computing. Paper and live trading are never 
 - Reuse existing modules (`envregime.py`, `regime_sleeves.py`, `grid2.py`, `dips.py`) instead of new frameworks.
 - Read summaries (`verdict.txt`, `report.txt`, `data/SUMMARY.md`), not `equity.csv`, `regimes.csv` or the CSVs in `data/`.
 - Market data comes from the committed cache in `data/` (S&P 500 since 1927, indexes, ETFs, FRED macro series; see the README). Read it
-  with `marketdata.py` instead of downloading. FRED works from the Claude container; from GitHub's runners it needs the `FRED_API_KEY` secret.
+  with `marketdata.py` instead of downloading. FRED is reachable again (Claude container and GitHub's runners, 2026-12-18).
 - Pushing a new branch can trigger the research job on the old queue: if the queue is not ready, cancel that run.
 - No polling loops or `sleep` waits inside a turn.
 - Keep related work in one thread while it is short: each new thread re-reads the repo and old PRs from scratch. But every turn re-sends

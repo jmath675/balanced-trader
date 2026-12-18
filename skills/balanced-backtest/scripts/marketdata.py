@@ -13,8 +13,8 @@ In code:  import marketdata as md;  md.bars("^GSPC") -> {"d","o","h","l","c","v"
 Files: data/yahoo/<sym>.csv (date,open,high,low,close,volume; Yahoo chart prices, split-adjusted, NOT dividend-adjusted; "^" in a symbol
 becomes "_", so ^GSPC -> _GSPC.csv), data/fred/<id>.csv and data/macro/<name>.csv (date,<id>; today's revised values, not first prints),
 data/MANIFEST.csv (one line per series: source, rows, first and last date, when it was last fetched, ok/stale).
-FRED: set FRED_API_KEY (free key) to use the official API; without it the public CSV download is tried, which works from a home
-connection but times out from GitHub's runners. A series that cannot be fetched keeps its previous file and is marked stale.
+FRED: the public CSV download (works from GitHub's runners as of 2026-12-18; it timed out there on 2026-12-16). If it is blocked
+again, set FRED_API_KEY (free key) and the official API is used instead. A series that cannot be fetched keeps its previous file and is marked stale.
 """
 import argparse, csv, datetime as dt, io, json, os, sys, time, urllib.parse, urllib.request
 
@@ -177,8 +177,17 @@ def macro_text(name):
     sys.path.insert(0, os.path.join(ROOT, "skills", "balanced-scanner", "scripts"))
     import scan, envregime as er
     fn = {"CPI_BLS": lambda: er.dbnomics(scan, "BLS/cu/CUUR0000SA0"), "UNRATE_BLS": lambda: er.dbnomics(scan, "BLS/ln/LNS14000000"),
-          "CLAIMS_DOL": lambda: er.dol_claims(scan), "EFFR": lambda: er.nyfed_effr(scan)}[name]
+          "CLAIMS_DOL": lambda: dol_claims(), "EFFR": lambda: er.nyfed_effr(scan)}[name]
     return "date,%s\n" % name + "".join("%s,%s\n" % (d, ("%.6g" % v) if isinstance(v, float) else v) for d, v in fn())
+
+
+def dol_claims():
+    """envregime.dol_claims with Python's default User-Agent: the Labor Dept answers 403 to scan.py's agent but serves this one."""
+    class S:
+        http_get = staticmethod(lambda url, timeout=120: http_get(url, timeout=timeout))
+    sys.path.insert(0, HERE)
+    import envregime as er
+    return er.dol_claims(S)
 
 
 def safe_write(p, text, min_ratio=0.9):
