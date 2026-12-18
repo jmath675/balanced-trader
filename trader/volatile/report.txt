@@ -1,0 +1,31 @@
+VOLATILE-MARKET STRATEGIES (exploratory, not pre-registered) | 2025-11-28 -> 2026-11-20 | T-bills 3.7%/yr | 0.05%/side
+
+strategy                         return    maxDD  Sharpe  note
+--------------------------------------------------------------
+[Benchmarks]
+S&P 500 (buy and hold)             0.9%   -11.6%    0.14  benchmark, price index
+T-bills                            3.6%     0.0%    0.00  3.7%/yr assumed
+[2. Low volatility]
+l500_vol (reference)              -3.2%   -25.2%    0.01  existing curve
+l500_vol 70% + T-bills 30%        -0.5%   -17.7%    0.07  daily-rebalanced blend
+S&P 70% + T-bills 30%              1.9%    -8.1%    0.24  daily-rebalanced blend
+S&P 15% vol target                 0.8%   -11.6%    0.13  63-day vol, rest in T-bills
+lowvol50 (stocks)                  5.7%    -9.7%    0.56  50 least volatile, top 500, mom > 0
+lowvol50 70% + T-bills 30%         5.2%    -6.7%    0.71  
+[3. Trend filter]
+S&P 200-day trend filter           2.0%    -6.8%    0.22  S&P > 200d avg, else T-bills
+res_spx (reference)                8.7%   -25.7%    0.43  existing curve
+res_spx + S&P trend filter         3.4%   -21.5%    0.26  S&P > 200d avg, else T-bills
+res_spx + own 200d filter         27.7%   -17.3%    1.02  res_spx > its 200d avg
+[4. Buy the dip]
+l500_dip (reference)               0.6%   -38.5%    0.22  existing curve
+S&P dip reserve 80/20              1.6%    -9.3%    0.20  all in at -10% from 52w high
+dip_leader (dips.py)              -4.9%   -29.5%    0.11  stocks, idle money in S&P
+
+[1. Monthly DCA into the S&P: 12 buys of $1000, first 2025-12-01]
+  paid $12000, worth $11483 at the end: gain -4.3% on money put in
+  money-weighted return (IRR, annualized): -8.3%
+  time-weighted return (from the first buy): 1.4%   (lump sum at the start: 0.9%)
+  worst point vs money put in: -7.9%
+
+S&P above its 200-day average on 93% of days in the window.
