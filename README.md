@@ -45,6 +45,26 @@ Plan builder: `py skills\balanced-risk\scripts\plan.py trader\scan_<date>.csv --
 
 Sizing example: `python3 skills/balanced-risk/scripts/size.py --ticker NVDA --equity 10000 --entry 100 --stop 94 --sleeve satellite`
 
+## Market data cache (`data/`): read this before downloading anything
+The repo carries its own copy of the market data the research uses, refreshed every night at 23:30 UTC by the `market data` GitHub job
+(`.github/workflows/data.yml`). Read these files instead of downloading: no network, no rate limits, the same numbers for every thread.
+- `data/SUMMARY.md`: one page. S&P 500 level, distance from its high, 200-day trend, price and total returns (1 month to 10 years), and the
+  latest VIX, unemployment, Sahm rule, jobless claims, fed funds, 2y/10y yields, curve spreads, credit spreads, oil. Start here.
+- `data/MANIFEST.csv`: one line per series with rows, first and last date, last fetch time and ok/stale.
+- `data/yahoo/<symbol>.csv`: daily date,open,high,low,close,volume, full history (split-adjusted, not dividend-adjusted; use
+  `^SP500TR` for S&P 500 total return). `^` becomes `_` in file names (`^GSPC` -> `_GSPC.csv`). S&P 500 since 1927, plus
+  ^SP500TR, ^DJI, ^IXIC, ^RUT, ^VIX, ^VIX3M, ^OVX, ^TNX, ^IRX, ^FVX, ^TYX, DX-Y.NYB, CL=F, GC=F, SPY, and the ETFs XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC SMH IGV XBI KRE ITB XOP GDX QQQ IWM MDY EFA EEM VGK EWJ EWZ EWG EWU EWT EWY INDA FXI GLD SLV USO DBC TLT IEF HYG TIP LQD SHY.
+- `data/fred/<id>.csv`: date,value, today's revised values. `USREC` NBER recession flag, monthly (1 = in recession), `USRECD` NBER recession flag, daily, `UNRATE` unemployment rate, `SAHMREALTIME` Sahm rule recession indicator (real time), `PAYEMS` nonfarm payrolls, `ICSA` initial jobless claims, weekly SA, `CCSA` continuing claims, weekly SA, `IC4WSA` initial claims 4-week average, `INDPRO` industrial production, `PERMIT` building permits, `UMCSENT` UMich consumer sentiment, `CPIAUCNS` CPI, not seasonally adjusted, `CPIAUCSL` CPI, seasonally adjusted, `FEDFUNDS` fed funds rate, monthly, `DFF` fed funds rate, daily, `DFEDTAR` Fed target (to 2008-12-15), `DFEDTARU` Fed target upper bound (from 2008-12-16), `TB3MS` 3-month T-bill, monthly, `DGS3MO` 3-month Treasury, daily, `DGS2` 2-year Treasury, daily, `DGS10` 10-year Treasury, daily, `GS10` 10-year Treasury, monthly, `T10Y3M` 10y minus 3m spread, `T10Y2Y` 10y minus 2y spread, `BAA` Moody's Baa yield, monthly, `AAA` Moody's Aaa yield, monthly, `BAA10Y` Baa minus 10y spread, daily, `BAMLH0A0HYM2` high-yield OAS (ICE BofA; FRED serves only recent years), `DCOILWTICO` WTI crude oil, `VIXCLS` VIX close (CBOE), `DTWEXBGS` broad trade-weighted dollar.
+- `data/macro/<name>.csv`: copies from sources GitHub's runners can always reach: `CLAIMS_DOL` initial claims, NSA, US Labor Dept ETA 539 (sum of states), `UNRATE_BLS` unemployment rate, BLS via DBnomics, `CPI_BLS` CPI-U NSA, BLS via DBnomics, `EFFR` effective fed funds rate, NY Fed (2000 on).
+
+In Python: `sys.path.insert(0, "skills/balanced-backtest/scripts"); import marketdata as md`, then `md.bars("^GSPC")` (same dict as the
+price cache: d/o/h/l/c/v) or `md.fred("ICSA")` ([(date, value), ...]). `py skills\balanced-backtest\scripts\marketdata.py seed trader10\cache`
+copies the Yahoo series into a script's JSON price cache; `marketdata.py show ICSA` prints one series' range; `marketdata.py update` refreshes
+by hand. `longhist.py` and `envregime.py fetch` read the cache first, and `scan.py` falls back to it when Yahoo cannot be reached.
+Single stocks are not in `data/` (thousands of files): they stay in the Actions price cache owned by the daily job.
+FRED's public download works from GitHub's runners (first run 2026-12-18). If FRED blocks the runners again, the job keeps the last
+committed FRED files and marks them stale in the manifest; a free API key saved as the repository secret `FRED_API_KEY` fixes that.
+
 ## Dashboard
 `py skills\balanced-backtest\scripts\dashboard.py` builds `docs\index.html`, one page with charts of every result in `trader\`
 (backtests vs the S&P 500, drawdowns, paper trading, the live account's latest orders, retired experiments). Open it in a browser;
