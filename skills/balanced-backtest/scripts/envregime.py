@@ -51,9 +51,14 @@ def fetch(a):
             b = longhist.fetch_daily(scan, s, cd); print("%-10s %6d bars %s -> %s" % (s, len(b["d"]), b["d"][0], b["d"][-1]))
         except Exception as e:
             print("%-10s FAILED: %s" % (s, e))
+    import marketdata
     for s in FRED:
         try:
-            txt = fred_get(s)
+            txt = marketdata.series_text(s)        # committed data/ cache first (from 1960, like the first download URL)
+            if txt:
+                txt = "\n".join(l for l in txt.splitlines() if not l[:1].isdigit() or l[:10] >= "1960-01-01") + "\n"
+            else:
+                txt = fred_get(s)
             open(os.path.join(md, s + ".csv"), "w").write(txt)
             obs = parse_fred(txt); print("%-12s %6d obs %s -> %s" % (s, len(obs), obs[0][0], obs[-1][0]))
         except Exception as e:
@@ -61,7 +66,8 @@ def fetch(a):
     for name, fn in (("CPI_BLS", lambda: dbnomics(scan, "BLS/cu/CUUR0000SA0")), ("UNRATE_BLS", lambda: dbnomics(scan, "BLS/ln/LNS14000000")),
                      ("CLAIMS_DOL", lambda: dol_claims(scan)), ("EFFR", lambda: nyfed_effr(scan))):
         try:
-            obs = fn()
+            cached = marketdata.series_text(name)    # committed data/ cache first
+            obs = marketdata.parse_series(cached) if cached else fn()
             open(os.path.join(md, name + ".csv"), "w").write("date," + name + "\n" + "".join("%s,%s\n" % o for o in obs))
             print("%-12s %6d obs %s -> %s" % (name, len(obs), obs[0][0], obs[-1][0]))
         except Exception as e:
@@ -99,7 +105,7 @@ def dol_claims(scan):
 
 def nyfed_effr(scan):
     out = {}
-    for y in range(2000, 2027):
+    for y in range(2000, dt.date.today().year + 1):
         u = "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=%d-01-01&endDate=%d-12-31" % (y, y)
         for r in json.loads(scan.http_get(u, timeout=60)).get("refRates", []):
             if r.get("percentRate") is not None:

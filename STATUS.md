@@ -9,6 +9,10 @@ Attach this file (or skills.zip) to a new chat and say "continue from STATUS.md"
 - Goal: single stocks only (no ETFs/index funds), maximize profit; less aggressive than intraday day trading
   (modeled on github.com/Jakeschincariol/day-trader-skill, MIT). Honest testing: pre-register, compare to controls and S&P 500.
 
+## Market data cache (2026-12-18)
+- `data/` holds S&P 500 daily since 1927, other indexes, rates, ETFs and 31 FRED series, refreshed nightly by the `market data` job.
+  Read `data/SUMMARY.md` first; load series with `marketdata.py` (README section "Market data cache") instead of downloading.
+
 ## Skills (5 folders)
 - balanced-trend: regime dial from S&P 500 vs 200-day average (1.0 / 0.5 / 0.25).
 - balanced-scanner: `scan.py universe`, `scan.py scan [--asof --range 5y --refresh]`; 4 daily setups:

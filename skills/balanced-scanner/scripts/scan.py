@@ -130,7 +130,13 @@ def fetch_bars(sym, cache_dir=None, cache_hours=12, refresh=False, rng="2y"):
     if cp and not refresh and os.path.exists(cp) and time.time() - os.path.getmtime(cp) < cache_hours * 3600:
         with open(cp) as f:
             return json.load(f)
-    data = json.loads(http_get(YAHOO.format(sym=sym, rng=rng)))
+    try:
+        data = json.loads(http_get(YAHOO.format(sym=sym, rng=rng)))
+    except Exception:
+        b = cached_bars(sym, rng)       # index and ETF series are also in the committed data/ cache (refreshed nightly)
+        if b:
+            return b
+        raise
     res = data["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
     ts = res.get("timestamp") or []
@@ -147,6 +153,24 @@ def fetch_bars(sym, cache_dir=None, cache_hours=12, refresh=False, rng="2y"):
         with open(cp, "w") as f:
             json.dump(bars, f)
     return bars
+
+
+def cached_bars(sym, rng="2y"):
+    """Fallback when Yahoo cannot be reached: the committed data/ cache (skills/balanced-backtest/scripts/marketdata.py), cut to rng."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "balanced-backtest", "scripts")
+    if p not in sys.path:
+        sys.path.append(p)
+    try:
+        import marketdata
+    except ImportError:
+        return None
+    b = marketdata.bars(sym)
+    if not b or not b["d"]:
+        return None
+    if rng.endswith("y") and rng[:-1].isdigit():
+        start = (dt.date.fromisoformat(b["d"][-1]) - dt.timedelta(days=int(rng[:-1]) * 365)).isoformat()
+        b = marketdata.bars(sym, since=start)
+    return b
 
 
 def truncate(bars, asof):

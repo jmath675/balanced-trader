@@ -30,6 +30,13 @@ W, N_TRIALS, AFTER = 0.2, 18, 8
 def fetch_daily(scan, sym, cd):
     """Daily bars since 1993 via period1/period2 (Yahoo silently returns MONTHLY bars for range=max, which broke the first run)."""
     import datetime as _dt
+    import marketdata
+    b = marketdata.bars(sym, since="1993-01-01")           # committed data/ cache first, same window as the download below
+    if b and len(b["d"]) > 1:
+        n = sum(1 for d in b["d"] if d < "2026-12-01")
+        bars = {k: v[:n] for k, v in b.items()}
+        os.makedirs(cd, exist_ok=True); json.dump(bars, open(os.path.join(cd, sym + ".json"), "w"))
+        return bars
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=725846400&period2=%d&interval=1d&includePrePost=false"
            % (sym, int(_dt.datetime(2026, 12, 1).timestamp())))
     res = json.loads(scan.http_get(url))["chart"]["result"][0]
