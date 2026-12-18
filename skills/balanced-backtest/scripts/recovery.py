@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recessions, crashes and what calls the upturn (RESEARCH ONLY, PREREGISTERED.md Addendum 29). Python 3.8+, stdlib.
+"""Recessions, crashes and what calls the upturn (RESEARCH ONLY, PREREGISTERED.md Addendum 41). Python 3.8+, stdlib.
 
   py recovery.py [--out-dir trader] [--refresh]
   -> trader\\recovery\\report.txt, bears.csv, signals.csv, recessions.csv, drawdowns.csv
@@ -99,7 +99,7 @@ def add_days(day, n):
 
 
 def build_macro(raw):
-    """raw: {sid: [(obs_date, value)]} -> {name: (avail_dates, values, obs_dates)} with the publication lags of Addendum 29."""
+    """raw: {sid: [(obs_date, value)]} -> {name: (avail_dates, values, obs_dates)} with the publication lags of Addendum 41."""
     out = {}
     def put(name, rows, lag):
         rows = sorted(rows)
@@ -277,7 +277,7 @@ def med(xs):
 
 
 def judge(rows, bears, d):
-    """rows: {(bear_no, sig): score}. Returns per-signal verdict dict (Addendum 29 rule)."""
+    """rows: {(bear_no, sig): score}. Returns per-signal verdict dict (Addendum 41 rule)."""
     out = {}
     for sig in SIGNALS:
         cov = [k for k in range(len(bears)) if (k, sig) in rows]
@@ -317,7 +317,7 @@ def run(d, c, raw, out):
     ctx = {"sma50": sma(c, 50), "sma200": sma(c, 200), "month_end_idx": set(me_idx[:-1]), "m10": m10}     # the last month is still running
     L = []
     P = L.append
-    P("Addendum 29: recessions, crashes and what calls the upturn (RESEARCH ONLY)")
+    P("Addendum 41: recessions, crashes and what calls the upturn (RESEARCH ONLY)")
     P("S&P 500 price index (no dividends) %s -> %s, %d sessions. FRED values are revised, not as first published." % (d[0], d[-1], len(d)))
     P("")
     # --- bears

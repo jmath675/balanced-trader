@@ -1249,7 +1249,7 @@ NOTHING BEATS THE CORE UNDER THE RULE. Near miss: `z_rank`.
 Reading: equal slices with full weekly moves remain the best tested way to hold the core's picks. Nothing is adopted; paper, auto,
 orders and the live account are unchanged. If the owner wants to pursue `z_rank`, the honest next step is a new addendum that runs it as
 a forward paper strategy beside res_etf_w (no real money) and judges it on months that did not exist when this rule was written.
-## Addendum 29 (2026-12-18): recessions, crashes and what calls the upturn, RESEARCH ONLY (written before any run on real data)
+## Addendum 41 (2026-12-18): recessions, crashes and what calls the upturn, RESEARCH ONLY (written before any run on real data)
 Question (owner, 2026-12-18): how long do recessions and stock crashes last on average, which indicators signal the upturn, and
 what is the best way to call the swing back up from history? Script: `scripts/recovery.py` (stdlib). Data: S&P 500 daily closes
 from Yahoo (^GSPC, 1927-12-30 on, price only, no dividends) and FRED series (NBER recession flag USREC; UNRATE, ICSA, INDPRO,
@@ -1290,7 +1290,7 @@ both halves (bears with bear-state before / from 1980-01-01; a half with fewer t
 about 15-20 bears: a lucky pass is plausible, and Part B is about entry timing for cash already waiting, not a forecast.
 Nothing here changes paper, auto, orders or the live account; a pass only earns a later pre-registered overlay test on the core.
 
-## Results of Addendum 29 (2026-12-18, `trader/recovery/`; S&P 500 daily 1927-12-30 -> 2026-12-18, FRED as of the same day)
+## Results of Addendum 41 (2026-12-18, `trader/recovery/`; S&P 500 daily 1927-12-30 -> 2026-12-18, FRED as of the same day)
 NOTHING PASSES. No signal buys closer to the bottom than blind buying in both halves; every signal and baseline pays a median
 15-33% over the exact low. The bottom itself is not predictable from these data. What signals do buy is far less pain afterwards.
 Part A (descriptive):

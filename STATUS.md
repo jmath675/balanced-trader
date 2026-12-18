@@ -81,7 +81,7 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - Result: nothing passes. Near miss `z_rank` (rank-weighted, top pick ~9.5%): 10y +671.5% vs +593.3%, 5y +243.9% vs +219.7%, better
   Sharpe and drawdown, but trails in the 5y first half. All slicing lines (part-way moves, scale-in, scale-out, let winners run,
   rebalance band) lose 15-120 points; fewer trades save far less in costs than the slower moves give up.
-## Research only: recessions, crashes and calling the upturn (Addendum 29, 2026-12-18)
+## Research only: recessions, crashes and calling the upturn (Addendum 41, 2026-12-18)
 - `py skills\balanced-backtest\scripts\recovery.py` (downloads ^GSPC daily since 1927 and FRED series once to trader\recovery\data)
   -> trader\recovery\report.txt, bears.csv, drawdowns.csv, recessions.csv, signals.csv.
 - Averages: post-war bear -28.5%, ~12 months down, ~15 months back to the old peak; recessions median 10 months. Stocks bottom a

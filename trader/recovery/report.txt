@@ -1,4 +1,4 @@
-Addendum 29: recessions, crashes and what calls the upturn (RESEARCH ONLY)
+Addendum 41: recessions, crashes and what calls the upturn (RESEARCH ONLY)
 S&P 500 price index (no dividends) 1927-12-30 -> 2026-12-18, 24860 sessions. FRED values are revised, not as first published.
 
 PART A1. Bear markets (20%+ down from the high since the last bear's trough; trough confirmed by a 20% rally)
