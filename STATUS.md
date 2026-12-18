@@ -73,3 +73,9 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - No candidate. Worst sectors held always hurts next to the core (10y ~+486-535% vs +601.7%). Defensive cushion cuts drawdown 3-4 points but costs ~22% of return.
 - Tightening tilt in stocks (staples/health/energy after a first Fed hike or high inflation): 10y +693.8% vs +601.7%, 5y +226.2% vs +219.7%, but misses the 5y first half (90.0% vs 93.7%) and DSR says it could be luck.
 - Cyclicals after inflation peaks pass the fixed rule but lose in one of the three long-history episodes. The pass rule fix changes only that verdict; dollar_surge still lacks 5y evidence.
+## Research only: position sizing and partial trades (Addendum 40, 2026-12-16)
+- `py skills\balanced-backtest\scripts\sizing.py --out-dir trader10 ...` (or the research GitHub job) -> trader\research\sizing_10 / _5.
+- Live core holds 20 picks in equal slices (dial / 20), rest in VOO; weekly trades go straight back to equal.
+- Result: nothing passes. Near miss `z_rank` (rank-weighted, top pick ~9.5%): 10y +671.5% vs +593.3%, 5y +243.9% vs +219.7%, better
+  Sharpe and drawdown, but trails in the 5y first half. All slicing lines (part-way moves, scale-in, scale-out, let winners run,
+  rebalance band) lose 15-120 points; fewer trades save far less in costs than the slower moves give up.

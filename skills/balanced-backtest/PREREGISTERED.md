@@ -1192,3 +1192,56 @@ Core: 10y +601.7% (Sharpe 0.945, maxDD -35.9%), 5y +219.7% (Sharpe 1.265, maxDD 
    failure, but it cannot turn missing evidence into a pass.
 Reading: "tightening -> staples/health/energy" is the one idea that keeps nearly passing (stock version now matches the fund version), but one
 half-window and the luck check stand in the way. Adopt nothing; if pursued, it needs a forward paper test, not more backtest tuning.
+## Addendum 40 (2026-12-16): position sizing and partial trades vs the live core, EXPLORATORY (written before any run)
+Question from the owner: the live core holds its 20 picks in equal slices (each `dial / 20`, rest in the S&P fund) and every week
+trades each name straight back to that slice. Would sizing by conviction, momentum or risk, or trading slices of a position (scaling
+in, scaling out, partial moves, letting winners run) do better? Script: `scripts/sizing.py` (stdlib; reuses ghtraders' engine,
+`stats`, `judge`, `vol`, `at`). Everything else is the core exactly: weekly signal at the close, fill at the next open, 0.05% per side,
+residual 12-1 top 20 with the 41 ETFs competing, top-500 universe refreshed at month-end, 25% vol dial into the S&P computed from each
+line's own undialed sleeve curve (as ghtraders). Windows: 10y 2017-11-30 -> 2026-11-20 (split 2022-11-30) and 5y 2022-11-30 ->
+2026-11-20 (split 2024-11-29). Reproduction check: `core` within 1.0 point of grid2 `fw_u500_etf` on the same cache, else void.
+
+Sleeve weights below sum to 1 across stocks/ETFs; the dial multiplies them as for the core. Cap: no name above 10% of the sleeve
+(2x equal); excess is spread pro rata over the uncapped names (repeat until none exceeds). Scores = the residual scores that rank.
+Sizing lines (same 20 names as the core, weights change):
+- `z_score` weight proportional to residual score (floored at 0; all-zero -> equal).
+- `z_rank` linear rank weights 20, 19, ..., 1 (sum 210).
+- `z_tilt` half equal + half `z_score`.
+- `z_scorevol` proportional to score / 20-day volatility (conviction per unit of risk).
+- `o_invvol` reference only (Addendum 28 line, inverse 20-day volatility), already known to fail.
+Slicing lines (equal-weight targets; only how the book moves toward them changes; current sleeve weights = the undialed shadow book's):
+- `x_half` each week every name moves halfway from its current sleeve weight to target (dropped names halve each week; a name under
+  0.5% of the sleeve is sold fully); new weights renormalized to 1.
+- `x_third` the same, one third of the way.
+- `x_scalein` a new pick enters at half its slice and gets the full slice the next week if still in the top 20; trims and exits full.
+- `x_scaleout` a name leaving the top 20 but still in the top 40 is cut to half a slice; outside the top 40 it is sold. Buys full.
+  The sleeve is renormalized to 1 (so up to 40 names can be held).
+- `x_ride` let winners run: names staying in the top 20 keep their current weight (no trim back to equal), new picks get 1/20,
+  renormalize, then the 10% cap is the only trim.
+- `x_band` trade a held name only when its weight is more than 25% (relative) away from its slice; otherwise leave it.
+Luck check / placebo: `p_rand_1`..`p_rand_20`, the core's 20 names with random weights (uniform(0,1) normalized, then the cap;
+random.Random(seed k)). Not candidates.
+Rule (fixed now, same as Addendum 28): a line BEATS THE CORE only if it beats core's return in both halves of BOTH windows, has Sharpe >=
+core in both windows, and max drawdown no more than 5 points deeper in either window; AND its 10y return beats the 95th percentile of
+the 20 placebo 10y returns. 10 candidate lines are tested, so a lucky pass is plausible. A pass earns a later forward paper track only
+and never changes paper, auto, orders or the live account. Also reported (not part of the rule): after-tax return (33% short-term),
+turnover/year and costs, since slicing mostly aims at fewer trades. Survivorship (today's list) flatters every line, the core included.
+
+## Results of Addendum 40 (`trader/research/sizing_10`, `sizing_5`; core reproduces grid2 on the same cache: 593.3% / 219.7%)
+NOTHING BEATS THE CORE UNDER THE RULE. Near miss: `z_rank`.
+- `z_rank` (linear rank weights, top pick 9.5% of the sleeve, 20th 0.5%): 10y +671.5% vs +593.3% (Sharpe 0.976 vs 0.939, maxDD -34.8%
+  vs -36.6%); 5y +243.9% vs +219.7% (Sharpe 1.309 vs 1.265, maxDD -21.1% vs -22.7%); beats placebo p95 in both windows (573.3 / 234.9).
+  It fails ONE check: 5y first half (2022-11 -> 2024-11) +86.3% vs +93.7%. Recorded as a failure, not re-tuned. Random weightings reach
+  625.8% / 259.0% at their best, so a ~10% edge from tilting weights is within reach of luck; only out-of-sample time can settle it.
+- Score-proportional weights (`z_score`, `z_tilt`) are within ~1-14 points of the core either way: residual scores of the top 20 are
+  too similar for proportional weighting to change much. `z_scorevol` and `o_invvol` again cut drawdown ~5 points but cost ~85 (10y)
+  and ~45 (5y) points.
+- Every slicing line LOSES return in both windows. Moving part way (`x_half` +509.1% / +188.9%, `x_third` +474.5% / +182.9%) cuts turnover
+  from 18.7x to 10-13x a year and saves ~$900-1,230 of costs over 10y, but gives up 84-119 points: momentum rewards acting on the new
+  ranking at once. Scaling in (+558.6% / +212.4%), scaling out through a top-40 buffer (+551.6% / +202.9%), letting winners run without
+  trimming back to equal (+511.6% / +196.6%) and a 25% rebalance band (+565.8% / +217.5%) all trail the core. Deviations noted in review,
+  not changed: `x_band` still makes small trades when the sleeve is renormalized; `x_half`, `x_third`, `x_scalein`, `x_band` are not
+  capped (they cannot exceed the cap by much from equal targets).
+Reading: equal slices with full weekly moves remain the best tested way to hold the core's picks. Nothing is adopted; paper, auto,
+orders and the live account are unchanged. If the owner wants to pursue `z_rank`, the honest next step is a new addendum that runs it as
+a forward paper strategy beside res_etf_w (no real money) and judges it on months that did not exist when this rule was written.
