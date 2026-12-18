@@ -1249,3 +1249,71 @@ NOTHING BEATS THE CORE UNDER THE RULE. Near miss: `z_rank`.
 Reading: equal slices with full weekly moves remain the best tested way to hold the core's picks. Nothing is adopted; paper, auto,
 orders and the live account are unchanged. If the owner wants to pursue `z_rank`, the honest next step is a new addendum that runs it as
 a forward paper strategy beside res_etf_w (no real money) and judges it on months that did not exist when this rule was written.
+## Addendum 29 (2026-12-18): recessions, crashes and what calls the upturn, RESEARCH ONLY (written before any run on real data)
+Question (owner, 2026-12-18): how long do recessions and stock crashes last on average, which indicators signal the upturn, and
+what is the best way to call the swing back up from history? Script: `scripts/recovery.py` (stdlib). Data: S&P 500 daily closes
+from Yahoo (^GSPC, 1927-12-30 on, price only, no dividends) and FRED series (NBER recession flag USREC; UNRATE, ICSA, INDPRO,
+PERMIT, UMCSENT, BAA, GS10, TB3MS, FEDFUNDS). Honest limit: the author knows the broad history of these episodes, so nothing here
+is tuned: every threshold below is a round number fixed now and no threshold is changed after the run. FRED gives today's revised
+numbers, not what was known at the time (ALFRED vintages would fix this; not used), which flatters the macro signals.
+Publication lag (applied everywhere): monthly macro (UNRATE, INDPRO, PERMIT, UMCSENT) usable from the first day of month M+2;
+monthly market averages (BAA, GS10, TB3MS, FEDFUNDS) from the first day of M+1; weekly claims from the week-end date + 6 days.
+
+Part A, descriptive (no rule, reported as measured):
+- Bear markets on daily closes: a bear starts when the close is 20%+ below the highest close since the last bear's trough; its trough
+  is the lowest close before the index closes 20%+ above that low (which ends it). Report for each: peak, bear-state date (first
+  close at -20%), trough, depth, peak->trough days, trough->back-to-the-old-peak days. Also all 10%+ declines bucketed 10-20 / 20-30
+  / 30-50 / 50+% with median durations.
+- NBER recessions since 1929 (USREC): length, S&P peak and low dates relative to the recession start/end, and for each recession the
+  month of each indicator's turn within 18 months either side of the NBER trough (S&P monthly low, claims peak, unemployment peak,
+  IP low, permits low, sentiment low, credit-spread peak, curve 10y-3m low). Median lead (+) / lag (-) vs the NBER trough, months.
+
+Part B, calling the swing. For each bear, signals are watched from the bear-state date to trough + 24 months; each fires once,
+the first time its condition holds on or after the bear-state date (macro conditions are "improved X from the worst value seen since
+the bear-state date", using only data published by that day; the signal is checked daily on published values).
+Baselines: `b_down20` buy at the bear-state date; `b_down30` first close 30%+ below the peak; `b_dca12` buy equal amounts every
+session for 12 months from the bear-state date (average price).
+Price signals (1928 on): `p_up20` close 20%+ above the lowest close since the bear-state date; `p_200d` close above its 200-day
+average; `p_cross` 50-day average above the 200-day; `p_10m` month-end close above its 10-month average (fill next session).
+Macro signals: `m_unrate` unemployment 0.3 points below its worst; `m_claims` claims 4-week average 10% below its worst (1967 on);
+`m_indpro` IP 1% above its worst; `m_permit` permits 10% above their worst (1960 on); `m_sent` sentiment 10 points above its worst
+(1978 on); `m_spread` BAA-GS10 0.5 points below its worst (1953 on); `m_curve` GS10-TB3MS 1.0 point above its worst; `m_fed` fed
+funds 1.0 point below its worst (1955 on). One composite: `c_trend_credit` p_200d and m_spread both true.
+A signal is scored only on bears whose bear-state date has its data. If it never fires in the window it is scored at the window-end
+close and counted as a miss.
+Metrics per bear: `premium` = fill price / trough close - 1 (what you paid over the exact bottom; early and late both cost);
+`pain` = worst close in the 12 months after the fill / fill - 1; `lag` = sessions from the trough (negative = before the bottom);
+`fwd12` = 12-month price return from the fill.
+Rule (fixed now): a signal CALLS THE SWING BETTER than blind buying only if, on the bears it covers (at least 8), its median premium
+is below the median premium of BOTH b_down20 and b_dca12 on the same bears, its median pain is no worse than -10%, and it wins on
+both halves (bears with bear-state before / from 1980-01-01; a half with fewer than 3 bears is skipped and reported). 15 signals on
+about 15-20 bears: a lucky pass is plausible, and Part B is about entry timing for cash already waiting, not a forecast.
+Nothing here changes paper, auto, orders or the live account; a pass only earns a later pre-registered overlay test on the core.
+
+## Results of Addendum 29 (2026-12-18, `trader/recovery/`; S&P 500 daily 1927-12-30 -> 2026-12-18, FRED as of the same day)
+NOTHING PASSES. No signal buys closer to the bottom than blind buying in both halves; every signal and baseline pays a median
+15-33% over the exact low. The bottom itself is not predictable from these data. What signals do buy is far less pain afterwards.
+Part A (descriptive):
+- 27 confirmed bears since 1929 (the 1930s split into many because of 20% rallies): median depth -32.9%, peak->trough 240 days,
+  trough->old peak 650 days. Post-war (15 bears): median -28.5%, ~12 months down (355 days), ~15 months back to the old peak (464).
+  Declines from a record: 10-20% (15 cases) median 87 days down, 89 back; 20-30% (5) 282 / 337; 30-50% (5) 543 / 650; 50%+ (2): 1929-32 -86% (25 years back to the
+  record, 1954) and 2007-09 -57% (4 years back, 2013). drawdowns.csv lists them all.
+- 15 NBER recessions since 1929: median 10 months (mean 12.5). The S&P's high came a median 8 months before the NBER peak, and its
+  monthly low a median 5 months BEFORE the NBER trough (14 of 15). Jobless claims peaked ~1 month before the trough (6 of 8), permits
+  2.5 months before (5 of 8), the credit spread ~1.5 months before (6 of 10), industrial production at the trough, and unemployment
+  3 months AFTER it (0 of 12 before). The curve low and the fed-funds peak come 14-15 months before: too early to time anything.
+  Window caveat: turns are the extreme within 18 months of the trough, so 1945, 1980 and 2020 pick up neighbouring lows.
+Part B (median over the bears each signal covers; full table in report.txt, per-bear rows in signals.csv):
+- Baselines: b_down20 premium +19.5%, pain -17.3%, fwd12 +2.7%; b_dca12 +18.7%, -16.4%, +8.0% (27 bears).
+- Trend: p_200d +18.4% / -7.5% / fwd12 +18.0%; p_10m +18.4% / -5.4% / +18.0%; p_cross +18.8% / -6.8%. About the same price as
+  blind buying, with less than half the further loss and a far better next 12 months. Fail: lose the pre-1980 half (and p_200d's
+  pain is -16% pre-1980; it bought a false rally in 2001 and fell another 33%).
+- m_indpro (IP 1% off its low) +15.1% beat both baselines overall and post-1980 (+13.2%) but lost pre-1980 and pain -11.9%: fail.
+- Confirmation signals with little pain but a higher price: m_claims +22.5% / -0.7% (10 bears), m_permit +19.2% / -4.6% (12),
+  m_spread +32.7% / -4.0%, m_unrate +33.2% / -0.9%, c_trend_credit +32.4% / -2.6%. Waiting for the economy to turn costs a
+  further 5-15 points of the rally. m_fed (Fed cutting) +30.5% with -13.4% pain: the worst of both.
+Reading: you cannot buy the bottom with these signals, and price is the only thing that turns before the economy. For cash already
+waiting in a bear, a trend turn (close above the 200-day average, or month-end above the 10-month average) pays about what blind or
+averaged buying pays but avoids most of the extra drawdown; jobless claims 10% off their peak is the calmest macro confirmation.
+None of this changes paper, auto, orders or the live account (the core already has a regime and a volatility dial). The trend-turn
+re-entry is the only candidate worth a later pre-registered overlay test on the core.
