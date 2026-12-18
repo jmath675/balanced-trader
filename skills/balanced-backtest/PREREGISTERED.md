@@ -568,3 +568,44 @@ NOTHING BEATS THE CORE. No overlay or standalone passes the rule in either windo
 Reading: the live core's edge (market-adjusted 12-1 momentum, weekly, ETFs competing, a volatility dial) is not improved by any common
 open-source indicator we could port. Nothing is adopted; paper, auto, orders and the live account are unchanged. The one idea worth
 remembering is inverse-volatility weighting as a drawdown lever if the owner ever prefers smoother returns over maximum profit.
+
+## Addendum 29 (2026-12-18): recessions, crashes and what calls the upturn, RESEARCH ONLY (written before any run on real data)
+Question (owner, 2026-12-18): how long do recessions and stock crashes last on average, which indicators signal the upturn, and
+what is the best way to call the swing back up from history? Script: `scripts/recovery.py` (stdlib). Data: S&P 500 daily closes
+from Yahoo (^GSPC, 1927-12-30 on, price only, no dividends) and FRED series (NBER recession flag USREC; UNRATE, ICSA, INDPRO,
+PERMIT, UMCSENT, BAA, GS10, TB3MS, FEDFUNDS). Honest limit: the author knows the broad history of these episodes, so nothing here
+is tuned: every threshold below is a round number fixed now and no threshold is changed after the run. FRED gives today's revised
+numbers, not what was known at the time (ALFRED vintages would fix this; not used), which flatters the macro signals.
+Publication lag (applied everywhere): monthly macro (UNRATE, INDPRO, PERMIT, UMCSENT) usable from the first day of month M+2;
+monthly market averages (BAA, GS10, TB3MS, FEDFUNDS) from the first day of M+1; weekly claims from the week-end date + 6 days.
+
+Part A, descriptive (no rule, reported as measured):
+- Bear markets on daily closes: a bear starts when the close is 20%+ below the highest close since the last bear's trough; its trough
+  is the lowest close before the index closes 20%+ above that low (which ends it). Report for each: peak, bear-state date (first
+  close at -20%), trough, depth, peak->trough days, trough->back-to-the-old-peak days. Also all 10%+ declines bucketed 10-20 / 20-30
+  / 30-50 / 50+% with median durations.
+- NBER recessions since 1929 (USREC): length, S&P peak and low dates relative to the recession start/end, and for each recession the
+  month of each indicator's turn within 18 months either side of the NBER trough (S&P monthly low, claims peak, unemployment peak,
+  IP low, permits low, sentiment low, credit-spread peak, curve 10y-3m low). Median lead (+) / lag (-) vs the NBER trough, months.
+
+Part B, calling the swing. For each bear, signals are watched from the bear-state date to trough + 24 months; each fires once,
+the first time its condition holds on or after the bear-state date (macro conditions are "improved X from the worst value seen since
+the bear-state date", using only data published by that day; the signal is checked daily on published values).
+Baselines: `b_down20` buy at the bear-state date; `b_down30` first close 30%+ below the peak; `b_dca12` buy equal amounts every
+session for 12 months from the bear-state date (average price).
+Price signals (1928 on): `p_up20` close 20%+ above the lowest close since the bear-state date; `p_200d` close above its 200-day
+average; `p_cross` 50-day average above the 200-day; `p_10m` month-end close above its 10-month average (fill next session).
+Macro signals: `m_unrate` unemployment 0.3 points below its worst; `m_claims` claims 4-week average 10% below its worst (1967 on);
+`m_indpro` IP 1% above its worst; `m_permit` permits 10% above their worst (1960 on); `m_sent` sentiment 10 points above its worst
+(1978 on); `m_spread` BAA-GS10 0.5 points below its worst (1953 on); `m_curve` GS10-TB3MS 1.0 point above its worst; `m_fed` fed
+funds 1.0 point below its worst (1955 on). One composite: `c_trend_credit` p_200d and m_spread both true.
+A signal is scored only on bears whose bear-state date has its data. If it never fires in the window it is scored at the window-end
+close and counted as a miss.
+Metrics per bear: `premium` = fill price / trough close - 1 (what you paid over the exact bottom; early and late both cost);
+`pain` = worst close in the 12 months after the fill / fill - 1; `lag` = sessions from the trough (negative = before the bottom);
+`fwd12` = 12-month price return from the fill.
+Rule (fixed now): a signal CALLS THE SWING BETTER than blind buying only if, on the bears it covers (at least 8), its median premium
+is below the median premium of BOTH b_down20 and b_dca12 on the same bears, its median pain is no worse than -10%, and it wins on
+both halves (bears with bear-state before / from 1980-01-01; a half with fewer than 3 bears is skipped and reported). 15 signals on
+about 15-20 bears: a lucky pass is plausible, and Part B is about entry timing for cash already waiting, not a forecast.
+Nothing here changes paper, auto, orders or the live account; a pass only earns a later pre-registered overlay test on the core.
