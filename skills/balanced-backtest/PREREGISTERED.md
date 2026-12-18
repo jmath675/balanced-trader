@@ -659,6 +659,10 @@ to `trader/dips/crash_log.csv`, one per stock per 40 sessions, with the pre-dip 
 40 sessions: buy the next open, return minus the S&P over the same days, for (a) hold 40 sessions and (b) sell at the first close at or
 above the pre-dip close. Verdict once 30+ dips are scored (expect 1-2 years at the backtest's ~24 a year): PASS = (a)'s 95%
 month-bootstrap interval above zero. No money follows it before a pass.
+(Numbering note, added at merge 2026-12-18: the regime-overlay Addenda 29-33 above and Addenda 29-40 below were written on
+parallel branches. Both sets keep their original numbers so the scripts and results that cite them stay valid; "Addendum 29" below
+means the university-ideas addendum, "regime Addendum 29-33" means the block above.)
+
 ## Addendum 29 (2026-12-15): university research ideas vs the live core, EXPLORATORY (written before any run)
 Source survey: `research` thread, university_resources.md (project files). Script: `scripts/academic.py` (stdlib; reuses the Addendum 28
 engine `ghtraders.simulate`, so `core` is the same fw_u500_etf rebuild). Same engine, costs, universe and windows as Addendum 28:

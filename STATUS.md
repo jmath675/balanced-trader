@@ -56,6 +56,7 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - 52-week-high ranking and frog-in-the-pan both lose to the live core (o_hi52 -16.7% 10y; o_fip +405.7% vs +638.9%).
 - Core's factor alpha: +11.6%/yr (t 2.6) over 10y, an upper bound because of survivorship. Deflated Sharpe vs the S&P 0.09 (10y) /
   0.16 (5y): not significant after ~100 tries. Trust the forward record over the backtests. Nothing adopted.
+
 ## Research only: sub-strategies as sleeves by market regime (Addendum 34, 2026-12-15)
 - `py skills\balanced-backtest\scripts\regime_sleeves.py run --out-dir trader10 --core trader10\grid2\equity.csv` (or the research GitHub job) -> trader\research\sleeves34_10 / _5, verdict in sleeves34\verdict.txt.
 - 9 sleeves (mom10, week's losers, crash dips, pre-earnings, news gaps, IPOs, small, mega, high beta) x 4 regimes (always, VIX > 25, S&P 10% off its high, S&P < 200-day), 20% of the book.
@@ -73,6 +74,7 @@ Survivorship bias (today's stock list), no taxes, daily bars only, EDGAR filing 
 - No candidate. Worst sectors held always hurts next to the core (10y ~+486-535% vs +601.7%). Defensive cushion cuts drawdown 3-4 points but costs ~22% of return.
 - Tightening tilt in stocks (staples/health/energy after a first Fed hike or high inflation): 10y +693.8% vs +601.7%, 5y +226.2% vs +219.7%, but misses the 5y first half (90.0% vs 93.7%) and DSR says it could be luck.
 - Cyclicals after inflation peaks pass the fixed rule but lose in one of the three long-history episodes. The pass rule fix changes only that verdict; dollar_surge still lacks 5y evidence.
+
 ## Research only: position sizing and partial trades (Addendum 40, 2026-12-16)
 - `py skills\balanced-backtest\scripts\sizing.py --out-dir trader10 ...` (or the research GitHub job) -> trader\research\sizing_10 / _5.
 - Live core holds 20 picks in equal slices (dial / 20), rest in VOO; weekly trades go straight back to equal.
