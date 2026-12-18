@@ -1,0 +1,26 @@
+Addendum 39 test B: 2022-11-30 -> 2026-11-20, halves split 2024-11-29; core 219.7% (h1 93.7, h2 65.1) Sharpe 1.265 maxDD -22.7%; funds 9
+
+Sleeves alone:
+  etf:CYC          70.0% Sharpe 0.879 maxDD -20.2%
+  etf:DEFE         28.8% Sharpe 0.584 maxDD -12.6%
+  etf:LOSER3       56.5% Sharpe 0.796 maxDD -17.4%
+  big:CYC         119.1% Sharpe 0.995 maxDD -21.8%
+  big:DEFE         27.5% Sharpe 0.517 maxDD -15.9%
+  big:LOSER3       43.6% Sharpe 0.581 maxDD -19.4%
+  mom:CYC         226.3% Sharpe 0.848 maxDD -53.3%
+  mom:DEFE         11.8% Sharpe 0.246 maxDD -20.4%
+  mom:LOSER3      100.1% Sharpe 0.718 maxDD -29.4%
+
+  line                        on%  onH1  onH2     ret%   half1%   half2%  sharpe  maxdd%    plc    DSR  weekly sleeve-core when on
+  worst_sectors.etf           100   118   115    181.3     80.9     55.5   1.286   -20.0      -      -  232 -0.34 [-0.71, +0.04]
+  worst_sectors.stk_big       100   118   115    176.1     76.8     56.1   1.232   -20.0      -   0.00  232 -0.35 [-0.71, +0.01]
+  worst_sectors.stk_mom       100   118   115    195.6     84.8     59.9   1.206   -21.7      -   0.00  232 -0.17 [-0.55, +0.20]
+  tight.etf                    20    37     9    230.1     91.6     72.3   1.310   -20.7   1.00      -  45 +0.29 [-0.34, +0.95]
+  tight.stk_big                20    37     9    226.2     90.0     71.7   1.298   -20.7   1.00   0.00  45 +0.19 [-0.58, +0.95]
+  tight.stk_mom                20    37     9    215.3     88.7     67.1   1.256   -21.7   0.90   0.00  45 -0.17 [-0.69, +0.33]
+  cushion.etf                 100   118   115    171.8     72.8     57.3   1.287   -18.7      -      -  232 -0.44 [-0.87, -0.02]
+  cushion.stk_big             100   118   115    172.0     68.3     61.6   1.290   -18.4      -   0.00  232 -0.44 [-0.90, +0.01]
+  cushion.stk_mom             100   118   115    163.5     66.3     58.4   1.196   -19.4      -   0.00  232 -0.49 [-0.90, -0.08]
+  infl_fall.etf                12    29     0    227.3     98.3     65.1   1.292   -22.7   1.00      -  29 +0.40 [-0.08, +0.92]
+  infl_fall.stk_big            12    29     0    233.5    102.0     65.1   1.310   -22.7   1.00   0.05  29 +0.72 [+0.07, +1.40]
+  infl_fall.stk_mom            12    29     0    233.2    101.9     65.1   1.306   -22.7   0.70   0.05  29 +0.73 [-0.06, +1.55]

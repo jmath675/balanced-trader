@@ -793,6 +793,7 @@ def cmd_corerun(a):
         f = rs.seg_stats(cal, cv[x]); L.append("  %-12s %8.1f%% Sharpe %.3f maxDD %.1f%%" % (x, 100 * f["ret"], f["sharpe"], 100 * f["dd"]))
     L += ["", "  %-22s %4s %8s %8s %8s %7s %7s  %s" % ("regime.sleeve", "on%", "ret%", "half1%", "half2%", "sharpe", "maxdd%", "weekly sleeve-core when on")]
     rows = []
+    on_half = lambda r, h: sum(1 for j, k in enumerate(sig) if on[r][j] and (cal[k] >= a.half) == bool(h))   # Addendum 39: ON weeks per half
     for r in REGIMES:
         for v in ("etf", "stk"):
             s = "%s:%s" % (v, TILT[r]); cb = rs.combine(core, cv[s], sig, on[r], W)
@@ -800,7 +801,8 @@ def cmd_corerun(a):
             n, m, lo, hi = rs.weekly_diag(core, cv[s], sig, on[r], seed=SEED)
             rows.append({"line": "%s.%s" % (r, v), "w": W, "on_share": sum(on[r]) / len(sig), "ret": f["ret"], "h1": h1["ret"], "h2": h2["ret"],
                          "sharpe": f["sharpe"], "dd": f["dd"], "core_ret": cs["full"]["ret"], "core_h1": cs["h1"]["ret"], "core_h2": cs["h2"]["ret"],
-                         "core_sharpe": cs["full"]["sharpe"], "core_dd": cs["full"]["dd"], "on_weeks": n, "diag_mean": m, "diag_lo": lo, "diag_hi": hi})
+                         "core_sharpe": cs["full"]["sharpe"], "core_dd": cs["full"]["dd"], "on_weeks": n, "diag_mean": m, "diag_lo": lo, "diag_hi": hi,
+                         "on_h1": on_half(r, 0), "on_h2": on_half(r, 1)})
             L.append("  %-22s %4.0f %8.1f %8.1f %8.1f %7.3f %7.1f  %s" % (rows[-1]["line"], 100 * rows[-1]["on_share"], 100 * f["ret"], 100 * h1["ret"],
                      100 * h2["ret"], f["sharpe"], 100 * f["dd"], "%d %+.2f [%+.2f, %+.2f]" % (n, 100 * m, 100 * lo, 100 * hi) if m is not None else "%d" % n))
     write_rows(os.path.join(od, "summary.csv"), rows)

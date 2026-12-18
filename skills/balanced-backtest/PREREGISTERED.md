@@ -1056,6 +1056,7 @@ Reading: the luck check is not costing ROI. It is also not a working filter: it 
 limited losses is the policy around it (paper track only, nothing adopted). A better-matched check for regime sleeves is the placebo-timing test
 with a family correction, which has a calibrated false-positive rate and some power; adopting it would need a new preregistration. Nothing in
 paper, auto, orders or the live account changes.
+
 ## Addendum 38 (2026-12-15): metric combinations, judged by condition, with a family-level placebo, EXPLORATORY (written before any run)
 Numbering: 36 = luck-check thread, 37 = market-environment thread (PR 14), so this round is 38. Question (owner): which COMBINATIONS of stock
 metrics show promise, so they can later be crossed with the market-environment regimes (Addendum 37) and sectors? Owner's position, tested
@@ -1136,3 +1137,58 @@ Same-cache core: 10y +558.6% (Sharpe 0.922, maxDD -36.3%); 5y +219.7% (1.265, -2
 - DSR (N = 144) for every PROMISING cell <= 0.02 (not a gate; Addendum 36).
 - Debate rulings: CROSS-READY = drawdown-conditioned rebound exposure (family) and C2.dd10 as its lead line; WATCH = C2.dd10_vixfall as a
   timing variant; DROP = credit-timed stock cells and multi-metric combinations as a search direction. Nothing changes paper or live trading.
+
+## Addendum 39 (2026-12-16): five follow-ups from Addenda 35B and 37, EXPLORATORY (written before any run)
+Research only: nothing here changes the scanner, paper or live trading. The live pack bans ETFs, so sector-fund (".etf") lines are reported
+as references only; only stock lines can become candidates. Windows, core and sleeve mechanics are those of Addendum 37 test B: core =
+grid2 equity, 10y 2017-11-30 -> 2026-11-20 (halves split 2022-11-30) and 5y 2022-11-30 -> 2026-11-20 (split 2024-11-29); book = core +
+20% sleeve while ON, weekly signals, `rs.combine` costs. Long-history references (test A style, 80% S&P + 20% funds, 1999-12-01 -> 2026-11-20,
+split 2013-01-01) are printed for every idea that has a fund version.
+
+Stock versions (two, both from the monthly top-500 dollar-volume universe, equal weight, 20 names, rebalanced at the weekly signal):
+- stk_big: the wanted sectors' largest names by 63-session mean dollar volume, split as evenly as possible across the wanted sectors
+  (closest stock stand-in for the funds).
+- stk_mom: Addendum 37's stock_picks (top 20 by 126-session return inside the wanted sectors).
+Fund prices may be used as signals (not holdings) by stock lines.
+
+Ideas:
+1. worst_sectors (always ON): wanted sectors = the 3 funds with the worst 60-session return (Addendum 37 LOSER3 fund rule).
+2. tight (Fed first hike OR high inflation, round-2 flags fed_first_hike | infl_high): sectors staples, health care, energy (DEFE).
+   The two parts are printed separately as diagnostics, not judged.
+3. cushion (always ON): DEFE sectors. Judged by the cushion rule below, not the return rule.
+4. infl_fall (round-2 flag): cyclicals (XLY XLF XLI XLK sectors). Extra condition because it rests on few episodes: the long-history table
+   lists every ON spell (dates, CYC funds minus S&P during the spell); every spell must be positive.
+5. Pass rule v2 (the "both halves" flaw). A half is ACTIVE when the line was ON in at least 8 weekly signals of that half (always-ON lines
+   are always active). Active half: book return > core return (as v1). Inactive half: book return >= core return - 1.0 point (no damage).
+   A window with no active half gives "insufficient" and the line cannot survive. Sharpe >= core and maxDD within 3 points: unchanged.
+   v2 is applied to the new lines AND re-applied to the 28 Addendum 37 round-2 lines (corerun rerun only to record per-half ON weeks; the
+   numbers must match env37r2_10/_5). The report shows v1 and v2 verdicts side by side. Addenda 34/35/38 are not re-judged here.
+
+Verdicts:
+- Return lines (ideas 1, 2, 4): SURVIVES = v2 passes in both windows (idea 4 also needs every long-history spell positive).
+- Cushion (idea 3): PASSES when, in both windows, Sharpe >= core, maxDD at least 2.0 points shallower than the core, and full-window
+  return >= 90% of the core's return.
+- Luck check for every stock survivor: deflated Sharpe with N = 39 (31 earlier trials + 8 new stock lines); placebo percentile (500 circular
+  shifts, seed 39) for regime lines. DSR < 0.95 is reported as "could be luck". A survivor earns only a forward paper test in a later addendum.
+
+## Results of Addendum 39 (`trader/research/ideas39*`, `env39r2_10`/`_5`; research job run 49719185613, 2026-12-16)
+Run notes: the first attempt hit a Yahoo 429 on the price download (re-run once); in the re-run every backtest finished but the judge step
+crashed on a text column (`tilt`) in the long-history summary. The fix touches only CSV parsing in `ideas39.py judge`, which was then run on
+the committed summaries. The env37r2 rerun matches the original exactly at 5y; at 10y three stock lines moved 1-2 points (oil_nopi.stk,
+dollar_fall.stk, cyc_leadership.stk; most likely the refreshed price cache), with no verdict change.
+VERDICT: NO CANDIDATE. No stock line survives; nothing changes paper or live trading.
+Core: 10y +601.7% (Sharpe 0.945, maxDD -35.9%), 5y +219.7% (Sharpe 1.265, maxDD -22.7%).
+1. worst_sectors (always): hurts next to the core. 10y stk_big +485.8%, stk_mom +535.0%, fund +491.5%; 5y +176.1% / +195.6% / +181.3%.
+   Long history (80% S&P + 20% funds) +451.0% vs S&P +394.4%: the fund edge over the S&P does not carry over next to the stock core.
+2. tight (first hike OR high inflation -> staples/health/energy): stk_big 10y +693.8% (Sharpe 1.010, maxDD -31.1%), 5y +226.2% (Sharpe 1.298,
+   maxDD -20.7%), but the 5y first half is 90.0% vs 93.7%: fails one of eight checks again, as in Addendum 37. stk_mom fails more.
+   Placebo 1.00 in both windows (long history 1.00) but DSR(39) 0.03 / 0.00: could be luck. Still the most consistent theme.
+3. cushion (staples/health/energy always): lowers maxDD by ~3-4 points (10y -32.7% vs -35.9%, 5y -18.4% vs -22.7%) but costs ~22% of the
+   core's return (10y +462.3%, 5y +172.0%) and Sharpe is lower at 10y: fails the cushion rule.
+4. infl_fall (cyclicals after inflation peaks): passes v2 in both windows (stk_big 10y +636.4%, 5y +233.5%; ON only in 2022-12 -> 2023-06,
+   29 weeks) but fails the extra condition (long-history spell 2006-10 -> 2007-04: CYC funds -1.43% vs S&P) and DSR 0.02 / 0.05.
+5. Pass rule v2: of the 28 Addendum-37 lines, only infl_fall.etf/.stk change verdict (they survive v2). dollar_surge still fails: it was
+   never ON in the 5y window, so v2 marks that window "insufficient" rather than passing it. claims_yoy is the same. v2 removes the automatic
+   failure, but it cannot turn missing evidence into a pass.
+Reading: "tightening -> staples/health/energy" is the one idea that keeps nearly passing (stock version now matches the fund version), but one
+half-window and the luck check stand in the way. Adopt nothing; if pursued, it needs a forward paper test, not more backtest tuning.
