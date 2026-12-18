@@ -47,3 +47,20 @@ Run: `py skills\balanced-backtest\scripts\portfolio.py --lots lots.csv --picks t
 - Plan: hold; three trims under $16 each (MU, TWST, VOO) and small top-ups. Selling everything would realize the -$33 loss (~$10 tax saved) and abandon the strategy: not worth it.
 - No new res_etf_w signal since 2026-12-04 (`pending` is empty). Check the daily job before the next trade.
 - Any other Robinhood holdings are unknown until positions and tax lots are read.
+
+## 6. Review of the other Robinhood holdings (pasted 2026-12-18, prices of 2026-12-18 close)
+No cost basis yet, so no tax math. STRONG = in the current res_etf_w picks (2026-12-04): **none are**, so all seven are WEAK under the strategy.
+
+| Holding | Shares | Value | 12-1 momentum | Off 52-wk high | Above 200-day | Note | Proposal |
+|---|---|---|---|---|---|---|---|
+| KEYS | 2 | ~$664 | +44% | -14% | yes | Healthy trend, not a pick | Sell into the strategy (wait if a gain turns long-term within 45 days) |
+| MRNA | 2 | ~$484 | +545% | -10% | yes | Strongest trend, not a pick (residual momentum penalises its volatility) | Same as KEYS |
+| TONX | 180 | ~$385 | +12% | -49% | no | Small cap, likely outside the 500 largest | Sell |
+| UBER | 3 | ~$180 | -13% | -32% | no | Downtrend | Sell |
+| UAMY | 40 | ~$85 | -44% | -83% | no | Small cap, downtrend | Sell |
+| BLNE | 200 | ~$48 | -78% | -93% | no | Penny stock | Sell |
+| RR | 50 | ~$34 | -81% | -88% | no | Penny stock | Sell |
+
+Total about $1,880. Plan: sell all seven (losers first, they harvest losses), then send the cash into the res_etf_w book
+(about 45% VOO, the rest split over the 20 picks). Before selling KEYS or MRNA, check the buy date: if the lot is in a gain and
+turns long-term within 45 days, wait until then. Run `portfolio.py` once cost basis and buy dates are available.
