@@ -1,0 +1,46 @@
+name: broker (Alpaca paper)
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: "Actually place paper orders (unchecked = dry run)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "45 14 * * 1-5"    # 14:45 UTC = 9:45 am ET in winter (10:45 am in summer)
+permissions:
+  contents: write
+concurrency: broker
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET }}
+      PUBLIC_ACCOUNT_ID: ${{ secrets.PUBLIC_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: check Alpaca keys
+        run: python skills/balanced-backtest/scripts/execute.py check --broker alpaca
+      - name: check Public keys
+        run: python skills/balanced-backtest/scripts/execute.py check --broker public
+      - name: run the picks on Alpaca paper
+        env:
+          SUBMIT: ${{ github.event_name == 'schedule' || inputs.submit == true }}
+        run: |
+          if [ "$SUBMIT" = "true" ]; then
+            python skills/balanced-backtest/scripts/execute.py run --broker alpaca --submit
+          else
+            python skills/balanced-backtest/scripts/execute.py run --broker alpaca
+          fi
+      - name: save results
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add trader/live/alpaca
+          git diff --cached --quiet || (git commit -m "broker run $(date -u +%Y-%m-%d)" && git pull --rebase -q && git push)
