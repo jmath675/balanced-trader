@@ -10,7 +10,7 @@ code; GitHub Actions does all heavy computing. Paper and live trading are never 
 | Opus (manager) | Reads results, decides what to test, writes the preregistration, writes the spec for workers, reviews diffs, judges verdicts, reports to the user | Write long code, run backtests, read big CSVs line by line |
 | Sonnet (worker) | Implements one spec: script, tests, `research/run.sh` queue; runs `python3 run_tests.py`; commits without pushing | Change the preregistered rules, push, touch paper/live code |
 | Haiku (helper) | Mechanical jobs: summarising a report file, renaming, formatting tables, small doc edits | Anything that needs judgement about results |
-| GitHub Actions | Every backtest that needs the price caches (`research backtests` workflow, triggered by pushing `research/run.sh`) | Reach FRED (blocked; use BLS via DBnomics, Labor Dept, NY Fed, Yahoo) |
+| GitHub Actions | Every backtest that needs the price caches (`research backtests` workflow, triggered by pushing `research/run.sh`) | Download macro or index data inside a research job when `data/` already has it (the nightly `market data` job refreshes `data/`) |
 
 ## Manager commands (the loop)
 
@@ -36,18 +36,25 @@ code; GitHub Actions does all heavy computing. Paper and live trading are never 
 
 ## Credit rules
 
-- Opus thinks, Sonnet types. If a task is more than ~30 lines of code, it goes to a worker.
+- Opus thinks, Sonnet types. A new script or a change of more than ~30 lines goes to a worker. Small edits (a few lines, a doc fix, a
+  one-function patch) are cheaper done directly, because every worker starts cold and needs a full brief.
 - One worker per spec, with everything it needs in the prompt, so it does not have to explore. Ask for short replies.
 - Never run price backtests in the Claude container (no price cache there, and CPU time is credits). Unit tests with synthetic data only.
 - Reuse existing modules (`envregime.py`, `regime_sleeves.py`, `grid2.py`, `dips.py`) instead of new frameworks.
-- Read summaries (`verdict.txt`, `report.txt`), not `equity.csv` or `regimes.csv`.
+- Read summaries (`verdict.txt`, `report.txt`, `data/SUMMARY.md`), not `equity.csv`, `regimes.csv` or the CSVs in `data/`.
+- Market data comes from the committed cache in `data/` (S&P 500 since 1927, indexes, ETFs, FRED macro series; see the README). Read it
+  with `marketdata.py` instead of downloading. FRED is reachable again (Claude container and GitHub's runners, 2026-12-18).
 - Pushing a new branch can trigger the research job on the old queue: if the queue is not ready, cancel that run.
 - No polling loops or `sleep` waits inside a turn.
-- One long research thread beats many new ones: each new thread re-reads the repo and old PRs from scratch.
+- Keep related work in one thread while it is short: each new thread re-reads the repo and old PRs from scratch. But every turn re-sends
+  the whole conversation, so once a thread gets long, write a short handoff in `STATUS.md` and continue in a fresh thread.
 - Batch every idea of a round into one preregistration, one worker spec and one GitHub job.
 - Near misses go to paper tracking, not another backtest round. If an idea misses for the same reason twice (usually too few
   drawdowns or episodes), stop retesting it.
-- Run advocate/skeptic debate subagents only for lines that already pass the numbers.
+- **Debate subagents (research design).** Opus runs debates to pick research techniques, not to judge results. Spawn 2 to 3 Haiku or
+  Sonnet subagents, each arguing one position from the same short brief: the cached data summary plus the question, never raw files. Cap
+  each reply at 200 words, with one rebuttal round at most. Opus reads only the final replies and records the decision and its reason in
+  STATUS.md. Any number a debater needs comes from a GitHub job first, never from computing inside the subagent.
 - Dry-run before the full job: a short window or one line through every step (data fetch, run, judge) catches rate limits, blocked
   sources and scoring bugs before a long run.
 - Close finished threads, and don't ask for status checks: threads post when results land.

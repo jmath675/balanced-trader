@@ -1,0 +1,38 @@
+name: market data
+# Nightly refresh of the committed market-data cache in data/ (Yahoo indexes and ETFs, FRED macro series, Labor Dept / BLS / NY Fed copies)
+# and the one-page snapshot data/SUMMARY.md. Research and reporting only: never touches trader/paper, trader/live or orders.
+# FRED: public CSV download. Optional repository secret FRED_API_KEY switches to the official API if FRED ever blocks the runners again.
+on:
+  schedule:
+    - cron: "30 23 * * *"     # 23:30 UTC = 6:30 pm ET (EST), after the close and after the daily paper run starts
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/data.yml", "skills/balanced-backtest/scripts/marketdata.py"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: data-${{ github.ref }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: download every series (a failed download keeps the old file and is marked stale in data/MANIFEST.csv)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python skills/balanced-backtest/scripts/marketdata.py update
+      - name: rebuild data/SUMMARY.md
+        run: python skills/balanced-backtest/scripts/marketdata.py summary > /dev/null
+      - name: save
+        run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -q -m "market data $(date -u +%Y-%m-%d) [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 10)); done
+          exit 1
