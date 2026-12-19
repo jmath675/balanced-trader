@@ -1,0 +1,30 @@
+name: broker (Public dry run)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 14 * * 1-5"    # 14:45 UTC = 9:45 am ET in winter (10:45 am in summer)
+permissions:
+  contents: write
+concurrency: broker
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_API_SECRET: ${{ secrets.PUBLIC_API_SECRET }}
+      PUBLIC_ACCOUNT_ID: ${{ secrets.PUBLIC_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: check Public account
+        run: python skills/balanced-backtest/scripts/execute.py check --broker public
+      - name: dry-run plan (never places orders)
+        run: python skills/balanced-backtest/scripts/execute.py run --broker public
+      - name: save results
+        run: |
+          git config user.name "paper-bot"
+          git config user.email "paper-bot@users.noreply.github.com"
+          git add trader/live/public
+          git diff --cached --quiet || (git commit -m "broker dry run $(date -u +%Y-%m-%d)" && git pull --rebase -q && git push)
