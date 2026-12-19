@@ -94,7 +94,7 @@ class PublicBroker:
     POST /userapiauthservice/personal/access-tokens {secret, validityInMinutes} -> accessToken (async_auth_provider.py);
     GET /userapigateway/trading/account -> {accounts:[{accountId,...}]}; GET /userapigateway/trading/{id}/portfolio/v2
     -> {cash, buyingPower, equity:[{type,value}], positions:[{instrument:{symbol}, quantity, currentValue}], totalAccountValue?}
-    (models/portfolio.py). The SDK says portfolio/v2 supports non-IRA accounts only."""
+    (models/portfolio.py). Positions also carry lastPrice:{lastPrice}. The SDK docstring says non-IRA only; Public's docs say all account types."""
     name = "public"
 
     def __init__(self, secret, account_id=None):
@@ -115,19 +115,43 @@ class PublicBroker:
     def accounts(self):
         return (http("GET", PUBLIC_HOST + "/userapigateway/trading/account", self._auth()) or {}).get("accounts", [])
 
+    def resolve_account(self):
+        """PUBLIC_ACCOUNT_ID if set; else the only account; else raise listing accountId + accountType."""
+        if self.account_id:
+            return self.account_id
+        accs = self.accounts()
+        if not accs:
+            raise BrokerError("no Public accounts found")
+        if len(accs) > 1:
+            raise BrokerError("several Public accounts; set PUBLIC_ACCOUNT_ID to one of: " +
+                              ", ".join("%s (%s)" % (x.get("accountId"), x.get("accountType")) for x in accs))
+        self.account_id = accs[0]["accountId"]
+        return self.account_id
+
     def portfolio(self, account_id=None):
-        aid = account_id or self.account_id
-        if not aid:
-            accs = self.accounts()
-            if not accs:
-                raise BrokerError("no Public accounts found")
-            aid = accs[0]["accountId"]
+        aid = account_id or self.resolve_account()
         p = http("GET", PUBLIC_HOST + "/userapigateway/trading/%s/portfolio/v2" % aid, self._auth()) or {}
-        pos = {x["instrument"]["symbol"]: _f(x.get("quantity")) for x in p.get("positions", [])}
+        pos, prices = {}, {}
+        for x in p.get("positions", []):
+            sym = x["instrument"]["symbol"]; q = _f(x.get("quantity"))
+            pos[sym] = q
+            px = _f((x.get("lastPrice") or {}).get("lastPrice"))
+            if px <= 0 and q > 0:
+                px = _f(x.get("currentValue")) / q
+            if px > 0:
+                prices[sym] = px
         eq = p.get("totalAccountValue")
         if eq is None:
             eq = sum(_f(e.get("value")) for e in p.get("equity", []))
-        return {"cash": _f(p.get("cash")), "equity": _f(eq), "positions": pos}
+        return {"cash": _f(p.get("cash")), "equity": _f(eq), "positions": pos, "prices": prices}
+
+    def account(self):
+        p = self.portfolio()
+        return {"cash": p["cash"], "equity": p["equity"], "status": "OK"}
+
+    def positions(self, with_prices=False):
+        p = self.portfolio()
+        return (p["positions"], p["prices"]) if with_prices else p["positions"]
 
     def place(self, *a, **k):
         raise NotImplementedError("Public live orders are not enabled")

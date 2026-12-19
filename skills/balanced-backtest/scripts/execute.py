@@ -2,8 +2,9 @@
 """Paper-only execution of the res_etf_w picks at Alpaca. Python 3.8+.
 
   python execute.py check --broker alpaca|public     # show account, cash, equity, positions
-  python execute.py run --broker alpaca [--picks PATH] [--submit] [--max-order 1000] [--min-order 5]
-Dry run (default) prints the plan and writes trader/live/alpaca/plan_<signal>.md. --submit works only on Alpaca PAPER.
+  python execute.py run --broker alpaca|public [--picks PATH] [--submit] [--max-order 1000] [--min-order 5]
+Dry run (default) prints the plan and writes trader/live/<broker>/plan_<signal>.md. --submit works only on Alpaca PAPER;
+Public is dry run only (no orders are ever sent to Public in this version).
 """
 import argparse, csv, datetime as dt, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -62,8 +63,8 @@ def plan_orders(positions, last_prices, cash, equity, targets, min_order, max_or
     return {"sells": sells, "buys": buys, "review": review}
 
 
-def render(plan, sig, acct, submit):
-    L = ["Alpaca paper plan for the %s signal (%s), equity $%.2f, cash $%.2f" % (sig, "SUBMIT" if submit else "dry run", acct["equity"], acct["cash"]), ""]
+def render(plan, sig, acct, submit, label="Alpaca paper"):
+    L = ["%s plan for the %s signal (%s), equity $%.2f, cash $%.2f" % (label, sig, "SUBMIT" if submit else "dry run", acct["equity"], acct["cash"]), ""]
     if plan["review"]:
         L += ["REVIEW: nothing will be sent."] + ["- " + r for r in plan["review"]] + [""]
     L.append("Sells:" if plan["sells"] else "Sells: none")
@@ -93,6 +94,18 @@ def snapshot(b, adir, sig, n_orders, today):
         w.writerow([today, "%.2f" % acct["equity"], "%.2f" % acct["cash"], n_orders, sig])
 
 
+def public_ledger(adir, today, acct, n_planned, sig):
+    """Append one row per date (a rerun on the same date replaces that row)."""
+    lp = os.path.join(adir, "ledger.csv")
+    head = ["date", "equity", "cash", "n_planned_orders", "signal"]
+    rows = []
+    if os.path.exists(lp):
+        rows = [r for r in csv.reader(open(lp, newline="")) if r and r[0] != "date" and r[0] != today]
+    rows.append([today, "%.2f" % acct["equity"], "%.2f" % acct["cash"], n_planned, sig])
+    with open(lp, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(head); w.writerows(rows)
+
+
 def cmd_check(a, env):
     try: b = bk.from_env(a.broker, env)
     except bk.BrokerError as e:
@@ -104,9 +117,10 @@ def cmd_check(a, env):
             print("alpaca %s: status %s, cash $%.2f, equity $%.2f" % ("paper" if b.paper else "LIVE", ac["status"], ac["cash"], ac["equity"]))
         else:
             accs = b.accounts()
-            print("public accounts: %s" % ", ".join("%s (%s)" % (x.get("accountId"), x.get("accountType")) for x in accs))
-            p = b.portfolio(); ac, pos = p, p["positions"]
-            print("public: cash $%.2f, equity $%.2f" % (p["cash"], p["equity"]))
+            print("public accounts: %s" % ", ".join("%s (%s)" % ("..." + str(x.get("accountId"))[-4:], x.get("accountType")) for x in accs))
+            aid = b.resolve_account()
+            p = b.portfolio(aid); pos = p["positions"]
+            print("public account ...%s: cash $%.2f, equity $%.2f" % (str(aid)[-4:], p["cash"], p["equity"]))
         for s, q in sorted(pos.items()): print("  %s %.6f" % (s, q))
     except (bk.BrokerError, KeyError) as e:
         print("ERROR: %s" % e); return 1
@@ -117,7 +131,9 @@ def cmd_run(a, env, sleep=None, today=None):
     sleep = sleep or bk.SLEEP
     today = today or dt.datetime.utcnow().strftime("%Y-%m-%d")
     trader = a.out_dir
-    adir = os.path.join(trader, "live", "alpaca"); os.makedirs(adir, exist_ok=True)
+    if a.broker == "public" and a.submit:
+        print("ERROR: Public live orders are not enabled in this version (dry run only)"); return 2
+    adir = os.path.join(trader, "live", a.broker); os.makedirs(adir, exist_ok=True)
     try: b = bk.from_env(a.broker, env)
     except bk.BrokerError as e:
         if "not set" in str(e): print("SKIP: %s secrets not set" % a.broker); return 0
@@ -142,8 +158,10 @@ def cmd_run(a, env, sleep=None, today=None):
         acct = b.account(); pos, cur = b.positions(with_prices=True)
         for s, p in cur.items(): prices.setdefault(s, p)
         plan = plan_orders(pos, prices, acct["cash"], acct["equity"], targets, a.min_order, a.max_order)
-        text = render(plan, sig, acct, a.submit); print(text)
+        text = render(plan, sig, acct, a.submit, "Public dry-run" if a.broker == "public" else "Alpaca paper"); print(text)
         open(os.path.join(adir, "plan_%s.md" % sig), "w").write(text)
+        if a.broker == "public":
+            public_ledger(adir, today, acct, len(plan["sells"]) + len(plan["buys"]), sig)
         if plan["review"]:
             print("REVIEW"); return 1
         if not a.submit: return 0
@@ -166,7 +184,7 @@ def main(argv=None, env=None, sleep=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--broker", choices=["alpaca", "public"], required=True)
-    r = sub.add_parser("run"); r.add_argument("--broker", choices=["alpaca"], required=True)
+    r = sub.add_parser("run"); r.add_argument("--broker", choices=["alpaca", "public"], required=True)
     r.add_argument("--picks"); r.add_argument("--submit", action="store_true")
     r.add_argument("--max-order", type=float, default=1000.0); r.add_argument("--min-order", type=float, default=5.0)
     for x in (c, r): x.add_argument("--out-dir", default=os.path.join(ROOT, "trader"))

@@ -85,5 +85,48 @@ class RunTests(unittest.TestCase):
             self.assertEqual(ex.main(argv, env={}), 0)
 
 
+class PublicFake(Fake):
+    def positions(self, with_prices=False): return ({"OLD": 2.0}, {"OLD": 50.0}) if with_prices else {"OLD": 2.0}
+
+
+class PublicRunTests(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.d, "paper")); os.makedirs(os.path.join(self.d, "live"))
+        open(os.path.join(self.d, "paper", "picks_week_2026-12-18.csv"), "w").write(PICKS)
+        self.fake = PublicFake(); self._f = bk.from_env; self._h = bk.http
+        bk.from_env = lambda name, env=None: self.fake
+
+    def tearDown(self): bk.from_env = self._f; bk.http = self._h
+
+    def test_dry_run_plan_and_ledger_dedupe(self):
+        argv = ["run", "--broker", "public", "--out-dir", self.d]
+        self.assertEqual(ex.main(argv, env={}), 0)
+        self.assertEqual(ex.main(argv, env={}), 0)
+        pd = os.path.join(self.d, "live", "public")
+        self.assertIn("OLD", open(os.path.join(pd, "plan_2026-12-18.md")).read())
+        rows = open(os.path.join(pd, "ledger.csv")).read().strip().splitlines()
+        self.assertEqual(rows[0], "date,equity,cash,n_planned_orders,signal"); self.assertEqual(len(rows), 2)
+        self.assertFalse(os.path.exists(os.path.join(self.d, "live", "alpaca")))
+        self.assertEqual(self.fake.placed, [])
+
+    def test_submit_refused_without_network(self):
+        def boom(*a, **k): raise AssertionError("network call")
+        bk.http = boom
+        bk.from_env = lambda *a, **k: boom()
+        self.assertEqual(ex.main(["run", "--broker", "public", "--submit", "--out-dir", self.d], env={}), 2)
+
+    def test_check_masks_ids(self):
+        import io, contextlib
+        class B:
+            def accounts(s): return [{"accountId": "ABCDEFGH1234", "accountType": "BROKERAGE"}]
+            def resolve_account(s): return "ABCDEFGH1234"
+            def portfolio(s, aid=None): return {"cash": 1.0, "equity": 2.0, "positions": {"VOO": 1.0}, "prices": {}}
+        bk.from_env = lambda *a, **k: B()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out): self.assertEqual(ex.main(["check", "--broker", "public"], env={}), 0)
+        self.assertIn("1234 (BROKERAGE)", out.getvalue()); self.assertNotIn("ABCDEFGH", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

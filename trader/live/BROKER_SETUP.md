@@ -1,29 +1,31 @@
-# Broker setup checklist (Josh)
+# Public.com setup (dry run only)
 
-The bot trades the res_etf_w picks on an **Alpaca paper account (fake money)**. Nothing here touches Robinhood or real money.
+The bot reads your Public account(s) and writes a weekly plan. It never places an order.
 
-## Alpaca (paper)
-1. Create an Alpaca account at alpaca.markets.
-2. In the Alpaca dashboard, switch to **Paper Trading** (top-left account switcher).
-3. Click **Generate API keys**. Paper keys are different from live keys; use the paper ones. Copy the key ID and the secret now (the secret is shown once).
-4. In GitHub: repo **Settings > Secrets and variables > Actions > New repository secret**. Make two secrets:
-   - `ALPACA_API_KEY_ID`
-   - `ALPACA_API_SECRET_KEY`
-5. Go to **Actions > "broker (Alpaca paper)" > Run workflow**, leave **submit** unchecked, run it. Open the run: the "check" step should show your account, cash and equity, and the last step should show a plan (written to `trader/live/alpaca/plan_<date>.md`).
-6. When the plan looks sane, it trades by itself each weekday at about 9:45 am ET (or run it by hand with submit checked).
+## Steps (all in a web browser)
+1. Open your Public account(s): a taxable brokerage and/or a Traditional or Roth IRA.
+2. In Public, open Settings > API (account settings, "API" section) and generate a personal secret. Copy it.
+3. On GitHub, open this repo > Settings > Secrets and variables > Actions > New repository secret.
+   Name `PUBLIC_API_SECRET`, value = the secret. Save.
+4. Go to Actions > "broker (Public dry run)" > Run workflow.
+5. Open the finished run and read the `check` step log. It lists your accounts (id shown as the last 4 characters, plus type).
+   - One account: nothing more to do.
+   - Several accounts: the log shows an ERROR line with the full account ids and types. Pick the one you want planned.
+     Add a second secret `PUBLIC_ACCOUNT_ID` with that id (same screen as step 3), then run the workflow again.
+6. Keep the secret private. Never paste it into chat or a file.
 
-## Public (IRA / Roth, read-only)
-1. Open the IRA/Roth account on public.com, then **Settings > API** and generate a secret.
-2. Save it as the repo secret `PUBLIC_API_SECRET`. Optional: `PUBLIC_ACCOUNT_ID` if you have several accounts.
-3. The "check" step then lists that account. Public's portfolio endpoint may not support IRA accounts; if it errors, that is why.
+## What it does now
+- Every weekday morning (and when you click Run workflow) it reads cash, equity and positions.
+- It writes `trader/live/public/plan_<date>.md` (what it would buy/sell) and adds a row to `trader/live/public/ledger.csv`.
+- If the secret is missing it skips and the job still succeeds. `--submit` is refused for Public.
 
-## What it does and does not do
-- Does: read the paper account, compute the target mix from the newest picks file, sell first, then buy, once per signal.
-- Safety: orders over $1,000 stop the whole run (REVIEW); trades under $5 are skipped; it never trades twice on the same signal; market-closed days are skipped.
-- Does not: trade live money, place Public orders, or touch Robinhood. Live trading needs a later code change and your approval.
-- Emergency stop: create an empty file `trader/live/KILL` in the repo (GitHub > Add file). Delete it to resume.
+## Turning on live orders later
+Needs all of: a code change, Josh's explicit yes, a per-order cap, and a KILL file (`trader/live/KILL`) that stops trading.
+Public has no paper sandbox, so the first live order is real money.
 
-## Wash-sale note
-If the taxable account and an IRA/Roth both run the same picks, selling at a loss in one and buying the same fund in the other within 30 days can trigger a wash sale (the loss is disallowed, and for IRAs it is lost for good). Do not run the same picks in both within 30 days of a loss sale.
-
-Not financial advice.
+## Notes
+- Public's portfolio endpoint covers every account type including IRAs, per Public's docs
+  (https://public.com/api/docs/resources/account-details/get-account-portfolio-v2), even though the SDK docstring says non-IRA only.
+- Wash sales: selling at a loss in the taxable account and buying the same thing in an IRA (or the reverse) within 30 days still counts. Plan across both.
+- A backdoor Roth conversion is done by Public support, not the API.
+- The Alpaca adapter stays in `broker.py`, unused.

@@ -64,8 +64,28 @@ class PublicTests(Base):
         bk.http = Rec([{"accessToken": "t"}, {"cash": "5", "equity": [{"type": "STOCK", "value": "95"}, {"type": "CASH", "value": "5"}],
                        "positions": [{"instrument": {"symbol": "VOO"}, "quantity": "2"}]}])
         p = bk.PublicBroker("s", "A1").portfolio()
-        self.assertEqual(p, {"cash": 5.0, "equity": 100.0, "positions": {"VOO": 2.0}})
+        self.assertEqual(p, {"cash": 5.0, "equity": 100.0, "positions": {"VOO": 2.0}, "prices": {}})
         self.assertTrue(bk.http.calls[1][1].endswith("/userapigateway/trading/A1/portfolio/v2"))
+
+    def test_account_selection(self):
+        one = {"accounts": [{"accountId": "A1", "accountType": "BROKERAGE"}]}
+        two = {"accounts": [{"accountId": "A1", "accountType": "BROKERAGE"}, {"accountId": "B2", "accountType": "ROTH_IRA"}]}
+        bk.http = Rec([{"accessToken": "t"}, one])
+        self.assertEqual(bk.PublicBroker("s").resolve_account(), "A1")
+        bk.http = Rec([{"accessToken": "t"}, two])
+        with self.assertRaises(bk.BrokerError) as c: bk.PublicBroker("s").resolve_account()
+        self.assertIn("B2 (ROTH_IRA)", str(c.exception)); self.assertIn("PUBLIC_ACCOUNT_ID", str(c.exception))
+        bk.http = Rec([])                       # env account: no network needed
+        self.assertEqual(bk.PublicBroker("s", "B2").resolve_account(), "B2")
+
+    def test_price_fallback(self):
+        pos = [{"instrument": {"symbol": "A"}, "quantity": "2", "lastPrice": {"lastPrice": "10"}, "currentValue": "99"},
+               {"instrument": {"symbol": "B"}, "quantity": "4", "currentValue": "100"},
+               {"instrument": {"symbol": "C"}, "quantity": "1"}]
+        bk.http = Rec([{"accessToken": "t"}, {"cash": "1", "totalAccountValue": "50", "positions": pos}])
+        b = bk.PublicBroker("s", "A1")
+        q, px = b.positions(with_prices=True)
+        self.assertEqual(q, {"A": 2.0, "B": 4.0, "C": 1.0}); self.assertEqual(px, {"A": 10.0, "B": 25.0})
 
     def test_place_raises(self):
         with self.assertRaises(NotImplementedError): bk.PublicBroker("s").place("VOO", "buy", notional=5)
